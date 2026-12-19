@@ -1,0 +1,14 @@
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Vercel local state
+.vercel
+
+# Dependencies & caches
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

@@ -1,0 +1,35 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "muslim2",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "http.server", "5520", "--directory", "D:\wedding_resvp\muslim-site-2\site"],
+      "port": 5520
+    },
+    {
+      "name": "kolkata",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "http.server", "5521", "--directory", "D:/wedding_resvp/site3/site"],
+      "port": 5521
+    },
+    {
+      "name": "anchal",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "http.server", "5522", "--directory", "D:/wedding_resvp/site4/site"],
+      "port": 5522
+    },
+    {
+      "name": "wes1",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "http.server", "5523", "--directory", "D:/wedding_resvp/wes-site-1/src"],
+      "port": 5523
+    },
+    {
+      "name": "rice",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "http.server", "5524", "--directory", "D:/wedding_resvp/rice-ceremony-1/site"],
+      "port": 5524
+    }
+  ]
+}

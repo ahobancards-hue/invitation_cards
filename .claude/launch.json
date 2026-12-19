@@ -1,0 +1,77 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "wedding5",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "5525",
+        "--directory",
+        "D:/wedding_resvp/site5/site"
+      ],
+      "port": 5525
+    },
+    {
+      "name": "subhrajit",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "5526",
+        "--directory",
+        "D:/wedding_resvp/client-site-subhrajit-sukanya/site"
+      ],
+      "port": 5526
+    },
+    {
+      "name": "rashmita",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "5527",
+        "--directory",
+        "D:/wedding_resvp/client-site-rashmita/site"
+      ],
+      "port": 5527
+    },
+    {
+      "name": "wes4",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "5528",
+        "--directory",
+        "D:/wedding_resvp/wes-site-4/src"
+      ],
+      "port": 5528
+    },
+    {
+      "name": "site6",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "5531",
+        "-d",
+        "site6/src"
+      ],
+      "port": 5531
+    },
+    {
+      "name": "sanjana-arijit",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "5532",
+        "--directory",
+        "D:/wedding_resvp/client-site-sanjana-arijit/src"
+      ],
+      "port": 5532
+    }
+  ]
+}

@@ -1,0 +1,584 @@
+/* ============ the three fonts — Kalpana = display · Rajon (ANSI) = names · Lipishree = body ============ */
+
+:root{
+  --sky0:#070d24; --sky1:#0e1840;
+  --moon:#f4f6ff; --silver:#c9d3ee; --mist:#8f9cc4;
+  --gold:#ffc766; --gold2:#e9b765; --ember:#ff9a3c;
+  --sindoor:#d0213f; --conch:#fbf3e6;
+  --line:rgba(201,211,238,.28);
+  --panel:linear-gradient(180deg,rgba(27,40,88,.82),rgba(14,24,64,.88));
+}
+*{box-sizing:border-box;margin:0;padding:0}
+/* phones: never let anything push the page sideways */
+html,body{overflow-x:hidden;max-width:100%}
+body{font-family:"Lipishree",serif;font-size:19px;line-height:1.8;color:var(--silver);background:var(--sky0);-webkit-tap-highlight-color:transparent}
+body.locked{overflow:hidden;height:100svh}
+img{display:block;max-width:100%;user-select:none;-webkit-user-drag:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.kal{font-family:"Kalpana",serif;font-weight:normal;line-height:1.35}
+.rajon{font-family:"Rajon",serif;font-weight:normal;line-height:1.25}
+.glow{color:var(--moon);text-shadow:0 0 18px rgba(159,195,255,.45),0 0 2px rgba(255,255,255,.6)}
+/* never letter-space Bengali */
+
+#sky{position:fixed;inset:0;width:100vw;height:100svh;z-index:0;pointer-events:none}
+.sky-glow{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(ellipse 90% 50% at 50% 115%,rgba(91,74,122,.55),transparent 70%),radial-gradient(ellipse 60% 40% at 80% 0%,rgba(159,195,255,.10),transparent 70%)}
+
+/* ============ loader ============ */
+#loader{position:fixed;inset:0;z-index:100;display:grid;place-content:center;justify-items:center;gap:16px;background:var(--sky0)}
+.ld-moon{width:70px;height:70px;border-radius:50%;box-shadow:inset -14px -4px 0 0 var(--moon);animation:ldspin 2.4s ease-in-out infinite;filter:drop-shadow(0 0 12px rgba(159,195,255,.6))}
+.ld-text{color:var(--mist);font-size:18px}
+@keyframes ldspin{0%,100%{transform:rotate(-20deg)}50%{transform:rotate(25deg)}}
+
+/* ============ landing: wedding gate ============ */
+#intro{position:fixed;inset:0;z-index:50;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,transparent,rgba(7,13,36,.55))}
+#intro::before{content:"";position:absolute;left:0;right:0;bottom:0;height:45%;pointer-events:none;
+  background:radial-gradient(ellipse 85% 75% at 50% 100%,rgba(112,98,176,.5),rgba(58,79,143,.2) 45%,transparent 72%)}
+.in-lights{position:absolute;top:0;left:50%;width:max(100vw,560px);max-width:none;transform:translateX(-50%);transform-origin:top center;animation:sway 7s ease-in-out infinite;z-index:1}
+.in-moon{position:absolute;right:-10%;top:30%;width:min(34vw,220px);opacity:.5}
+.gate{position:absolute;bottom:0;width:min(30vw,230px);height:min(44svh,380px);z-index:2;pointer-events:none}
+.gate.left{left:-4%}
+.gate.right{right:-4%;transform:scaleX(-1)}
+.g-banana{position:absolute;bottom:18%;left:0;width:100%;transform-origin:bottom center;animation:leaf 6s ease-in-out infinite}
+.g-ghat{position:absolute;bottom:2%;left:34%;width:42%}
+.in-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16svh 24px 8svh;z-index:3}
+.in-kicker{font-size:16px;color:var(--gold);margin-bottom:2px}
+.in-title{font-size:clamp(58px,16vw,118px);line-height:1.15}
+.in-pair{display:flex;align-items:center;gap:10px;margin-top:2px}
+.in-pair img{width:clamp(36px,10vw,58px);filter:drop-shadow(0 0 10px rgba(255,255,255,.25))}
+.in-names{font-size:clamp(30px,8.4vw,50px);color:var(--gold)}
+.in-names span,.hero-names span,.cl-names span{color:var(--silver);font-size:.7em}
+.lantern-btn{position:relative;width:min(30vw,150px);margin-top:20px;animation:bob 4s ease-in-out infinite}
+.lantern-btn img{width:100%}
+.lb-lit{position:absolute;inset:0;opacity:0}
+.lb-halo{position:absolute;left:50%;top:50%;width:220%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,199,102,0),transparent 60%);transition:background .6s}
+.in-hint{margin-top:16px;font-size:17px;color:var(--silver);display:flex;align-items:center;gap:10px;padding:4px 16px;border-radius:30px;background:rgba(7,13,36,.55);border:1px solid var(--line)}
+.in-hint i{width:11px;height:11px;border-radius:50%;background:var(--gold);animation:ping 1.8s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(255,199,102,.7)}100%{box-shadow:0 0 0 16px rgba(255,199,102,0)}}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-12px) rotate(1.5deg)}}
+@keyframes sway{0%,100%{transform:translateX(-50%) rotate(-.6deg)}50%{transform:translateX(-50%) rotate(.6deg)}}
+@keyframes leaf{0%,100%{transform:rotate(-1.5deg)}50%{transform:rotate(2deg)}}
+
+/* chandan-dot arc (bride's forehead pattern) */
+.chandan{width:min(56vw,260px);height:auto;overflow:visible}
+.chandan circle{fill:var(--conch)}
+.chandan circle.r{fill:var(--sindoor)}
+
+/* ============ site ============ */
+#site{position:relative;z-index:1;visibility:hidden;overflow-x:clip}
+body.opened #site{visibility:visible}
+section{overflow-x:clip}
+
+/* hero: family under the moon, framed by ballroom pillars */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;padding:11svh 18px 0;overflow:hidden}
+.pillar{position:absolute;top:4svh;height:min(80svh,620px);width:auto;max-width:none;z-index:2;pointer-events:none;filter:brightness(.92) drop-shadow(0 0 18px rgba(0,0,0,.4))}
+.pillar.left{left:-14px}
+.pillar.right{right:-14px}
+.hero-text{position:relative;z-index:3;text-align:center;display:flex;flex-direction:column;align-items:center;padding:0 54px}
+.hero-kicker{font-size:15px;color:var(--gold);margin-top:4px}
+.hero-title{font-size:clamp(50px,13.5vw,104px)}
+.hero-names{font-size:clamp(30px,8vw,54px);color:var(--gold)}
+.hero-date{font-size:16px;color:var(--silver);margin-top:6px}
+.hero-date b{color:var(--gold);font-weight:normal;margin:0 5px;font-size:.8em}
+.hero-art{position:relative;flex:1;width:100%;max-width:620px;min-height:44svh;margin-top:6px;z-index:1}
+.moon-halo{position:absolute;left:50%;top:0;width:110%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(159,195,255,.22),rgba(159,195,255,.06) 40%,transparent 66%)}
+.hero-moon{position:absolute;left:50%;top:0;width:70%;opacity:.95}
+.family{position:absolute;left:50%;bottom:0;width:108%;max-width:none;z-index:3;
+  -webkit-mask:linear-gradient(to bottom,#000 80%,transparent 100%);mask:linear-gradient(to bottom,#000 80%,transparent 100%);
+  filter:drop-shadow(0 -6px 24px rgba(159,195,255,.25))}
+
+/* section shell — compact */
+.sec{position:relative;z-index:2;padding:48px 18px 36px}
+.head{text-align:center;margin-bottom:20px}
+.head h2{font-size:clamp(38px,10vw,60px)}
+.head .sub{font-size:16px;color:var(--mist)}
+.head-orn{width:min(46vw,200px);margin:0 auto 2px;opacity:.9}
+
+/* পাত্র–পাত্রী: crowned cards + gathchora knot */
+.pair{display:flex;flex-direction:column;align-items:center;gap:6px}
+.crown-card{position:relative;width:min(88vw,360px);text-align:center;padding:74px 22px 22px;margin-top:62px;
+  background:var(--panel);border:1px solid rgba(255,199,102,.45);border-radius:22px;
+  box-shadow:inset 0 0 0 6px rgba(7,13,36,.5),inset 0 0 0 7px rgba(201,211,238,.22),0 20px 40px -20px rgba(0,0,0,.7)}
+.crown-card::after{content:"";position:absolute;left:50%;bottom:-7px;width:14px;height:14px;margin-left:-7px;transform:rotate(45deg);background:var(--gold);box-shadow:0 0 12px rgba(255,199,102,.7)}
+.cc-crown{position:absolute;left:50%;top:-66px;width:116px;transform:translateX(-50%);filter:drop-shadow(0 6px 14px rgba(0,0,0,.45))}
+.bride .cc-crown{width:140px;top:-58px}
+.cc-label{font-size:28px;color:var(--gold)}
+.cc-name{font-size:clamp(36px,10vw,46px);color:var(--moon);line-height:1.2;text-shadow:0 0 14px rgba(159,195,255,.35)}
+.cc-parents{list-style:none;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.cc-parents li{font-size:17px;line-height:1.75}
+.cc-parents span{color:var(--gold);margin-right:8px}
+.cc-parents span::after{content:" ·"}
+.knot{position:relative;width:180px;display:grid;place-items:center;margin:6px 0 -40px}
+.knot img{width:100%;filter:drop-shadow(0 6px 14px rgba(0,0,0,.4))}
+.knot span{position:absolute;top:30%;font-size:34px;color:var(--moon);width:46px;height:46px;display:grid;place-items:center;border-radius:50%;
+  background:rgba(7,13,36,.75);border:1.5px solid var(--gold);line-height:1}
+
+/* letter: moonlit window */
+.window-wrap{position:relative;display:flex;flex-direction:column;align-items:center}
+.win-bride{position:absolute;z-index:4;width:96px;left:-6px;bottom:24px;filter:drop-shadow(0 8px 16px rgba(0,0,0,.5))}
+.window{position:relative;width:min(88vw,460px);perspective:1400px;border:2px solid rgba(201,211,238,.55);border-radius:6px;padding:10px;
+  background:linear-gradient(180deg,rgba(28,42,94,.55),rgba(14,24,64,.75));box-shadow:0 0 0 5px rgba(7,13,36,.6),0 0 0 6.5px rgba(201,211,238,.25),0 30px 70px -20px rgba(0,0,0,.7)}
+.win-inside{position:relative;border:1px solid var(--line);border-radius:3px;padding:34px 22px 28px;text-align:center;overflow:hidden;
+  background:radial-gradient(ellipse 80% 60% at 80% 0%,rgba(159,195,255,.18),transparent 60%),linear-gradient(180deg,#0b1434,#121c42)}
+.wi-corner{position:absolute;width:84px;opacity:.55}
+.wi-corner.tl{top:6px;left:6px}
+.wi-corner.br{bottom:6px;right:6px;transform:rotate(180deg)}
+.wl{position:relative;font-size:19px;line-height:1.9;margin-bottom:12px}
+.wi-sign{display:flex;flex-direction:column;align-items:center;margin:4px 0 0}
+.wi-sign span{font-size:16px;color:var(--mist)}
+.wi-sign b{font-size:38px;color:var(--gold);font-weight:normal;text-shadow:0 0 14px rgba(255,199,102,.35)}
+.shutter{position:absolute;top:10px;bottom:10px;width:calc(50% - 10px);z-index:3;transform-style:preserve-3d;transition:transform 1.4s cubic-bezier(.6,.05,.2,1),opacity 1.4s;
+  background:repeating-linear-gradient(45deg,transparent 0 13px,rgba(201,211,238,.22) 13px 14.5px),repeating-linear-gradient(-45deg,transparent 0 13px,rgba(201,211,238,.22) 13px 14.5px),linear-gradient(180deg,#1a2656,#0f1840);
+  border:1.5px solid rgba(201,211,238,.5);box-shadow:inset 0 0 0 8px rgba(7,13,36,.5),inset 0 0 0 9px rgba(201,211,238,.3)}
+.shutter.left{left:10px;transform-origin:left center}
+.shutter.right{right:10px;transform-origin:right center}
+.shutter i{position:absolute;top:50%;width:10px;height:22px;margin-top:-11px;border-radius:5px;background:linear-gradient(#ffe0a0,#c9963c);box-shadow:0 0 10px rgba(255,199,102,.6)}
+.shutter.left i{right:12px}.shutter.right i{left:12px}
+/* shutters fold back flat against the wall so they never stick out of the screen */
+.window.open .shutter.left{transform:rotateY(-88deg)}
+.window.open .shutter.right{transform:rotateY(88deg)}
+.window.open .shutter{pointer-events:none;opacity:.35}
+.win-sill{position:absolute;left:-12px;right:-12px;bottom:-12px;height:11px;border-radius:3px;background:linear-gradient(180deg,#c9d3ee,#6b7aa8);opacity:.75}
+.win-paan{position:absolute;right:-10px;bottom:-34px;width:120px;z-index:4;filter:drop-shadow(0 6px 12px rgba(0,0,0,.5))}
+.win-hint{margin-top:26px;font-size:16px;color:var(--gold);transition:opacity .5s}
+.fireflies{position:absolute;inset:-30px 0;pointer-events:none}
+.fireflies img{position:absolute;width:28px;opacity:0}
+
+/* বধূবরণ দিবস */
+.date-row{display:flex;flex-direction:column;align-items:center;gap:14px}
+.ritual{width:min(56vw,230px);filter:drop-shadow(0 12px 24px rgba(0,0,0,.5))}
+.date-box{display:flex;flex-direction:column;align-items:center;width:100%}
+.medallion{position:relative;width:220px;height:260px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  background:radial-gradient(ellipse at 50% 35%,#fffaf0,#f3e3c3 60%,#d8bb86);
+  box-shadow:0 0 0 5px #0e1840,0 0 0 7px var(--gold2),0 0 40px rgba(255,199,102,.35)}
+.md-alp{position:absolute;inset:8%;width:84%;opacity:.12;filter:brightness(0) sepia(1) saturate(4) hue-rotate(-20deg)}
+.d-month{position:relative;font-size:19px;color:#7a2a2a}
+.kal.d-day{position:relative;font-size:96px;line-height:1;color:var(--sindoor)}
+.d-year{position:relative;font-size:19px;color:#7a2a2a}
+.when{display:flex;justify-content:center;align-items:center;gap:16px;margin:18px 0 0;text-align:center}
+.when span{display:block;font-size:15px;color:var(--mist)}
+.when b{font-weight:normal;font-size:21px;color:var(--moon)}
+.when i{color:var(--gold);font-style:normal}
+.clock{display:flex;justify-content:center;margin:14px auto 0;width:100%;max-width:400px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.clock div{flex:1;text-align:center;padding:8px 0 6px;position:relative}
+.clock div+div::before{content:"✦";position:absolute;left:-7px;top:50%;transform:translateY(-50%);color:var(--gold);font-size:12px}
+.clock b{display:block;font-weight:normal;font-size:28px;line-height:1.2;color:var(--moon)}
+.clock span{font-size:14px;color:var(--mist)}
+
+/* moments: gilt frames */
+.gallery{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 18px 14px;margin:0 -18px;scrollbar-width:none}
+.gallery::-webkit-scrollbar{display:none}
+.frame{flex:0 0 auto;width:170px;scroll-snap-align:center;cursor:zoom-in;text-align:center}
+.frame .gilt{position:relative;display:block;aspect-ratio:4/5;padding:9px;border-radius:4px;
+  background:linear-gradient(135deg,#f6d98d,#b8873a 30%,#ffe6a6 50%,#a97a30 72%,#f1cf80);box-shadow:0 14px 28px -12px rgba(0,0,0,.7)}
+.frame .gilt::before{content:"";position:absolute;inset:6px;border:1px solid rgba(90,60,20,.5);border-radius:2px;pointer-events:none;z-index:2}
+.frame .inner{position:relative;display:block;width:100%;height:100%;overflow:hidden;border-radius:2px;background:radial-gradient(circle at 50% 30%,#2a3a74,#0e1840)}
+.frame .inner img{position:absolute;left:50%;bottom:0;height:100%;width:auto;max-width:none;transform:translateX(-50%)}
+.frame figcaption{font-size:16px;color:var(--gold);margin-top:6px}
+
+/* venue: simple map + plaque */
+.venue-grid{display:flex;flex-direction:column;align-items:center;gap:22px}
+.map-card{width:min(92vw,520px);height:260px;border-radius:16px;overflow:hidden;border:1px solid rgba(255,199,102,.45);box-shadow:0 20px 40px -20px rgba(0,0,0,.7);background:#0e1840}
+.map-card iframe{width:100%;height:100%;border:0}
+.plaque{position:relative;width:min(92vw,440px);text-align:center;padding:26px 22px 24px;background:var(--panel);
+  clip-path:polygon(16px 0,calc(100% - 16px) 0,100% 16px,100% calc(100% - 16px),calc(100% - 16px) 100%,16px 100%,0 calc(100% - 16px),0 16px)}
+.plaque::before{content:"";position:absolute;inset:7px;border:1px solid rgba(255,199,102,.45);pointer-events:none;
+  clip-path:polygon(11px 0,calc(100% - 11px) 0,100% 11px,100% calc(100% - 11px),calc(100% - 11px) 100%,11px 100%,0 calc(100% - 11px),0 11px)}
+.pl-prop{position:absolute;right:12px;top:10px;width:58px;opacity:.9}
+.pl-label{font-size:15px;color:var(--gold)}
+.pl-name{font-size:clamp(26px,7vw,34px);font-weight:normal;line-height:1.4;color:var(--moon);margin:2px 0}
+.pl-addr{font-size:18px}
+.pl-when{font-size:15px;color:var(--mist);margin-top:2px}
+.go{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:8px 26px 8px 20px;border-radius:40px;text-decoration:none;color:#1a1020;font-size:19px;
+  background:linear-gradient(135deg,#ffd98a,#ff9a3c);box-shadow:0 0 24px rgba(255,199,102,.45);position:relative;overflow:hidden}
+.go svg{width:18px;height:18px}
+.go::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-100%);animation:sweep 3.4s ease-in-out infinite}
+@keyframes sweep{0%,60%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+
+/* closing */
+.closing{position:relative;z-index:2;min-height:92svh;overflow:hidden;display:flex;flex-direction:column;align-items:center;padding:8svh 18px 0;text-align:center}
+.cl-lanterns{position:absolute;inset:0;pointer-events:none}
+.cl-lanterns img{position:absolute;width:34px;filter:drop-shadow(0 0 14px rgba(255,170,70,.75))}
+.cl-moon{position:absolute;right:-12%;top:4%;width:min(44vw,320px);opacity:.75}
+.cl-text{position:relative;z-index:4;max-width:640px}
+.cl-orn{width:min(46vw,200px);margin:0 auto 6px}
+.cl-line{font-size:clamp(30px,8vw,50px);line-height:1.45}
+.cl-names{font-size:clamp(30px,8.4vw,48px);color:var(--gold);margin-top:6px}
+.cl-couple{position:relative;z-index:2;width:min(100%,600px);margin-top:10px;
+  -webkit-mask:radial-gradient(ellipse 60% 58% at 50% 46%,#000 38%,transparent 76%);mask:radial-gradient(ellipse 60% 58% at 50% 46%,#000 38%,transparent 76%)}
+.city{position:absolute;left:0;right:0;bottom:0;height:34%;z-index:3;pointer-events:none;
+  background:radial-gradient(ellipse 90% 85% at 50% 100%,rgba(112,98,176,.55),rgba(58,79,143,.22) 45%,transparent 72%)}
+.city img{position:absolute;left:0;width:100%;object-fit:cover;object-position:center bottom;filter:brightness(.55)}
+.city-far{height:92px;bottom:70px;opacity:.6}
+.city-mid{height:96px;bottom:26px;opacity:.85}
+.city-near{height:84px;bottom:0}
+.cl-tap{position:relative;z-index:4;margin:auto 0 18px;font-size:15px;color:var(--gold);opacity:.9}
+
+/* lanterns sent up by taps */
+.fly-lantern{position:fixed;z-index:60;width:34px;pointer-events:none;filter:drop-shadow(0 0 14px rgba(255,170,70,.75))}
+
+/* lightbox */
+.lightbox{position:fixed;inset:0;z-index:80;display:grid;place-items:center;background:rgba(4,8,26,.85);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.lightbox[hidden]{display:none}
+.lightbox figure{text-align:center}
+.lightbox img{max-height:72vh;max-width:86vw;margin:auto;filter:drop-shadow(0 0 30px rgba(159,195,255,.35))}
+.lightbox figcaption{font-size:21px;color:var(--gold);margin-top:6px}
+.lb-close,.lb-nav{position:absolute;width:44px;height:44px;border-radius:50%;background:rgba(201,211,238,.15);border:1px solid var(--line);color:var(--moon);display:grid;place-items:center}
+.lb-close svg,.lb-nav svg{width:22px;height:22px}
+.lb-close{top:16px;right:16px}.lb-nav.prev{left:10px}.lb-nav.next{right:10px}
+
+/* music */
+.music{position:fixed;z-index:70;right:14px;bottom:14px;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:rgba(18,28,66,.75);border:1px solid var(--line);box-shadow:0 0 20px rgba(159,195,255,.25);backdrop-filter:blur(6px)}
+.music[hidden]{display:none}
+.music svg{position:absolute;width:30px;height:30px}
+.mu-moon{fill:var(--moon);opacity:.25}
+.mu-bars{position:relative;display:flex;gap:3px;align-items:flex-end;height:16px}
+.mu-bars i{width:3px;height:30%;border-radius:2px;background:var(--gold)}
+.music.playing .mu-bars i{animation:eq .9s ease-in-out infinite}
+.music.playing .mu-bars i:nth-child(2){animation-delay:.25s}.music.playing .mu-bars i:nth-child(3){animation-delay:.5s}
+@keyframes eq{0%,100%{height:25%}50%{height:100%}}
+
+@media (prefers-reduced-motion:reduce){
+  .in-lights,.g-banana{animation-duration:14s}
+  .lantern-btn{animation-duration:7s}
+}
+
+/* ============ tablet & desktop ============ */
+@media (min-width:860px){
+  body{font-size:20px}
+  .in-moon{right:12%;top:26%;width:min(16vw,220px)}
+  .gate{width:min(20vw,300px);height:min(56svh,520px)}
+  .gate.left{left:3%}.gate.right{right:3%}
+  .in-center{padding-top:20svh}
+  .hero{flex-direction:row;align-items:center;justify-content:center;gap:3vw;padding:6svh 9vw 0;max-width:1500px;margin:0 auto}
+  .pillar{height:92svh;top:6svh}
+  .pillar.left{left:0}.pillar.right{right:0}
+  .hero-text{flex:0 1 500px;padding:0 0 6svh}
+  .hero-art{flex:0 1 620px;height:92svh;min-height:0;align-self:flex-end;margin:0}
+  .hero-title{font-size:min(104px,12svh)}
+  .hero-names{font-size:min(54px,7svh)}
+  .sec{padding:70px 6vw 50px;max-width:1240px;margin:0 auto}
+  .pair{flex-direction:row;justify-content:center;align-items:flex-start;gap:24px}
+  .crown-card{width:360px}
+  .knot{margin:150px 0 0}
+  .window{width:min(60vw,640px)}
+  .win-inside{padding:46px 56px 34px}
+  .win-bride{width:150px;left:calc(50% - 470px);bottom:0}
+  .date-row{flex-direction:row;justify-content:center;gap:6vw}
+  .ritual{width:280px}
+  .date-box{width:auto;min-width:420px}
+  .gallery{justify-content:center;flex-wrap:wrap;overflow:visible;margin:0;gap:26px}
+  .frame{width:200px}
+  .venue-grid{flex-direction:row;justify-content:center;align-items:stretch;gap:30px}
+  .map-card{width:min(46vw,560px);height:auto;min-height:320px}
+  .cl-couple{width:min(50vw,620px)}
+  .cl-moon{right:6%;width:min(20vw,300px)}
+  .city{height:40%}
+  .city-far{height:150px;bottom:110px}
+  .city-mid{height:150px;bottom:40px}
+  .city-near{height:120px}
+  .music{right:22px;bottom:22px}
+}
+
+/* phones: slimmer pillars, date on two tidy lines */
+@media (max-width:859px){
+  .pillar{height:min(54svh,440px);top:3svh}
+  .pillar.left{left:-26px}
+  .pillar.right{right:-34px}
+  .hero-text{padding:0 34px}
+  .hero-date{display:flex;flex-direction:column;align-items:center;line-height:1.6}
+  .hero-date b{display:none}
+}
+
+/* round-2 polish */
+.knot{margin:6px 0 -8px}
+.win-bride{bottom:-46px;left:-12px;width:84px}
+.win-paan{bottom:-48px;width:104px}
+.window-wrap{margin-bottom:26px}
+@media (max-width:859px){
+  /* বধূবরণ দিবস: illustration and medallion side by side, details below */
+  .date-row{display:grid;grid-template-columns:auto auto;grid-template-areas:"ritual medal" "when when" "clock clock";justify-content:center;align-items:center;column-gap:14px;row-gap:0}
+  .date-box{display:contents}
+  .ritual{grid-area:ritual;width:min(38vw,170px)}
+  .medallion{grid-area:medal;width:min(44vw,180px);height:min(52vw,214px)}
+  .kal.d-day{font-size:clamp(64px,18vw,84px)}
+  .d-month,.d-year{font-size:16px}
+  .when{grid-area:when}
+  .clock{grid-area:clock}
+}
+/* a soft night glow behind the landing title so chandeliers never fight the text */
+.in-center::before{content:"";position:absolute;left:50%;top:50%;width:min(92vw,620px);height:min(56svh,480px);transform:translate(-50%,-58%);z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse closest-side,rgba(7,13,36,.82),rgba(7,13,36,.45) 60%,transparent)}
+@media (min-width:860px){.in-lights{width:min(100vw,1200px)}}
+
+/* ================= round 3: full-looking landing & hero ================= */
+/* fairy-light curtain tiled edge to edge */
+.lights-strip{position:absolute;top:0;left:0;right:0;height:clamp(110px,22svh,230px);z-index:1;pointer-events:none;
+  background:url(../assets/img/lights.webp) center top/auto 100% repeat-x;
+  -webkit-mask:linear-gradient(#000 70%,transparent);mask:linear-gradient(#000 70%,transparent);animation:shimmer 4s ease-in-out infinite}
+@keyframes shimmer{0%,100%{filter:brightness(1)}50%{filter:brightness(1.25)}}
+.floral{position:absolute;top:0;width:clamp(120px,24vw,320px);z-index:2;pointer-events:none;
+  -webkit-mask:radial-gradient(ellipse 90% 90% at 100% 0,#000 55%,transparent 100%);mask:radial-gradient(ellipse 90% 90% at 100% 0,#000 55%,transparent 100%)}
+.floral.fr{right:0}
+.floral.fl{left:0;transform:scaleX(-1)}
+.chand{position:absolute;top:clamp(40px,7svh,80px);width:clamp(74px,15vw,190px);z-index:2;transform-origin:top center;animation:swingc 6s ease-in-out infinite;pointer-events:none;
+  filter:drop-shadow(0 10px 18px rgba(0,0,0,.45))}
+.chand.c1{left:12%}
+.chand.c2{right:12%;animation-delay:-3s}
+@keyframes swingc{0%,100%{rotate:-2deg}50%{rotate:2deg}}
+/* a glowing alpona on the floor beneath the lantern */
+.floor{position:absolute;left:50%;bottom:-4svh;width:min(110vw,820px);aspect-ratio:1;transform:translateX(-50%) perspective(600px) rotateX(68deg);z-index:1;pointer-events:none}
+.floor img{width:100%;opacity:.5;filter:drop-shadow(0 0 12px rgba(255,199,102,.6)) sepia(.6) saturate(2) hue-rotate(-12deg);animation:spin 80s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.in-moon{top:auto;bottom:34svh;right:-6%;opacity:.35}
+
+/* hero: same ballroom dressing + a faint alpona behind the title */
+.hero .lights-strip{z-index:1}
+.hero .floral{z-index:3}
+.hero-alp{position:absolute;z-index:0;left:50%;top:26svh;width:min(90vw,620px);transform:translateX(-50%);opacity:.08;pointer-events:none}
+.hero .pillar{top:clamp(70px,12svh,140px)}
+/* family: no box edges — soft fade on the sides and the bottom */
+.family{-webkit-mask:linear-gradient(to bottom,#000 78%,transparent 100%),linear-gradient(to right,transparent 0,#000 7%,#000 93%,transparent 100%);
+  -webkit-mask-composite:source-in;mask:linear-gradient(to bottom,#000 78%,transparent 100%),linear-gradient(to right,transparent 0,#000 7%,#000 93%,transparent 100%);mask-composite:intersect}
+
+/* বধূবরণ দিবস: story photo with its lower edge melting into the night */
+.ritual{-webkit-mask:linear-gradient(to bottom,#000 62%,transparent 98%);mask:linear-gradient(to bottom,#000 62%,transparent 98%);filter:drop-shadow(0 0 30px rgba(159,195,255,.25))}
+
+/* venue: gilt map frame */
+.map-frame{position:relative;width:min(92vw,520px);padding:16px;margin-top:14px;border-radius:14px;
+  background:linear-gradient(135deg,#f6d98d,#b8873a 28%,#ffe6a6 50%,#a97a30 72%,#f1cf80);box-shadow:0 24px 50px -22px rgba(0,0,0,.8),0 0 30px rgba(255,199,102,.2)}
+.map-frame::before{content:"";position:absolute;inset:8px;border-radius:9px;border:1px solid rgba(90,60,20,.55);pointer-events:none;z-index:2}
+.mf-map{position:relative;height:250px;border-radius:8px;overflow:hidden;background:#0e1840;box-shadow:inset 0 0 0 2px rgba(90,60,20,.4)}
+.mf-map iframe{width:100%;height:100%;border:0;filter:sepia(.18) saturate(.9)}
+.mf-map::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 40px rgba(14,24,64,.55)}
+.mf-ribbon{position:absolute;left:50%;top:-16px;transform:translateX(-50%);z-index:3;padding:2px 22px;font-size:17px;color:#fff6e0;border-radius:4px;
+  background:linear-gradient(180deg,#d0213f,#9b1730);box-shadow:0 6px 14px rgba(0,0,0,.4)}
+.mf-ribbon::before,.mf-ribbon::after{content:"";position:absolute;top:6px;border:12px solid #8a1428;z-index:-1}
+.mf-ribbon::before{left:-16px;border-left-color:transparent}
+.mf-ribbon::after{right:-16px;border-right-color:transparent}
+.mf-corner{position:absolute;width:56px;z-index:3;pointer-events:none;filter:brightness(0) sepia(1) saturate(5) hue-rotate(-15deg) brightness(.55)}
+.mf-corner.tl{top:4px;left:4px}
+.mf-corner.tr{top:4px;right:4px;transform:scaleX(-1)}
+.mf-corner.bl{bottom:4px;left:4px;transform:scaleY(-1)}
+.mf-corner.br{bottom:4px;right:4px;transform:scale(-1)}
+.mf-pin{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-26px 0 0 -13px;z-index:2;pointer-events:none;
+  border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:linear-gradient(135deg,#ff6b6b,#d0213f);box-shadow:0 4px 10px rgba(0,0,0,.5)}
+.mf-pin i{position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#fff}
+.mf-pin::after{content:"";position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;border:2px solid #ffc766;animation:pin 1.8s ease-out infinite}
+@keyframes pin{from{transform:scale(1);opacity:.9}to{transform:scale(2.6);opacity:0}}
+.mf-ghat{position:absolute;bottom:-26px;width:44px;z-index:4;pointer-events:none;filter:drop-shadow(0 6px 10px rgba(0,0,0,.5))}
+.mf-ghat.l{left:-18px}.mf-ghat.r{right:-18px}
+.venue-grid{gap:30px}
+
+/* live lanterns drifting up behind every section */
+.bg-lanterns{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.bg-lanterns img{position:absolute;bottom:-60px;filter:drop-shadow(0 0 12px rgba(255,170,70,.7))}
+.sec > :not(.bg-lanterns){position:relative;z-index:1}
+
+@media (min-width:860px){
+  .floor{width:min(70vw,900px);bottom:-10svh}
+  .chand.c1{left:16%}.chand.c2{right:16%}
+  .hero-alp{left:28%;top:22svh;width:min(40vw,600px);opacity:.09}
+  .hero .pillar{height:calc(100svh - clamp(70px,12svh,140px))}
+  .map-frame{width:min(46vw,560px);margin-top:0}
+  .mf-map{height:100%;min-height:300px}
+  .venue-grid{align-items:center}
+}
+.floor{width:min(96vw,520px);bottom:-22svh;transform-origin:50% 100%}
+.floor img{opacity:.3}
+@media (min-width:860px){.floor{width:min(46vw,620px);bottom:-30svh}}
+.plaque{padding-top:44px}
+.pl-prop{top:8px;right:50%;width:42px;transform:translateX(50%)}
+
+/* =====================================================================
+   MUSLIM NIGHT EDITION — half moon, mosques, gold Islamic ornaments
+   fonts: Great Vibes (names) · Reem Kufi (labels) · Lora (text) · Aref Ruqaa (Arabic) · Gulzar (Urdu)
+   ===================================================================== */
+:root{--emerald:#5fd3a8;--gold-line:#e6c271}
+body{font-family:"Lora",Georgia,serif;font-size:18.5px;line-height:1.75}
+.gv{font-family:"Great Vibes",cursive;font-weight:normal;line-height:1.15}
+.kufi{font-family:"Reem Kufi",sans-serif;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.ruqaa{font-family:"Aref Ruqaa",serif;line-height:1.7}
+.gulzar{font-family:"Gulzar","Aref Ruqaa",serif;line-height:2}
+.ld-text,.in-hint,.cl-tap,.win-hint,.lightbox figcaption,.frame figcaption{font-family:inherit}
+
+/* ---------- landing ---------- */
+.corner{position:absolute;top:10px;width:clamp(90px,24vw,220px);z-index:3;pointer-events:none;filter:drop-shadow(0 0 8px rgba(230,194,113,.35))}
+.corner.tl{left:10px}
+.corner.tr{right:10px}
+.in-moon{top:9svh;right:4%;bottom:auto;width:clamp(90px,26vw,240px);opacity:1;filter:drop-shadow(0 0 30px rgba(159,195,255,.5))}
+.in-star{position:absolute;top:calc(9svh + clamp(10px,3vw,30px));right:calc(4% + clamp(78px,24vw,220px));width:clamp(34px,9vw,70px);z-index:2;filter:drop-shadow(0 0 14px rgba(255,199,102,.7));animation:twinkle 3s ease-in-out infinite}
+.in-star.s2{top:calc(9svh + clamp(70px,18vw,170px));right:calc(4% + clamp(40px,11vw,110px));width:clamp(18px,5vw,36px);animation-delay:-1.4s}
+@keyframes twinkle{0%,100%{transform:scale(1) rotate(0);opacity:1}50%{transform:scale(.82) rotate(12deg);opacity:.75}}
+.in-arch{position:absolute;left:50%;top:15svh;width:min(86vw,520px);height:min(74svh,700px);transform:translateX(-50%);z-index:1;object-fit:fill;opacity:.95;filter:drop-shadow(0 0 14px rgba(230,194,113,.35))}
+.in-city{position:absolute;left:0;right:0;bottom:0;height:34svh;z-index:2;pointer-events:none;
+  background:radial-gradient(ellipse 90% 80% at 50% 100%,rgba(112,98,176,.55),rgba(58,79,143,.22) 45%,transparent 72%)}
+.in-city img{position:absolute;left:0;width:100%;object-fit:cover;object-position:center bottom;filter:brightness(.5)}
+.in-city .c-far{height:clamp(80px,14svh,150px);bottom:clamp(40px,8svh,100px);opacity:.55}
+.in-city .c-mid{height:clamp(70px,12svh,140px);bottom:clamp(14px,3svh,40px);opacity:.8}
+.in-city .c-near{height:clamp(56px,9svh,110px);bottom:0}
+.in-center{padding:22svh 30px 22svh}
+.in-center::before{width:min(80vw,480px);height:min(50svh,420px)}
+.in-bismillah{font-size:clamp(24px,7vw,40px);color:var(--gold-line);direction:rtl;text-shadow:0 0 14px rgba(230,194,113,.45)}
+.moon-div{display:flex;align-items:center;justify-content:center;gap:6px;margin:4px 0 2px}
+.moon-div i{width:clamp(40px,14vw,90px);height:1px;background:linear-gradient(90deg,transparent,var(--gold-line))}
+.moon-div i:last-child{background:linear-gradient(270deg,transparent,var(--gold-line))}
+.moon-div img{width:24px}
+.moon-div img.sm{width:10px;margin:-14px 0 0 -10px}
+.in-names{font-size:clamp(50px,14vw,96px);color:var(--moon);white-space:nowrap;text-shadow:0 0 20px rgba(159,195,255,.45)}
+.in-names span,.hero-names span{color:var(--gold);font-size:.6em;margin:0 4px}
+.in-kicker{font-size:13px;color:var(--emerald);margin:2px 0 0}
+.lantern-btn{margin-top:14px;width:min(26vw,130px)}
+
+/* ---------- hero ---------- */
+.hero .corner{top:8px}
+.hero-alp{position:absolute;z-index:0;left:50%;top:14svh;width:min(92vw,560px);transform:translateX(-50%);opacity:.1;pointer-events:none;animation:spin 120s linear infinite}
+@keyframes spin{to{rotate:360deg}}
+.hero{padding-top:12svh}
+.hero-text{padding:0 22px;z-index:3}
+.hero-dua{font-size:clamp(20px,5.6vw,30px);color:var(--gold-line);direction:rtl}
+.hero-kicker{font-size:14px;font-style:italic;color:var(--silver);max-width:420px;line-height:1.5;margin-top:0}
+.hero-names{font-size:clamp(50px,14vw,96px);color:var(--moon);white-space:nowrap;margin:2px 0;text-shadow:0 0 20px rgba(159,195,255,.45)}
+.hero-title{font-size:clamp(14px,3.6vw,18px);color:var(--emerald)}
+.hero-date{font-size:16px;color:var(--silver);margin-top:6px}
+.hero-urdu{font-size:24px;color:var(--gold-line);margin-top:2px}
+.hero-art{z-index:2}
+.hero-moon{width:62%;top:2%}
+.hero-star{position:absolute;right:12%;top:6%;width:clamp(30px,9vw,70px);filter:drop-shadow(0 0 14px rgba(255,199,102,.7));animation:twinkle 3s ease-in-out infinite}
+.hero-couple{position:absolute;left:50%;bottom:0;height:88%;width:auto;max-width:none;z-index:3;filter:drop-shadow(0 0 22px rgba(159,195,255,.25))}
+.hero-city{z-index:1;height:30%}
+.hero-city img{filter:brightness(.5)}
+
+/* ---------- section heads ---------- */
+.head h2{font-size:clamp(42px,11vw,66px)}
+.head-orn{width:clamp(56px,16vw,90px);opacity:.9}
+.sub-ur{font-size:22px;color:var(--emerald);margin-top:-4px}
+
+/* ---------- bride & groom ---------- */
+.cc-crown{width:120px;top:-74px}
+.bride .cc-crown{width:84px;top:-80px}
+.crown-card{margin-top:78px;padding-top:68px}
+.cc-label{font-size:13px;color:var(--emerald)}
+.cc-name{font-family:"Great Vibes",cursive;font-size:clamp(42px,11vw,52px);text-shadow:0 0 16px rgba(159,195,255,.35)}
+.cc-parents li{font-size:17px;line-height:1.6}
+.cc-parents span{display:block;color:var(--gold);font-style:italic;margin:0}
+.cc-parents span::after{content:""}
+.knot{width:170px}
+.knot span{top:auto;bottom:-6px;font-family:"Great Vibes",cursive;font-size:36px}
+
+/* ---------- letter ---------- */
+.win-bride{width:110px;left:-14px;bottom:-40px}
+.win-paan{width:84px;right:-8px;bottom:-40px}
+.wi-ayah{font-size:clamp(26px,7vw,36px);color:var(--gold-line);direction:rtl;margin-bottom:0}
+.wi-ayah-en{font-style:italic;color:var(--silver);font-size:17px}
+.wi-ayah-en cite{display:block;font-style:normal;font-family:"Reem Kufi",sans-serif;font-size:12px;letter-spacing:.14em;color:var(--emerald);margin-top:2px}
+.wl{font-size:18px}
+.wi-sign b{font-family:"Great Vibes",cursive;font-size:34px}
+.wi-corner{filter:none;opacity:.6}
+
+/* ---------- nikah day ---------- */
+.ritual{-webkit-mask:none;mask:none;filter:drop-shadow(0 0 24px rgba(159,195,255,.3))}
+.medallion{background:radial-gradient(ellipse at 50% 35%,#16244f,#0e1840 65%,#0a1230);box-shadow:0 0 0 5px #0e1840,0 0 0 7px var(--gold-line),0 0 40px rgba(230,194,113,.35)}
+.md-alp{opacity:.22;filter:none}
+.d-month,.d-year{font-size:15px;color:var(--gold-line)}
+.kufi.d-day{font-family:"Reem Kufi",sans-serif;font-size:clamp(64px,18vw,88px);line-height:1;color:var(--moon);letter-spacing:0}
+.d-hijri{position:relative;font-size:13px;font-style:italic;color:var(--emerald);margin-top:2px}
+.clock b{font-family:"Reem Kufi",sans-serif;font-weight:500}
+
+/* ---------- moments ---------- */
+.frame .inner{background:radial-gradient(circle at 50% 35%,#24345f,#0e1840)}
+.frame .inner img{height:94%}
+
+/* ---------- celebrations ---------- */
+.plaque{padding-top:62px}
+.pl-prop{top:-6px;right:50%;width:92px;transform:translateX(50%)}
+.vc-tabs{display:inline-flex;gap:6px;margin:0 0 6px;padding:4px;border-radius:30px;background:rgba(7,13,36,.6);border:1px solid rgba(230,194,113,.45)}
+.vc-tabs button{font-size:12px;padding:6px 16px;border-radius:24px;color:var(--gold-line)}
+.vc-tabs button.on{background:linear-gradient(135deg,#ffd98a,#e0a64a);color:#1a1020}
+.pl-urdu{font-size:26px;color:var(--emerald);line-height:1.8}
+.pl-label{font-size:15px}
+.pl-name{font-family:"Lora",serif;font-weight:500}
+.mf-ribbon{background:linear-gradient(180deg,#1f6b57,#14493b);font-family:"Reem Kufi",sans-serif;letter-spacing:.12em;text-transform:uppercase;font-size:13px}
+.mf-ribbon::before,.mf-ribbon::after{border-color:#103a2f}
+.mf-ribbon::before{border-left-color:transparent}
+.mf-ribbon::after{border-right-color:transparent}
+.mf-corner{filter:none;opacity:.85}
+.mf-ghat{width:40px}
+
+/* ---------- closing ---------- */
+.cl-ar{font-size:clamp(26px,7vw,38px);color:var(--gold-line);direction:rtl}
+.cl-line{font-size:clamp(38px,10vw,58px);line-height:1.25}
+.cl-names{font-size:13px;color:var(--emerald);margin-top:8px}
+.cl-couple{width:auto;height:min(40svh,360px);-webkit-mask:none;mask:none;margin-top:14px;filter:drop-shadow(0 0 24px rgba(159,195,255,.3))}
+.cl-moon{opacity:.9}
+
+@media (min-width:860px){
+  .in-center{padding-top:24svh}
+  .in-arch{width:min(46vw,560px)}
+  .hero{padding-top:10svh}
+  .hero-text{padding-bottom:12svh}
+  .hero-alp{left:30%;top:16svh;width:min(42vw,620px)}
+  .hero-couple{height:78%}
+  .hero-city{height:34%}
+  .cl-couple{height:min(42svh,400px)}
+}
+.in-names{font-size:clamp(42px,11.5vw,92px)}
+.hero-names{font-size:clamp(44px,12vw,92px)}
+.cl-tap{max-width:72%;text-align:center}
+
+/* ================= FX layer: motion + interaction ================= */
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+/* gold light running around the bride & groom cards */
+.crown-card::before{content:"";position:absolute;inset:-1.5px;border-radius:inherit;padding:1.5px;pointer-events:none;z-index:0;
+  background:conic-gradient(from var(--a),transparent 0 70%,#ffe7a8 80%,#e6c271 86%,transparent 92%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
+  animation:spin-a 5s linear infinite}
+.crown-card.bride::before{animation-delay:-2.5s}
+@keyframes spin-a{to{--a:360deg}}
+.crown-card > *{position:relative;z-index:1}
+.crown-card > .cc-crown{position:absolute}
+/* sehra & tikka sway like they're hanging */
+.cc-crown{transform-origin:50% 0;animation:sway-crown 4.5s ease-in-out infinite}
+.bride .cc-crown{animation-duration:3.6s;animation-delay:-1s}
+@keyframes sway-crown{0%,100%{rotate:-3deg}50%{rotate:3deg}}
+/* shimmering gold calligraphy */
+.in-bismillah,.hero-dua,.wi-ayah,.cl-ar{background:linear-gradient(100deg,#e6c271 0 38%,#fff6d8 48%,#ffe7a8 52%,#e6c271 62% 100%);background-size:260% 100%;
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;text-shadow:none;
+  filter:drop-shadow(0 0 10px rgba(230,194,113,.45));animation:shine-ar 5s ease-in-out infinite}
+@keyframes shine-ar{0%,25%{background-position:100% 0}75%,100%{background-position:0 0}}
+/* gentle breathing for the couple and the moon */
+.hero-couple{animation:breathe-c 5s ease-in-out infinite}
+@keyframes breathe-c{0%,100%{scale:1}50%{scale:1.018}}
+.hero-moon,.in-moon,.cl-moon{animation:moonglow 6s ease-in-out infinite}
+@keyframes moonglow{0%,100%{filter:drop-shadow(0 0 26px rgba(159,195,255,.45))}50%{filter:drop-shadow(0 0 46px rgba(159,195,255,.8))}}
+/* rosettes keep turning slowly */
+.head-orn{animation:orn-glow 4s ease-in-out infinite}
+@keyframes orn-glow{0%,100%{filter:drop-shadow(0 0 4px rgba(230,194,113,.25))}50%{filter:drop-shadow(0 0 12px rgba(230,194,113,.7))}}
+/* tilt glare on gilt frames */
+.frame .gilt::after{content:"";position:absolute;inset:0;border-radius:4px;pointer-events:none;z-index:3;
+  background:radial-gradient(circle at var(--gx,50%) var(--gy,0%),rgba(255,255,255,.35),transparent 45%);opacity:0;transition:opacity .3s}
+.frame:hover .gilt::after{opacity:1}
+.fx-tilt{will-change:transform}
+/* countdown digits flip */
+.clock b{display:inline-block;transform-origin:50% 60%}
+.clock b.flip{animation:flip .5s ease-out}
+@keyframes flip{0%{transform:rotateX(90deg);opacity:.3}100%{transform:rotateX(0);opacity:1}}
+/* rings box invites a tap */
+.knot img{animation:bob-r 3.2s ease-in-out infinite}
+@keyframes bob-r{0%,100%{translate:0 0}50%{translate:0 -6px}}
+/* sparkles, words, shooting stars, progress */
+.fx-spark{position:fixed;z-index:75;pointer-events:none;filter:drop-shadow(0 0 6px rgba(255,231,168,.8))}
+.fx-word{position:fixed;z-index:76;pointer-events:none;transform:translateX(-50%);font-family:"Great Vibes",cursive;font-size:34px;color:#ffe7a8;white-space:nowrap;
+  text-shadow:0 0 14px rgba(230,194,113,.8),0 0 2px #fff}
+.fx-shoot{position:fixed;z-index:4;pointer-events:none;opacity:0}
+.fx-progress{position:fixed;left:0;right:0;top:0;height:3px;z-index:72;pointer-events:none}
+.fx-progress i{display:block;height:100%;width:calc(var(--p,0) * 100%);background:linear-gradient(90deg,#1f6b57,#e6c271)}
+.fx-progress img{position:absolute;top:-8px;left:calc(var(--p,0) * 100%);width:18px;transform:translateX(-50%);filter:drop-shadow(0 0 6px rgba(230,194,113,.8))}
+body.locked .fx-progress{display:none}
+/* phones: breathing room between the rings box and the bride's tikka */
+@media (max-width:859px){.knot{margin:10px 0 40px}}
+@media (prefers-reduced-motion:reduce){
+  .crown-card::before{animation-duration:10s}
+  .cc-crown{animation-duration:8s}
+  .head-orn{animation-duration:8s}
+}

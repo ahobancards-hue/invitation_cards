@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "muslim1",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "http.server", "5519", "--directory", "site"],
+      "port": 5519
+    },
+    {
+      "name": "muslim2",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "http.server", "5520", "--directory", "D:\\wedding_resvp\\muslim-site-2\\site"],
+      "port": 5520
+    }
+  ]
+}

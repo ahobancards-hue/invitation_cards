@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>শুভ বৌভাত · ঋত্বিক ও মেঘলা</title>
+<meta name="description" content="ঋত্বিক ও মেঘলার শুভ বৌভাত — ১৯ ডিসেম্বর ২০২৬, সন্ধ্যা ৬:৩০, দ্য রয়্যাল অর্কিড ব্যাঙ্কোয়েট, সল্টলেক, কলকাতা">
+<meta property="og:title" content="শুভ বৌভাত · ঋত্বিক ও মেঘলা">
+<meta property="og:description" content="বধূবরণ দিবস · ১৯ ডিসেম্বর ২০২৬ · শনিবার · সন্ধ্যা ৬:৩০">
+<meta property="og:image" content="assets/img/family.webp">
+<meta name="theme-color" content="#070d24">
+<link rel="preload" href="assets/fonts/kalpana.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/rajon.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/lipishree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="locked">
+
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="sky-glow" aria-hidden="true"></div>
+
+<div id="loader" aria-hidden="true">
+  <div class="ld-moon"></div>
+  <p class="ld-text">নিমন্ত্রণ সাজানো হচ্ছে…</p>
+</div>
+
+<!-- ============ LANDING: the wedding gate ============ -->
+<section id="intro" aria-label="বধূবরণ — ফানুস জ্বালান">
+  <div class="lights-strip" aria-hidden="true"></div>
+  <img class="floral fl" src="assets/img/floral-corner.webp" alt="" aria-hidden="true">
+  <img class="floral fr" src="assets/img/floral-corner.webp" alt="" aria-hidden="true">
+  <img class="chand c1" src="assets/img/chandelier.webp" alt="" aria-hidden="true">
+  <img class="chand c2" src="assets/img/chandelier.webp" alt="" aria-hidden="true">
+  <img class="in-moon" src="assets/img/moon.webp" alt="" aria-hidden="true">
+  <div class="floor" aria-hidden="true"><img src="assets/img/alp-mandala.webp" alt=""></div>
+  <!-- Bengali wedding entrance: banana plant + mangal ghat on each side -->
+  <div class="gate left" aria-hidden="true"><img class="g-banana" src="assets/img/banana.webp" alt=""><img class="g-ghat" src="assets/img/mangal-ghat.webp" alt=""></div>
+  <div class="gate right" aria-hidden="true"><img class="g-banana" src="assets/img/banana.webp" alt=""><img class="g-ghat" src="assets/img/mangal-ghat.webp" alt=""></div>
+  <div class="in-center">
+    <p class="in-kicker">শুভ বৌভাতের নিমন্ত্রণ</p>
+    <svg class="chandan" viewBox="0 0 300 60" aria-hidden="true"><g class="dots"></g></svg>
+    <h1 class="kal in-title glow">বধূবরণ</h1>
+    <div class="in-pair">
+      <img src="assets/img/topor.webp" alt="" aria-hidden="true">
+      <p class="rajon in-names" aria-label="ঋত্বিক ও মেঘলা">FwZ¡K <span>I</span> ‡gNjv</p>
+      <img src="assets/img/mukut.webp" alt="" aria-hidden="true">
+    </div>
+    <button class="lantern-btn" id="lantern" aria-label="ফানুসটি জ্বালান">
+      <span class="lb-halo"></span>
+      <img class="lb-unlit" src="assets/img/lantern-unlit.webp" alt="">
+      <img class="lb-lit" src="assets/img/lantern-lit.webp" alt="">
+    </button>
+    <p class="in-hint"><i></i>ফানুসটি ছুঁয়ে জ্বালান</p>
+  </div>
+</section>
+
+<main id="site" aria-hidden="true">
+
+  <!-- ============ HERO: family under the moon, between the pillars ============ -->
+  <section class="hero" id="hero">
+    <div class="lights-strip" aria-hidden="true"></div>
+    <img class="floral fl" src="assets/img/floral-corner.webp" alt="" aria-hidden="true">
+    <img class="floral fr" src="assets/img/floral-corner.webp" alt="" aria-hidden="true">
+    <img class="hero-alp" src="assets/img/alp-mandala.webp" alt="" aria-hidden="true">
+    <img class="pillar left" src="assets/img/pillar-left.webp" alt="" aria-hidden="true">
+    <img class="pillar right" src="assets/img/pillar-right.webp" alt="" aria-hidden="true">
+    <div class="hero-text">
+      <svg class="chandan" viewBox="0 0 300 60" aria-hidden="true"><g class="dots"></g></svg>
+      <p class="hero-kicker">বধূবরণের সন্ধ্যায় সাদর আমন্ত্রণ</p>
+      <h2 class="kal hero-title glow">শুভ বৌভাত</h2>
+      <p class="rajon hero-names" aria-label="ঋত্বিক ও মেঘলা">FwZ¡K <span>I</span> ‡gNjv</p>
+      <p class="hero-date"><span>১৯ ডিসেম্বর ২০২৬</span> <b>✦</b> <span>শনিবার · সন্ধ্যা ৬:৩০</span></p>
+    </div>
+    <div class="hero-art">
+      <div class="moon-halo"></div>
+      <img class="hero-moon" src="assets/img/moon.webp" alt="" aria-hidden="true">
+      <img class="family" src="assets/img/family.webp" alt="সেনগুপ্ত ও দত্ত পরিবার — নবদম্পতির সঙ্গে">
+    </div>
+  </section>
+
+  <!-- ============ পাত্র–পাত্রী: crowned cards tied by the gathchora ============ -->
+  <section class="sec couple" id="couple">
+    <header class="head">
+      <img class="head-orn" src="assets/img/alp-lotus.webp" alt="" aria-hidden="true">
+      <h2 class="kal glow">বর ও বধূ</h2>
+    </header>
+    <div class="pair">
+      <article class="crown-card groom">
+        <img class="cc-crown" src="assets/img/topor.webp" alt="টোপর">
+        <p class="rajon cc-label" aria-label="পাত্র">cvÎ</p>
+        <h3 class="rajon cc-name" aria-label="ঋত্বিক সেনগুপ্ত">FwZ¡K ‡mb¸ß</h3>
+        <ul class="cc-parents">
+          <li><span>পিতা</span>শ্রী অনিরুদ্ধ সেনগুপ্ত</li>
+          <li><span>মাতা</span>শ্রীমতী শর্মিষ্ঠা সেনগুপ্ত</li>
+        </ul>
+      </article>
+      <div class="knot" aria-hidden="true">
+        <img src="assets/img/gathchora.webp" alt="">
+        <span class="kal">ও</span>
+      </div>
+      <article class="crown-card bride">
+        <img class="cc-crown" src="assets/img/mukut.webp" alt="মুকুট">
+        <p class="rajon cc-label" aria-label="পাত্রী">cvÎx</p>
+        <h3 class="rajon cc-name" aria-label="মেঘলা দত্ত">‡gNjv `Ë</h3>
+        <ul class="cc-parents">
+          <li><span>পিতা</span>শ্রী সৌমেন কুমার দত্ত</li>
+          <li><span>মাতা</span>শ্রীমতী রূপা দত্ত</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ letter: the moonlit window ============ -->
+  <section class="sec letter" id="letter">
+    <header class="head">
+      <img class="head-orn" src="assets/img/alp-divider.webp" alt="" aria-hidden="true">
+      <h2 class="kal glow">এক নতুন সম্পর্কের উদযাপনে</h2>
+    </header>
+    <div class="window-wrap">
+      <img class="win-bride" src="assets/img/bride-paan.webp" alt="" aria-hidden="true">
+      <div class="window" id="window">
+        <div class="win-inside">
+          <img class="wi-corner tl" src="assets/img/alp-corner.webp" alt="" aria-hidden="true">
+          <img class="wi-corner br" src="assets/img/alp-corner.webp" alt="" aria-hidden="true">
+          <p class="wl">দুটি হৃদয়ের মিলনে শুরু হয়েছে এক নতুন পথচলা। সেই আনন্দের মুহূর্ত আপনজনদের সঙ্গে ভাগ করে নিতে আমাদের এই ক্ষুদ্র আয়োজন।</p>
+          <p class="wl">নবদম্পতিকে আশীর্বাদ ও ভালোবাসায় ভরিয়ে দিতে আপনাদের সপরিবারে উপস্থিতি একান্তভাবে কামনা করি।</p>
+          <div class="wl wi-sign"><span>সস্নেহ আমন্ত্রণে</span><b class="kal">দত্ত পরিবার</b></div>
+        </div>
+        <button class="shutter left" aria-label="জানালা খুলুন"><i></i></button>
+        <button class="shutter right" aria-label="জানালা খুলুন"><i></i></button>
+        <div class="win-sill"></div>
+        <img class="win-paan" src="assets/img/paan-pair.webp" alt="" aria-hidden="true">
+      </div>
+      <p class="win-hint" id="winHint">জানালাটি ছুঁয়ে খুলুন</p>
+      <div class="fireflies" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- ============ বধূবরণ দিবস: the kulo ritual + date medallion ============ -->
+  <section class="sec date" id="date">
+    <header class="head">
+      <img class="head-orn" src="assets/img/alp-lotus.webp" alt="" aria-hidden="true">
+      <h2 class="kal glow">বধূবরণ দিবস</h2>
+    </header>
+    <div class="date-row">
+      <img class="ritual" src="assets/img/pose1.webp" alt="ঋত্বিক ও মেঘলা">
+      <div class="date-box">
+        <div class="medallion" aria-label="১৯ ডিসেম্বর ২০২৬">
+          <img class="md-alp" src="assets/img/alp-mandala2.webp" alt="" aria-hidden="true">
+          <p class="d-month">ডিসেম্বর</p>
+          <p class="kal d-day">১৯</p>
+          <p class="d-year">২০২৬</p>
+        </div>
+        <div class="when">
+          <div><span>বার</span><b>শনিবার</b></div>
+          <i aria-hidden="true">✦</i>
+          <div><span>সময়</span><b>সন্ধ্যা ৬:৩০ মিনিট</b></div>
+        </div>
+        <div class="clock" id="clock" aria-live="polite">
+          <div><b data-k="d">০০</b><span>দিন</span></div>
+          <div><b data-k="h">০০</b><span>ঘণ্টা</span></div>
+          <div><b data-k="m">০০</b><span>মিনিট</span></div>
+          <div><b data-k="s">০০</b><span>সেকেন্ড</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ moments: gilt frames ============ -->
+  <section class="sec moments" id="moments">
+    <header class="head">
+      <img class="head-orn" src="assets/img/alp-divider.webp" alt="" aria-hidden="true">
+      <h2 class="kal glow">আমাদের মুহূর্ত</h2>
+      <p class="sub">পাশে সরান, ছুঁয়ে বড় করে দেখুন</p>
+    </header>
+    <div class="gallery" id="gallery"></div>
+  </section>
+
+  <!-- ============ venue: simple map + details ============ -->
+  <section class="sec venue" id="venue">
+    <header class="head">
+      <img class="head-orn" src="assets/img/alp-lotus.webp" alt="" aria-hidden="true">
+      <h2 class="kal glow">অনুষ্ঠানস্থল</h2>
+    </header>
+    <div class="venue-grid">
+      <div class="plaque">
+        <img class="pl-prop" src="assets/img/topor-set.webp" alt="" aria-hidden="true">
+        <p class="pl-label">শুভেচ্ছা ও প্রীতিভোজ</p>
+        <h3 class="pl-name">দ্য রয়্যাল অর্কিড ব্যাঙ্কোয়েট</h3>
+        <p class="pl-addr">বিধাননগর, সল্টলেক, কলকাতা</p>
+        <p class="pl-when">১৯ ডিসেম্বর ২০২৬ · সন্ধ্যা ৬:৩০</p>
+        <a class="go" href="https://www.google.com/maps/search/?api=1&query=The%20Royal%20Orchid%20Banquet%20Bidhannagar%20Salt%20Lake%20Kolkata" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" fill="currentColor"/></svg>
+          <span>পথ দেখুন</span>
+        </a>
+      </div>
+      <!-- map in a gilt frame with a ribbon label and a glowing pin -->
+      <div class="map-frame">
+        <span class="mf-ribbon">পথনির্দেশ</span>
+        <img class="mf-corner tl" src="assets/img/alp-corner.webp" alt="" aria-hidden="true">
+        <img class="mf-corner tr" src="assets/img/alp-corner.webp" alt="" aria-hidden="true">
+        <img class="mf-corner bl" src="assets/img/alp-corner.webp" alt="" aria-hidden="true">
+        <img class="mf-corner br" src="assets/img/alp-corner.webp" alt="" aria-hidden="true">
+        <div class="mf-map">
+          <iframe id="map" title="দ্য রয়্যাল অর্কিড ব্যাঙ্কোয়েট — মানচিত্র" data-src="https://maps.google.com/maps?q=The%20Royal%20Orchid%20Banquet%2C%20Bidhannagar%2C%20Salt%20Lake%2C%20Kolkata&z=14&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          <span class="mf-pin" aria-hidden="true"><i></i></span>
+        </div>
+        <img class="mf-ghat l" src="assets/img/mangal-ghat.webp" alt="" aria-hidden="true">
+        <img class="mf-ghat r" src="assets/img/mangal-ghat.webp" alt="" aria-hidden="true">
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ closing ============ -->
+  <section class="closing" id="closing">
+    <div class="cl-lanterns" aria-hidden="true"></div>
+    <img class="cl-moon" src="assets/img/moon.webp" alt="" aria-hidden="true">
+    <div class="cl-text">
+      <img class="cl-orn" src="assets/img/alp-divider.webp" alt="" aria-hidden="true">
+      <p class="kal cl-line glow">আপনাদের আগমনেই আমাদের আনন্দের সন্ধ্যা হয়ে উঠবে স্মরণীয়।</p>
+      <p class="rajon cl-names" aria-label="ঋত্বিক ও মেঘলা">FwZ¡K <span>I</span> ‡gNjv</p>
+    </div>
+    <img class="cl-couple" src="assets/img/couple-lantern.webp" alt="ঋত্বিক ও মেঘলা ফানুস ওড়াচ্ছেন">
+    <div class="city" aria-hidden="true">
+      <img class="city-far" src="assets/img/sky-far.webp" alt="">
+      <img class="city-mid" src="assets/img/sky-mid.webp" alt="">
+      <img class="city-near" src="assets/img/sky-near.webp" alt="">
+    </div>
+    <p class="cl-tap">যেকোনো জায়গায় ছুঁয়ে একটি ফানুস ওড়ান</p>
+  </section>
+</main>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="ছবি" hidden>
+  <button class="lb-close" aria-label="বন্ধ করুন"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  <button class="lb-nav prev" aria-label="আগের ছবি"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button class="lb-nav next" aria-label="পরের ছবি"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+</div>
+
+<button class="music" id="music" aria-label="গান চালু / বন্ধ" aria-pressed="false" hidden>
+  <svg viewBox="0 0 40 40" aria-hidden="true"><path class="mu-moon" d="M26 8a13 13 0 1 0 6 21A11 11 0 0 1 26 8z"/></svg>
+  <span class="mu-bars"><i></i><i></i><i></i></span>
+</button>
+<audio id="audio" src="assets/audio/music.mp3" loop preload="auto"></audio>
+
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

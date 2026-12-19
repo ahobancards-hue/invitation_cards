@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Arjun &amp; Ananya | Wedding Invitation</title>
+<meta name="description" content="You are warmly invited to the wedding of Arjun and Ananya, 12 February 2027.">
+<meta name="theme-color" content="#5e0b0e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Montserrat:wght@500;700&family=Pinyon+Script&family=Satisfy&family=Tiro+Devanagari+Sanskrit&display=swap">
+<link rel="preload" as="image" href="assets/img/cover.jpg">
+<link rel="stylesheet" href="css/style.css">
+<noscript><style>#cover{display:none}body{overflow:auto!important}.rv{opacity:1!important;transform:none!important}</style></noscript>
+</head>
+<body class="locked">
+
+<div id="cover">
+  <div class="c-stage">
+    <video id="envVideo" src="assets/video/open.mp4" poster="assets/img/cover.jpg" playsinline preload="auto"></video>
+    <p id="envLine">With love and blessings,|we invite you to the wedding of|Arjun|&amp;|Ananya</p>
+  </div>
+  <button id="openBtn" type="button" aria-label="Open the invitation"><span class="tap">Tap to Open</span></button>
+</div>
+<div id="flash" aria-hidden="true"></div>
+
+<main>
+  <section id="hero" data-theme="day">
+    <div class="h-bg" id="hBg">
+      <picture class="p-day"><source media="(orientation:landscape)" srcset="assets/img/day-wide.webp"><img src="assets/img/day.webp" alt="A couple walking hand in hand towards a flower mandap beside a lake"></picture>
+      <picture class="p-night"><source media="(orientation:landscape)" srcset="assets/img/night-wide.webp"><img src="assets/img/night.webp" alt=""></picture>
+    </div>
+    <div class="flies" id="flies" aria-hidden="true"></div>
+    <button id="theme" type="button" aria-label="Switch between day and night" aria-pressed="false"><span>☀</span><span>☾</span><i></i></button>
+    <div class="h-text" id="hText">
+      <p class="caps">We are getting married</p>
+      <h1><span>Arjun</span><em>&amp;</em><span>Ananya</span></h1>
+      <p class="h-date">Friday · 12 February 2027<span>Kolkata</span></p>
+    </div>
+    <div class="cue" id="cue" aria-hidden="true">Scroll to explore<b></b></div>
+  </section>
+
+  <section id="detail" class="light">
+    <div class="toran" aria-hidden="true"></div>
+    <div class="petals" data-n="12" aria-hidden="true"></div>
+    <div class="emblem rv"><img src="assets/img/emblem.webp" alt="Lord Ganesha"></div>
+    <p class="mantra rv" lang="sa">॥ ॐ गणेशाय नमः ॥</p>
+    <p class="shloka rv" lang="sa">वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ ।<br>निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥</p>
+    <p class="lead rv">With the blessings of our elders, we request the pleasure of your gracious presence at the wedding celebration of</p>
+    <div class="person rv">
+      <h2>Arjun</h2>
+      <p>Son of Mrs. Madhumita &amp; Mr. Subrata Banerjee</p>
+      <p>Grandson of Late Haripada Banerjee</p>
+    </div>
+    <p class="with rv">with</p>
+    <div class="person rv">
+      <h2>Ananya</h2>
+      <p>Daughter of Mrs. Sharmila &amp; Mr. Debashis Mukherjee</p>
+      <p>Granddaughter of Late Nirmal Mukherjee</p>
+    </div>
+  </section>
+
+  <section id="date" class="dark" data-when="2027-02-12T19:00:00+05:30">
+    <div class="petals" data-n="14" aria-hidden="true"></div>
+    <p class="caps rv">Save the date</p>
+    <h2 class="rv">Scratch the hearts to<br>reveal our wedding day</h2>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><clipPath id="hc" clipPathUnits="objectBoundingBox"><path d="M.5 .98C.2 .76 0 .56 0 .31C0 .13 .12 0 .27 0C.37 0 .46 .06 .5 .15C.54 .06 .63 0 .73 0C.88 0 1 .13 1 .31C1 .56 .8 .76 .5 .98Z"/></clipPath></svg>
+    <div class="hearts rv">
+      <div class="heart"><div><small>Day</small><b>12</b></div><canvas tabindex="0" role="button" aria-label="Reveal the day"></canvas></div>
+      <div class="heart"><div><small>Month</small><b>Feb</b></div><canvas tabindex="0" role="button" aria-label="Reveal the month"></canvas></div>
+      <div class="heart"><div><small>Year</small><b>2027</b></div><canvas tabindex="0" role="button" aria-label="Reveal the year"></canvas></div>
+    </div>
+    <p class="touch" id="touch">☝ Touch and rub here</p>
+    <div id="reveal" aria-live="polite">
+      <h3>12th February</h3>
+      <p class="caps">Wedding Day · 7:00 PM onwards</p>
+      <div class="count">
+        <div><b id="cdD">0</b><small>Days</small></div><div><b id="cdH">0</b><small>Hours</small></div>
+        <div><b id="cdM">0</b><small>Minutes</small></div><div><b id="cdS">0</b><small>Seconds</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="moments" class="light">
+    <div class="toran" aria-hidden="true"></div>
+    <div class="petals" data-n="10" aria-hidden="true"></div>
+    <p class="caps rv">Highlights of joy</p>
+    <h2 class="rv">Our Beautiful Moments</h2>
+    <div class="frame rv">
+      <div class="slides" id="slides">
+        <img class="on" src="assets/img/c1.webp" alt="Laughing together under a shower of petals" loading="lazy">
+        <img src="assets/img/c2.webp" alt="Walking arm in arm in an old courtyard" loading="lazy">
+        <img src="assets/img/c3.webp" alt="A close black and white embrace" loading="lazy">
+        <img src="assets/img/c4.webp" alt="Holding coloured smoke at sunset" loading="lazy">
+        <img src="assets/img/c5.webp" alt="Silhouette against fairy lights" loading="lazy">
+      </div>
+    </div>
+    <div class="dots" id="dots"></div>
+  </section>
+
+  <section id="venue" class="light alt">
+    <p class="caps rv">Where love awaits</p>
+    <h2 class="rv">Our Wedding Venue</h2>
+    <article class="v-card rv">
+      <div class="v-pic"><img id="vImg" src="assets/img/venue.webp" alt="Decorated wedding hall with a chandelier and flower aisle" loading="lazy"></div>
+      <h3>Shubho Mangal Banquet</h3>
+      <p class="caps">Wedding ceremony &amp; dinner</p>
+      <p class="v-time">Evening · 7:00 PM onwards</p>
+      <p>Southern Avenue, Lake Market,<br>Kolkata, West Bengal 700029</p>
+      <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Southern+Avenue+Kolkata+700029">View on Maps</a>
+    </article>
+  </section>
+
+  <section id="end" class="dark">
+    <div class="petals" data-n="14" aria-hidden="true"></div>
+    <div class="emblem rv"><img src="assets/img/emblem.webp" alt="" loading="lazy"></div>
+    <p class="caps rv">With all our love</p>
+    <h2 class="rv">Thank You</h2>
+    <p class="msg rv">Your presence and blessings will make our day complete. We cannot wait to celebrate with you.</p>
+    <p class="beat rv" aria-hidden="true">❤</p>
+    <p class="names rv">Arjun &amp; Ananya</p>
+    <p class="dotted rv">12 · 02 · 2027</p>
+    <button class="btn ghost rv" id="toTop" type="button">Back to the invitation</button>
+    <p class="regards rv">With regards,<br>Banerjee &amp; Mukherjee families</p>
+    <p class="credit">Made with love by <b>Nimontron</b></p>
+  </section>
+</main>
+
+<button id="sound" type="button" aria-label="Music on or off" aria-pressed="true" hidden>♫</button>
+<audio id="bgm" src="assets/audio/music.mp3" loop preload="auto"></audio>
+<script src="js/main.js"></script>
+</body>
+</html>
