@@ -1,0 +1,33 @@
+{
+  "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/(css|js)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    }
+  ],
+  "functions": {
+    "api/page.js": {
+      "includeFiles": "{index.html,api/_portal.html}"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/:seg",
+      "destination": "/api/page?seg=:seg"
+    }
+  ]
+}

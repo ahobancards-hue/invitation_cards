@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<base href="/">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Invitation Panel · Anjali &amp; Tridip</title>
+<style>
+  :root {
+    --ivory: #fbf6ea; --paper: #fffaf0; --emerald: #134733; --maroon: #6e1423;
+    --gold: #d99a0b; --gold-lt: #f2d27a; --brown: #3b2a14;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100svh; padding: 24px 16px 40px;
+    background: radial-gradient(ellipse at 50% 0%, #5a0e1b, #2b070e 70%);
+    color: var(--brown); font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    display: grid; place-items: center;
+  }
+  .card {
+    width: 100%; max-width: 500px; padding: 28px 22px; border-radius: 16px;
+    background: var(--ivory); box-shadow: 0 24px 54px rgba(0,0,0,.5), inset 0 0 0 2px var(--gold);
+  }
+  .head { text-align: center; margin-bottom: 22px; }
+  .head small { display: block; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--maroon); }
+  .head h1 { margin: 4px 0 4px; font-size: 24px; color: var(--emerald); }
+  .head p { margin: 0; font-size: 13.5px; color: #6b5636; }
+
+  label { display: block; font-size: 13px; font-weight: 700; color: var(--emerald); margin-bottom: 6px; }
+  input[type="text"] {
+    width: 100%; padding: 13px 14px; border-radius: 10px; border: 1.5px solid rgba(19,71,51,.28);
+    background: #fff; font-size: 16px; color: var(--brown); outline: none; transition: border-color .2s;
+  }
+  input[type="text"]:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(217,154,11,.18); }
+
+  .field { margin-bottom: 18px; }
+  .url-box {
+    display: flex; gap: 8px; align-items: center; padding: 11px 12px; border-radius: 10px;
+    background: #f4ecd8; border: 1px dashed rgba(168,114,0,.5); font-size: 13.5px; word-break: break-all;
+  }
+  .url-box span { flex: 1; color: var(--emerald); font-weight: 600; }
+  .mini-btn {
+    flex: none; padding: 7px 12px; border-radius: 7px; border: 1px solid var(--gold);
+    background: #fff; color: var(--brown); font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+  .mini-btn:active { transform: scale(.97); }
+
+  .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 13px 14px; border-radius: 10px; border: 0; font-size: 15px; font-weight: 700;
+    cursor: pointer; text-decoration: none; transition: transform .15s, opacity .15s;
+  }
+  .btn:active { transform: scale(.98); }
+  .btn-copy { background: var(--emerald); color: var(--gold-lt); }
+  .btn-wa { background: #1f8f4e; color: #fff; }
+  .status { text-align: center; font-size: 12.5px; font-weight: 600; color: var(--maroon); min-height: 18px; margin-top: 12px; }
+</style>
+</head>
+<body>
+  <main class="card">
+    <div class="head">
+      <small>Invitation Generator</small>
+      <h1>Anjali &amp; Tridip</h1>
+      <p>Enter guest name for a unique personal link, or leave blank for the general link.</p>
+    </div>
+
+    <div class="field">
+      <label for="guestName">Guest Name (Optional)</label>
+      <input id="guestName" type="text" placeholder="e.g. Rahul Da" autocomplete="off" maxlength="50">
+    </div>
+
+    <div class="field">
+      <label>Generated Invitation Link</label>
+      <div class="url-box">
+        <span id="urlPreview"></span>
+        <button class="mini-btn" id="copyUrlBtn" type="button">Copy Link</button>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-copy" id="copyMsgBtn" type="button">Copy Message</button>
+      <a class="btn btn-wa" id="waBtn" href="#" target="_blank" rel="noopener">Share on WhatsApp</a>
+    </div>
+    <p class="status" id="status"></p>
+  </main>
+
+  <script>
+    const BASE = location.origin;
+    const guestInput = document.getElementById('guestName');
+    const urlEl = document.getElementById('urlPreview');
+    const waBtn = document.getElementById('waBtn');
+    const statusEl = document.getElementById('status');
+
+    let currentUrl = BASE + '/';
+    let currentMsg = '';
+    let timer = 0;
+
+    function buildMessage(name, url) {
+      const greeting = name ? `Dear ${name},\n` : '';
+      return `${greeting}You are cordially invited to the wedding of Anjali & Tridip! 💍✨
+
+📅 Date: 29th January 2027 (Friday) · 6:58 PM
+📍 Venue: Shibalay Marriage Hall, Sarathpalli, Sankrail, Howrah
+
+Tap to open ${name ? 'your personal ' : 'the '}invitation:
+${url}`;
+    }
+
+    function render(name, url) {
+      currentUrl = url;
+      currentMsg = buildMessage(name, url);
+      urlEl.textContent = url;
+      waBtn.href = 'https://wa.me/?text=' + encodeURIComponent(currentMsg);
+    }
+
+    async function updateLink() {
+      const name = guestInput.value.trim();
+      if (!name) {
+        render('', BASE + '/');
+        return;
+      }
+      try {
+        const res = await fetch('/api/sign', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name })
+        });
+        const data = await res.json();
+        if (guestInput.value.trim() === name && data.path) {
+          render(name, BASE + data.path);
+        }
+      } catch {
+        statusEl.textContent = 'Could not generate signed link. Please try again.';
+      }
+    }
+
+    guestInput.addEventListener('input', () => {
+      clearTimeout(timer);
+      statusEl.textContent = '';
+      if (!guestInput.value.trim()) {
+        render('', BASE + '/');
+        return;
+      }
+      timer = setTimeout(updateLink, 220);
+    });
+
+    async function copyText(text, label) {
+      try {
+        await navigator.clipboard.writeText(text);
+        statusEl.textContent = label + ' copied!';
+      } catch {
+        statusEl.textContent = 'Copy failed — please copy manually.';
+      }
+    }
+
+    document.getElementById('copyUrlBtn').addEventListener('click', () => copyText(currentUrl, 'Link'));
+    document.getElementById('copyMsgBtn').addEventListener('click', () => copyText(currentMsg, 'Message'));
+
+    render('', BASE + '/');
+  </script>
+</body>
+</html>

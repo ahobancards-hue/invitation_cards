@@ -1,0 +1,8 @@
+{
+  "functions": {
+    "api/page.js": { "includeFiles": "{index.html,api/_portal.html}" }
+  },
+  "rewrites": [
+    { "source": "/:seg", "destination": "/api/page?seg=:seg" }
+  ]
+}

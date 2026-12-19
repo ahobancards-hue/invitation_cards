@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Invitation Links · Sanjana &amp; Arijit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--ivory:#fbf4e6;--ivory2:#f2e2c4;--sindoor:#c1121f;--maroon:#4e0912;--ink:#3a0a10;--ink-soft:#6b3a2e;--gold:#d4a04a;--gold-soft:#e8cfa0;--teal:#1d5a2c}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100svh;font-family:"Montserrat",Georgia,serif;color:var(--ink);background:radial-gradient(ellipse at 50% 20%,#fffaf0,var(--ivory2) 70%);
+  display:grid;place-items:center;padding:28px 16px}
+.card{position:relative;width:min(100%,460px);text-align:center;padding:42px 26px 30px;border-radius:220px 220px 26px 26px;background:linear-gradient(180deg,#fffaf0,#fbf4e6 70%,#f5e6cc);
+  border:1.5px solid var(--gold);box-shadow:inset 0 0 0 7px #fffaf0,inset 0 0 0 8.5px var(--gold-soft),0 24px 50px -24px rgba(78,9,18,.45)}
+h1{font-family:"Alex Brush",cursive;font-weight:400;font-size:clamp(38px,10.5vw,52px);line-height:1.15;color:var(--sindoor)}
+.names{font-family:"Alex Brush",serif;font-size:30px;color:var(--maroon);margin:2px 0 22px}
+.url.busy{opacity:.45}
+input{width:100%;font:inherit;font-size:17px;color:var(--ink);padding:13px 16px;border-radius:14px;border:1.5px solid var(--gold);background:#fff;outline:none;transition:border-color .2s,box-shadow .2s}
+input:focus{border-color:var(--sindoor);box-shadow:0 0 0 4px rgba(193,18,31,.15)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;font:inherit;font-size:15px;font-weight:600;color:#fff;
+  padding:12px 22px;border-radius:40px;text-decoration:none;background:linear-gradient(135deg,var(--sindoor),var(--maroon));box-shadow:0 12px 24px -10px rgba(78,9,18,.7);transition:transform .2s,opacity .2s}
+.btn:active{transform:scale(.97)}.btn:disabled{opacity:.6;cursor:wait}
+.btn svg{width:20px;height:20px;flex:none}
+.result{margin-top:16px;padding-top:18px;border-top:1px dashed var(--gold);display:none}
+.result.on{display:block;animation:in .5s cubic-bezier(.2,.8,.2,1)}
+.url{display:block;width:100%;font-family:ui-monospace,Consolas,monospace;font-size:13px;line-height:1.5;color:var(--teal);word-break:break-all;
+  padding:12px 14px;border-radius:12px;background:#fff;border:1px solid var(--gold-soft);text-decoration:none}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.wa{background:linear-gradient(135deg,#25d366,#128c4b);box-shadow:0 12px 24px -10px rgba(18,140,75,.7)}
+.err{color:#b3261e;font-size:13px;margin-top:10px;min-height:1em}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,30px);opacity:0;padding:10px 20px;border-radius:30px;background:var(--maroon);color:#fff;font-size:14px;
+  box-shadow:0 10px 30px rgba(0,0,0,.25);transition:.35s;pointer-events:none}
+.toast.on{transform:translate(-50%,0);opacity:1}
+@keyframes in{from{opacity:0;transform:translateY(12px)}}
+</style>
+</head>
+<body>
+<main class="card">
+  <h1>Invitation Links</h1>
+  <p class="names">Sanjana &amp; Arijit</p>
+
+  <form id="f" autocomplete="off" onsubmit="return false">
+    <input id="name" maxlength="60" placeholder="Guest name" aria-label="Guest name">
+    <p class="err" id="err" role="alert"></p>
+  </form>
+
+  <section class="result on" id="result" aria-live="polite">
+    <a class="url" id="url" target="_blank" rel="noopener"></a>
+    <div class="row">
+      <button class="btn" id="copy" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z" fill="currentColor"/></svg>
+        <span>Copy</span>
+      </button>
+      <button class="btn wa" id="wa" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4 5.2 5.2 0 0 0 3.2.7 2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>
+        <span>WhatsApp</span>
+      </button>
+    </div>
+  </section>
+</main>
+<div class="toast" id="toast">Invitation copied — paste it anywhere</div>
+
+<script>
+(() => {
+  const TOKEN = '__TOKEN__';
+  const $ = s => document.querySelector(s);
+  const HOME = location.origin + '/';
+  let state = { name: '', url: HOME }, pending = null, timer = 0, seq = 0;
+
+  const message = ({ name, url }) =>
+`Dear ${name || 'Family & Friends'},
+
+With the blessings of our elders, we, the Chatterjee family, joyfully invite you and your family to the wedding of our daughter
+💍 *Sanjana (Juhi)* with *Arijit (Shubho)* 💍
+
+✨ *Wedding* · Friday, 29 January 2027 · 7:00 PM
+📍 Binapani Anushthan Bhavan, Police Line, Suri, Birbhum
+
+💌 Open your invitation card:
+${url}
+
+Your gracious presence and blessings will make our joy complete.
+
+With warm regards,
+Sri Sanjay Chatterjee & Smt. Suparna Chatterjee`;
+
+  function show() {
+    $('#url').textContent = state.url; $('#url').href = state.url;
+  }
+
+  async function build(name) {
+    const my = ++seq;
+    if (!name) { state = { name: '', url: HOME }; show(); return; }
+    $('#url').classList.add('busy');
+    try {
+      const r = await fetch('/api/invite', { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-admin-token': TOKEN }, body: JSON.stringify({ name }) });
+      const d = await r.json();
+      if (!d.ok) throw new Error(d.error || 'Something went wrong');
+      if (my === seq) { state = { name: d.name, url: location.origin + d.path }; $('#err').textContent = ''; show(); }
+    } catch (err) {
+      if (my === seq) $('#err').textContent = err.message;
+    } finally {
+      if (my === seq) $('#url').classList.remove('busy');
+    }
+  }
+
+  $('#name').addEventListener('input', e => {
+    clearTimeout(timer);
+    const name = e.target.value.trim();
+    $('#url').classList.toggle('busy', !!name);
+    pending = new Promise(res => { timer = setTimeout(() => build(name).then(res), name ? 350 : 0); });
+  });
+  const ready = () => pending || Promise.resolve();
+
+  async function copy(text) {
+    try { await navigator.clipboard.writeText(text); return true; } catch (_) {}
+    const t = document.createElement('textarea');
+    t.value = text; t.setAttribute('readonly', ''); t.style.cssText = 'position:fixed;opacity:0;top:0';
+    document.body.appendChild(t); t.select();
+    const ok = document.execCommand('copy'); t.remove(); return ok;
+  }
+  function toast(txt) {
+    const t = $('#toast'); t.textContent = txt;
+    t.classList.add('on'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('on'), 2200);
+  }
+  $('#copy').addEventListener('click', async () => {
+    await ready();
+    toast(await copy(message(state)) ? 'Invitation copied — paste it anywhere' : 'Could not copy — please copy the link');
+  });
+  $('#wa').addEventListener('click', async () => {
+    const w = window.open('', '_blank');
+    await ready();
+    const u = 'https://wa.me/?text=' + encodeURIComponent(message(state));
+    if (w) w.location = u; else location.href = u;
+  });
+
+  show();
+})();
+</script>
+</body>
+</html>

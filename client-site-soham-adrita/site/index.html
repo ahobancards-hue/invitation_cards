@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Soham &amp; Adrita · Wedding Reception</title>
+<meta name="description" content="Wedding Reception of Soham Chakraborty &amp; Adrita Chakrabarti — Wednesday, 24 February 2027, 7:00 PM onwards at Anandaloke, Soharai More, Raiganj.">
+<meta property="og:title" content="Soham &amp; Adrita · Wedding Reception">
+<meta property="og:description" content="Reception · Wednesday, 24 February 2027, 7:00 PM onwards · Anandaloke, Soharai More, Raiganj">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://soham-adrita-reception-invitation.vercel.app/">
+<meta property="og:image" content="https://soham-adrita-reception-invitation.vercel.app/og.jpg?v=2">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Soham &amp; Adrita">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f7ece9">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/img/bg-peacock.webp" as="image">
+<link rel="preload" href="assets/img/bg-arch.webp" as="image">
+<link rel="preload" href="assets/img/landing.webp" as="image">
+<link rel="preload" href="assets/img/hero-name.webp" as="image">
+<link rel="preload" href="assets/img/hero-rec.webp" as="image">
+<link rel="preload" href="assets/vendor/gsap.min.js" as="script">
+<link rel="stylesheet" href="css/style.css?v=15">
+</head>
+<body class="locked">
+
+<!-- desktop backdrop -->
+<div class="backdrop" aria-hidden="true"></div>
+
+<!-- ========== LOADER ========== -->
+<div id="loader" aria-hidden="true">
+  <div class="loader-mandala"></div>
+  <p class="loader-text">Preparing your invitation…</p>
+  <div class="loader-bar"><i></i></div>
+</div>
+
+<!-- ========== INTRO: ENVELOPE ========== -->
+<section id="intro" aria-label="Reception invitation envelope">
+  <div class="intro-bg"></div>
+  <div class="intro-glow"></div>
+  <div class="rays" aria-hidden="true"></div>
+  <img class="intro-toran" src="assets/img/toran.webp" alt="" aria-hidden="true">
+  <div class="intro-center">
+    <p class="intro-dear" hidden>Dear <b id="inviteeName"></b>,<span class="invited">you are invited for</span></p>
+    <img class="calli-bodhu" src="assets/img/landing.webp" alt="Wedding Reception">
+    <p class="intro-sub"><span class="nm">Soham</span> <span class="amp">&amp;</span> <span class="nm">Adrita</span></p>
+    <button class="envelope" id="envelope" aria-label="Open the invitation envelope">
+      <span class="env-glow"></span>
+      <img class="env-open" src="assets/img/env-open.webp" alt="">
+      <img class="env-burst" src="assets/img/burst-big.webp" alt="">
+      <img class="env-closed" src="assets/img/env-closed.webp" alt="">
+      <img class="env-seal" src="assets/img/seal-broken.webp" alt="">
+    </button>
+    <p class="tap-hint"><span class="ripple"></span>Tap to open</p>
+  </div>
+</section>
+
+<!-- ========== MAIN ========== -->
+<main id="site" aria-hidden="true">
+
+  <!-- progress vine -->
+  <div class="progress" aria-hidden="true"><i></i><img src="assets/img/flower0.webp" alt=""></div>
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero-bg" data-speed="0.35"></div>
+    <div class="hero-mist"></div>
+    <div class="sparkles" aria-hidden="true"></div>
+    <!-- arch "invitation panel" behind the text -->
+    <div class="hero-frame" aria-hidden="true">
+      <div class="hf-glow"></div>
+      <div class="hf-mandala"></div>
+      <img class="hf-couple" src="assets/img/couple-stand.webp?v=17" alt="">
+      <img class="hf-vine l" src="assets/img/vine-v1.webp" alt="">
+      <img class="hf-vine r" src="assets/img/vine-v2.webp" alt="">
+      <img class="hf-burst l" src="assets/img/burst-small.webp" alt="">
+      <img class="hf-burst r" src="assets/img/burst-small.webp" alt="">
+    </div>
+    <img class="hero-toran" src="assets/img/toran.webp" alt="" aria-hidden="true">
+    <div class="hero-content">
+      <p class="kicker">Cordial Invitation</p>
+      <img class="calli-names" src="assets/img/hero-name.webp" alt="Soham &amp; Adrita">
+      <h1 class="rajon hero-title shine">Wedding Reception</h1>
+      <p class="hero-date">24 February 2027 · Wednesday</p>
+      <p class="hero-venue">Anandaloke · Soharai More, Raiganj</p>
+      <img class="hero-sign" src="assets/img/hero-rec.webp" alt="Reception">
+    </div>
+    <a class="scroll-cue" href="#couple"><span>Scroll Down</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </section>
+
+  <!-- GROOM & BRIDE -->
+  <section class="sec couple" id="couple">
+    <img class="sec-vine left" src="assets/img/vine-v1.webp" alt="" aria-hidden="true">
+    <img class="sec-vine right" src="assets/img/vine-v2.webp" alt="" aria-hidden="true">
+    <header class="sec-head">
+      <img class="divider" src="assets/img/divider.webp" alt="" aria-hidden="true">
+      <h2 class="rajon shine">Groom &amp; Bride</h2>
+    </header>
+
+    <article class="arch-card groom" data-from="left">
+      <div class="arch-mandala"></div>
+      <img class="card-sprig s1" src="assets/img/sprig0.webp" alt="" aria-hidden="true">
+      <img class="card-sprig s2" src="assets/img/sprig4.webp" alt="" aria-hidden="true">
+      <p class="rajon card-label">The Groom</p>
+      <h3 class="person">Soham Chakraborty</h3>
+      <div class="mini-div"></div>
+      <p class="rel">Son of</p>
+      <p class="parents">Mr. Salil Kumar Chakraborty</p>
+      <p class="parents">Mrs. Lipika Chakraborty</p>
+    </article>
+
+    <div class="couple-mid">
+      <div class="halo"></div>
+      <img class="couple-art" src="assets/img/couple-sofa.webp?v=13" alt="Soham and Adrita">
+      <span class="and">&amp;</span>
+    </div>
+
+    <article class="arch-card bride" data-from="right">
+      <div class="arch-mandala"></div>
+      <img class="card-sprig s1" src="assets/img/sprig1.webp" alt="" aria-hidden="true">
+      <img class="card-sprig s2" src="assets/img/sprig5.webp" alt="" aria-hidden="true">
+      <p class="rajon card-label">The Bride</p>
+      <h3 class="person">Adrita Chakrabarti</h3>
+      <div class="mini-div"></div>
+      <p class="rel">Daughter of</p>
+      <p class="parents">Mr. Prasenjit Chakrabarti</p>
+      <p class="parents">Mrs. Nupur Chakrabarti</p>
+    </article>
+  </section>
+
+  <!-- DATE: flower scratch -->
+  <section class="sec date" id="date">
+    <div class="alp-bg spin-scroll" aria-hidden="true"></div>
+    <header class="sec-head">
+      <img class="divider" src="assets/img/divider.webp" alt="" aria-hidden="true">
+      <h2 class="rajon shine">Save the Date</h2>
+      <p class="sec-sub">Brush the flowers away to reveal the reception day</p>
+    </header>
+
+    <div class="scratch-wrap">
+      <div class="scratch-ring"></div>
+      <div class="scratch-card" id="scratchCard">
+        <div class="date-reveal" aria-label="Wednesday, 24 February 2027, 7:00 PM onwards">
+          <p class="rajon d-month">February</p>
+          <p class="d-day">24</p>
+          <p class="d-year">2027</p>
+          <p class="d-bn">Wednesday · 7:00 PM onwards</p>
+          <p class="d-meta">Anandaloke · Raiganj</p>
+        </div>
+        <canvas id="scratch" aria-hidden="true"></canvas>
+        <div class="scratch-hint" id="scratchHint" aria-hidden="true">
+          <svg viewBox="0 0 64 64" class="finger"><path d="M26 30V12a4 4 0 0 1 8 0v14l10 2a6 6 0 0 1 5 7l-3 15a8 8 0 0 1-8 6H31a8 8 0 0 1-6-3l-9-11a4 4 0 0 1 6-5l4 4" fill="#fff" stroke="#9b2c5a" stroke-width="2.5" stroke-linejoin="round"/></svg>
+          <span>Swipe to brush the flowers away</span>
+        </div>
+      </div>
+      <button class="clear-all" id="clearAll" type="button">Reveal the date</button>
+    </div>
+
+    <div class="date-side">
+      <div class="countdown" id="countdown" aria-live="polite">
+        <div><b data-k="d">00</b><span>Days</span></div>
+        <div><b data-k="h">00</b><span>Hours</span></div>
+        <div><b data-k="m">00</b><span>Minutes</span></div>
+        <div><b data-k="s">00</b><span>Seconds</span></div>
+      </div>
+      <a class="btn cal-btn" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Soham%20%26%20Adrita%27s%20Wedding%20Reception&amp;dates=20270224T133000Z%2F20270224T173000Z&amp;ctz=Asia%2FKolkata&amp;details=Wedding%20Reception%20of%20Soham%20Chakraborty%20%26%20Adrita%20Chakrabarti%20%E2%80%94%207%3A00%20PM%20onwards.%0A%0AWith%20warm%20regards%2C%20The%20Chakraborty%20Family&amp;location=Anandaloke%2C%20Soharai%20More%2C%20Raiganj%2C%20West%20Bengal">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2H7zm-2 7h14v11H5V9zm6 2v3H8v2h3v3h2v-3h3v-2h-3v-3h-2z" fill="currentColor"/></svg>
+        <span>Add to Google Calendar</span>
+      </a>
+      <img class="date-couple" src="assets/img/couple-lift.webp?v=13" alt="" aria-hidden="true">
+    </div>
+  </section>
+
+  <!-- CELEBRATIONS: Haldi & Bhat Kapor FIRST, then Wedding & Reception -->
+  <section class="sec events" id="events">
+    <header class="sec-head">
+      <img class="divider" src="assets/img/divider.webp" alt="" aria-hidden="true">
+      <h2 class="rajon shine">Celebrations</h2>
+      <p class="sec-sub">Auspicious rituals &amp; joyous gatherings</p>
+    </header>
+
+    <!-- RITUALS BEFORE WEDDING & RECEPTION (Slightly Bigger Cards) -->
+    <div class="ritual-cards">
+      <article class="ritual-card haldi">
+        <img class="rc-prop" src="assets/img/haldi.webp" alt="Haldi Ceremony">
+        <div class="rc-body">
+          <h3 class="rajon rc-title">Haldi</h3>
+          <p class="rc-date">21 February 2027 · Sunday</p>
+          <p class="rc-time">11:00 AM</p>
+          <p class="rc-venue">Sobitaloy, Milanpara, Raiganj</p>
+          <a class="rc-loc" href="https://maps.app.goo.gl/MZ8HwAYzJG6aBi7BA?g_st=ac" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" fill="currentColor"/></svg>
+            <span>View Location</span>
+          </a>
+        </div>
+      </article>
+
+      <article class="ritual-card bhatkapor">
+        <img class="rc-prop" src="assets/img/bhatkapor.webp" alt="Bhat Kapor Ceremony">
+        <div class="rc-body">
+          <h3 class="rajon rc-title">Bhat Kapor</h3>
+          <p class="rc-date">24 February 2027 · Wednesday</p>
+          <p class="rc-time">01:00 PM</p>
+          <p class="rc-venue">Sobitaloy, Milanpara, Raiganj</p>
+          <a class="rc-loc" href="https://maps.app.goo.gl/MZ8HwAYzJG6aBi7BA?g_st=ac" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" fill="currentColor"/></svg>
+            <span>View Location</span>
+          </a>
+        </div>
+      </article>
+    </div>
+
+    <!-- WEDDING & RECEPTION -->
+    <div class="ev-cards">
+      <article class="ev-card">
+        <img class="evc-icon" src="assets/img/kalash.webp" alt="" aria-hidden="true">
+        <h3 class="rajon evc-title">Wedding</h3>
+        <div class="mini-div"></div>
+        <p class="evc-bn">22 February 2027</p>
+        <p class="evc-en">Monday</p>
+        <p class="evc-day">5:32 PM – 10:16 PM</p>
+        <p class="evc-place">Ghosh Bari, Keyatala Lane,<br>Golpark, Kolkata</p>
+        <a class="btn evc-btn" href="https://maps.app.goo.gl/xnuCRyYxqzNkBLbG7" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" fill="currentColor"/></svg>
+          <span>View Location</span>
+        </a>
+      </article>
+
+      <article class="ev-card">
+        <img class="evc-icon" src="assets/img/diya.webp" alt="" aria-hidden="true">
+        <h3 class="rajon evc-title">Reception</h3>
+        <div class="mini-div"></div>
+        <p class="evc-bn">24 February 2027</p>
+        <p class="evc-en">Wednesday</p>
+        <p class="evc-day">7:00 PM onwards</p>
+        <p class="evc-place">Anandaloke, Soharai More,<br>Raiganj</p>
+        <a class="btn evc-btn" href="https://maps.app.goo.gl/vyo7kyBALYS83SUY6" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" fill="currentColor"/></svg>
+          <span>View Location</span>
+        </a>
+      </article>
+    </div>
+  </section>
+
+  <!-- LETTER (Reception Invitation from Groom's Family) -->
+  <section class="sec chithi" id="chithi">
+    <header class="sec-head">
+      <img class="divider" src="assets/img/divider.webp" alt="" aria-hidden="true">
+      <h2 class="rajon shine">A Letter</h2>
+      <p class="sec-sub">A heartfelt note from our family</p>
+    </header>
+
+    <div class="scroll-stage">
+      <button class="rolled" id="rolled" aria-label="Open the invitation letter" aria-expanded="false">
+        <span class="rolled-glow"></span>
+        <img src="assets/img/scroll-rolled.webp" alt="">
+        <em class="rolled-hint">Tap to open the letter</em>
+      </button>
+
+      <div class="letter" id="letter" aria-hidden="true">
+        <div class="roller top"><i></i></div>
+        <div class="paper">
+          <div class="paper-inner">
+            <img class="paper-alp" src="assets/img/alp-kalash.webp" alt="" aria-hidden="true">
+            <h3 class="rajon paper-title shine">Wedding Reception</h3>
+            <img class="paper-div" src="assets/img/vine-thin.webp" alt="" aria-hidden="true">
+            <p class="line">Dear Family &amp; Friends,</p>
+            <p class="line">With hearts full of joy and gratitude, we cordially share the happy news of the auspicious wedding of our beloved elder son <b>Soham Chakraborty</b> with <b>Adrita Chakrabarti</b>, beloved daughter of Mr. Prasenjit Chakrabarti and Mrs. Nupur Chakrabarti, on <b>Monday, 22nd February 2027</b> at Ghosh Bari, Keyatala Lane, Golpark, Kolkata.</p>
+            <p class="line">To celebrate their union, we warmly invite you and your family to grace the <b>Wedding Reception</b> on <b>Wednesday, 24th February 2027</b> from <b>7:00 PM onwards</b> at <b>Anandaloke, Soharai More, Raiganj</b>, and shower the newlyweds with your love and blessings.</p>
+            <p class="line">No celebration of ours would feel complete without you. We eagerly look forward to welcoming you.</p>
+            <div class="sign line">
+              <span>With warm regards &amp; compliments from,</span>
+              <b class="person-sign">The Chakraborty Family</b>
+              <small>Salil Kumar Chakraborty &amp; Lipika Chakraborty</small>
+            </div>
+            <div class="paper-props line" aria-hidden="true">
+              <img src="assets/img/diya.webp" alt="">
+              <img src="assets/img/kalash.webp" alt="">
+              <img src="assets/img/diya.webp" alt="" class="flip">
+            </div>
+          </div>
+        </div>
+        <div class="roller bottom"><i></i></div>
+      </div>
+    </div>
+    <img class="chithi-couple" src="assets/img/couple-sit.webp?v=13" alt="" aria-hidden="true">
+  </section>
+
+  <!-- STORY BOARD -->
+  <section class="sec story" id="story">
+    <header class="sec-head">
+      <img class="divider" src="assets/img/divider.webp" alt="" aria-hidden="true">
+      <h2 class="rajon shine">Our Moments</h2>
+      <p class="sec-sub">Tap a photo to view it closer</p>
+    </header>
+
+    <div class="board">
+      <div class="string s1"></div>
+      <div class="string s2"></div>
+      <figure class="polaroid" data-i="0" style="--r:-6deg"><img class="clip" src="assets/img/flower2.webp" alt=""><img class="ph" src="assets/img/story0.webp?v=10" width="800" height="1000" decoding="async" alt="Golden Hour"><figcaption>Golden Hour</figcaption></figure>
+      <figure class="polaroid" data-i="1" style="--r:5deg"><img class="clip" src="assets/img/flower6.webp" alt=""><img class="ph" src="assets/img/story1.webp?v=10" width="800" height="1000" decoding="async" alt="Hand in Hand"><figcaption>Hand in Hand</figcaption></figure>
+      <figure class="polaroid" data-i="2" style="--r:4deg"><img class="clip" src="assets/img/flower4.webp" alt=""><img class="ph" src="assets/img/story2.webp?v=10" width="800" height="1000" decoding="async" alt="Better Together"><figcaption>Better Together</figcaption></figure>
+      <figure class="polaroid" data-i="3" style="--r:-5deg"><img class="clip" src="assets/img/flower9.webp" alt=""><img class="ph" src="assets/img/story3.webp?v=10" width="800" height="1000" decoding="async" alt="Under Open Skies"><figcaption>Under Open Skies</figcaption></figure>
+      <img class="board-pankha" src="assets/img/pankha.webp" alt="" aria-hidden="true">
+      <img class="board-shankha" src="assets/img/shankha.webp" alt="" aria-hidden="true">
+    </div>
+  </section>
+
+  <!-- VENUE -->
+  <section class="sec venue" id="venue">
+    <header class="sec-head">
+      <img class="divider" src="assets/img/divider.webp" alt="" aria-hidden="true">
+      <h2 class="rajon shine">Reception Venue</h2>
+    </header>
+
+    <div class="event-row">
+      <div class="ev"><img src="assets/img/shankha2.webp" alt="" aria-hidden="true"><span>Date</span><b>24 Feb 2027</b></div>
+      <div class="ev"><img src="assets/img/kalash.webp" alt="" aria-hidden="true"><span>Day</span><b>Wednesday</b></div>
+      <div class="ev"><img src="assets/img/diya.webp" alt="" aria-hidden="true"><span>Time</span><b>7:00 PM onwards</b></div>
+    </div>
+
+    <div class="venue-card">
+      <img class="vc-corner tl" src="assets/img/sprig2.webp" alt="" aria-hidden="true">
+      <img class="vc-corner br" src="assets/img/sprig3.webp" alt="" aria-hidden="true">
+      <h2 class="rajon shine small">Address</h2>
+      <p class="vc-label">Wedding Reception</p>
+      <h3 class="vc-name">Anandaloke</h3>
+      <p class="vc-addr">Soharai More, Raiganj, West Bengal</p>
+      <div class="map-frame">
+        <div class="map-path" aria-hidden="true">
+          <svg viewBox="0 0 300 60" preserveAspectRatio="none"><path id="mp" d="M6 50 C 70 10, 120 58, 170 30 S 260 8, 292 26" fill="none" stroke="#c9a35b" stroke-width="2" stroke-dasharray="5 7"/></svg>
+          <img class="map-palki" src="assets/img/palki.webp" alt="">
+        </div>
+        <iframe id="map" title="Map of Anandaloke, Soharai More, Raiganj" data-src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3596.986418247615!2d88.10167021064788!3d25.638576277335698!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39fad5e424715a4f%3A0x13c7ab557caa0bb2!2sSoharoi%20More!5e0!3m2!1sen!2sin!4v1796987910063!5m2!1sen!2sin" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      </div>
+      <a class="btn" href="https://maps.app.goo.gl/vyo7kyBALYS83SUY6" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" fill="currentColor"/></svg>
+        <span>View Location</span>
+      </a>
+    </div>
+    <img class="venue-couple" src="assets/img/couple-stand.webp?v=17" alt="" aria-hidden="true">
+  </section>
+
+  <!-- CLOSING -->
+  <section class="closing" id="closing">
+    <div class="closing-bg"></div>
+    <div class="closing-mist"></div>
+    <div class="closing-content">
+      <div class="closing-head">
+        <img class="closing-diya" src="assets/img/diya.webp" alt="" aria-hidden="true">
+        <h2 class="rajon shine big">See You There</h2>
+        <img class="closing-diya" src="assets/img/diya.webp" alt="" aria-hidden="true">
+      </div>
+      <p class="closing-line">We look forward to celebrating this joyous evening together with you as Soham and Adrita begin their new journey.</p>
+      <div class="no-gifts">
+        <p class="ng-title">We earnestly request no gifts.</p>
+        <p class="ng-sub">Your gracious presence and heartfelt blessings are the most precious gifts we could ever ask for.</p>
+      </div>
+      <img class="divider" src="assets/img/divider.webp" alt="" aria-hidden="true">
+      <p class="closing-from">With love &amp; warm regards,</p>
+      <p class="closing-family">The Chakraborty Family</p>
+      <p class="closing-parents">Salil Kumar Chakraborty, Lipika Chakraborty &amp; Sourav Chakraborty</p>
+    </div>
+    <div class="closing-art">
+      <img class="closing-couple" src="assets/img/couple-hug.webp?v=13" alt="" aria-hidden="true">
+    </div>
+  </section>
+</main>
+
+<!-- lightbox -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo" hidden>
+  <button class="lb-close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+  <button class="lb-nav prev" aria-label="Previous photo"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button class="lb-nav next" aria-label="Next photo"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+</div>
+
+<!-- music -->
+<button class="music" id="music" aria-label="Toggle background music" aria-pressed="false" hidden>
+  <span class="disc"></span>
+  <span class="bars"><i></i><i></i><i></i><i></i></span>
+</button>
+<audio id="audio" src="assets/audio/eng_audio.mp3" loop preload="metadata"></audio>
+
+<canvas id="petals" aria-hidden="true"></canvas>
+
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="js/main.js?v=16"></script>
+</body>
+</html>

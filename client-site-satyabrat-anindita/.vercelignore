@@ -1,0 +1,12 @@
+tools
+.vercel
+client_image
+assets/fonts
+assets/img/story[0-9].webp
+assets/img/calli-*.webp
+assets/img/couple-*.webp
+assets/img/sign-reception.webp
+assets/img/cp*.webp
+assets/img/hd0.webp
+assets/img/ev-*.webp
+assets/audio/audio.mp3

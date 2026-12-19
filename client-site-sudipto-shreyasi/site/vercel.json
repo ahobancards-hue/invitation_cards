@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    { "source": "/:slug([^/.]+)", "destination": "/api/invite?slug=:slug" }
+  ],
+  "functions": {
+    "api/invite.js": { "includeFiles": "{index.html,en.html,api/_dashboard.html}" }
+  }
+}

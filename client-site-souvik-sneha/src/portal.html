@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Invitation Links · Sneha &amp; Souvik</title>
+<style>
+  :root {
+    --sindoor: #a8141f;
+    --sindoor-deep: #7c0c15;
+    --marigold: #f4a300;
+    --haldi: #ffcf3f;
+    --cream: #fbf1dc;
+    --ink: #3b1610;
+    --ink-soft: #6e4a3c;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100svh;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--ink);
+    background: radial-gradient(ellipse at 50% 0%, #b81a26, var(--sindoor) 55%, var(--sindoor-deep));
+    display: grid; place-items: center;
+    padding: 20px 14px;
+  }
+  .card {
+    width: min(100%, 420px);
+    background: var(--cream);
+    border-radius: 14px;
+    padding: 24px 20px 22px;
+    border: 2px dashed var(--sindoor);
+    outline: 1.5px dashed var(--marigold);
+    outline-offset: -8px;
+    box-shadow: 0 22px 46px -16px rgba(30, 0, 0, .58);
+  }
+  h1 { text-align: center; font-size: 22px; font-weight: 800; color: var(--sindoor-deep); }
+  .sub { text-align: center; font-size: 13px; color: var(--ink-soft); margin: 2px 0 18px; }
+  .lbl { display: block; font-size: 12.5px; font-weight: 700; color: var(--sindoor-deep); margin-bottom: 6px; }
+  .lbl small { font-weight: 500; color: var(--ink-soft); }
+  input[type="text"] {
+    width: 100%; font: inherit; font-size: 15px; color: var(--ink);
+    padding: 10px 12px; border-radius: 8px;
+    border: 1.5px solid #d8bfa0; background: #fffdf8; outline: none;
+    margin-bottom: 14px;
+  }
+  input[type="text"]:focus { border-color: var(--sindoor); box-shadow: 0 0 0 3px rgba(168,20,31,.14); }
+  .url-box {
+    display: block; width: 100%; padding: 10px 12px; border-radius: 8px;
+    background: #fffdf8; border: 1px dashed var(--sindoor);
+    font-family: ui-monospace, Consolas, monospace; font-size: 12.5px; color: var(--sindoor-deep);
+    word-break: break-all; text-decoration: none; margin-bottom: 14px;
+  }
+  .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    min-height: 44px; padding: 10px 14px; border: 0; border-radius: 8px; cursor: pointer;
+    font: inherit; font-size: 14px; font-weight: 700; color: #fff4dc;
+    background: var(--sindoor);
+  }
+  .btn.wa { background: linear-gradient(135deg, #25d366, #128c4b); color: #fff; }
+  .btn:active { transform: scale(.98); }
+  .toast {
+    position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 24px); opacity: 0;
+    padding: 8px 16px; border-radius: 99px; background: var(--ink); color: #fff4dc;
+    font-size: 13px; font-weight: 600; pointer-events: none; transition: .25s;
+  }
+  .toast.on { transform: translate(-50%, 0); opacity: 1; }
+</style>
+</head>
+<body>
+<main class="card">
+  <h1>Sneha &amp; Souvik</h1>
+  <p class="sub">Invitation Link Generator</p>
+
+  <label class="lbl" for="guestName">Guest Name <small>(optional)</small></label>
+  <input id="guestName" type="text" maxlength="60" placeholder="e.g. Rahul Das">
+
+  <a class="url-box" id="urlBox" target="_blank" rel="noopener"></a>
+
+  <div class="actions">
+    <button class="btn" id="copyBtn" type="button">Copy</button>
+    <button class="btn wa" id="waBtn" type="button">WhatsApp</button>
+  </div>
+</main>
+<div class="toast" id="toast">Invitation copied!</div>
+
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  const BASE_URL = location.origin === 'null' ? 'https://sneha-souvik-wedding-invitation.vercel.app' : location.origin;
+
+  const SECRET = 'souvik-sneha-2027-kantha-v1';
+  function signGuest(name) {
+    const s = `${SECRET}|wedding|${name.toLowerCase()}`;
+    let h1 = 0x811c9dc5, h2 = 0x9e3779b9;
+    for (let i = 0; i < s.length; i++) {
+      const c = s.charCodeAt(i);
+      h1 = Math.imul(h1 ^ c, 0x01000193);
+      h2 = Math.imul(h2 ^ (c + i), 0x85ebca6b);
+    }
+    return ((h1 >>> 0).toString(36) + (h2 >>> 0).toString(36)).slice(0, 7);
+  }
+
+  function getUrl() {
+    const rawName = $('#guestName').value.trim();
+    const base = BASE_URL + '/';
+    if (!rawName) return base;
+    const slug = rawName.replace(/\s+/g, '_');
+    const code = signGuest(rawName);
+    return `${base}?guest=${encodeURIComponent(slug + '-' + code)}`;
+  }
+
+  function buildMessage() {
+    const name = $('#guestName').value.trim() || 'Family & Friends';
+    const url = getUrl();
+
+    return `Dear ${name},
+
+You are cordially invited to the *Shubho Bibaho (Wedding)* of *Sneha & Souvik* on *Monday, 22nd February 2027*.
+
+📍 Venue:
+Subham Plaza
+100/2, B.T. Road, Kolkata-700090
+
+💌 Invitation Card:
+${url}
+
+With warm regards,
+Mr. Rabin Dey & Mrs. Soma Dey`;
+  }
+
+  function update() {
+    const url = getUrl();
+    $('#urlBox').textContent = url;
+    $('#urlBox').href = url;
+  }
+
+  $('#guestName').addEventListener('input', update);
+
+  function showToast(txt) {
+    const t = $('#toast');
+    t.textContent = txt;
+    t.classList.add('on');
+    clearTimeout(t._h);
+    t._h = setTimeout(() => t.classList.remove('on'), 2000);
+  }
+
+  $('#copyBtn').addEventListener('click', async () => {
+    const msg = buildMessage();
+    try {
+      await navigator.clipboard.writeText(msg);
+      showToast('Invitation copied!');
+    } catch (_) {
+      const ta = document.createElement('textarea');
+      ta.value = msg; ta.style.cssText = 'position:fixed;opacity:0';
+      document.body.appendChild(ta); ta.select();
+      document.execCommand('copy'); ta.remove();
+      showToast('Invitation copied!');
+    }
+  });
+
+  $('#waBtn').addEventListener('click', () => {
+    window.open('https://wa.me/?text=' + encodeURIComponent(buildMessage()), '_blank', 'noopener');
+  });
+
+  update();
+})();
+</script>
+</body>
+</html>

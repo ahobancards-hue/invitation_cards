@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Subhrajit &amp; Sukanya | Wedding Invitation</title>
+<meta name="description" content="You are warmly invited to the wedding of Subhrajit Sarkar and Sukanya Sen, 24 February 2027, Rainbow House, Behala.">
+<meta name="theme-color" content="#5e0b0e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Montserrat:wght@500;700&family=Pinyon+Script&family=Satisfy&family=Tiro+Devanagari+Sanskrit&display=swap">
+<link rel="preload" as="image" href="assets/img/cover.jpg">
+<link rel="stylesheet" href="css/style.css">
+<noscript><style>#cover{display:none}body{overflow:auto!important}.rv{opacity:1!important;transform:none!important}</style></noscript>
+</head>
+<body class="locked">
+
+<div id="cover">
+  <div class="c-stage">
+    <video id="envVideo" src="assets/video/open.mp4" poster="assets/img/cover.jpg" playsinline webkit-playsinline disablepictureinpicture disableremoteplayback preload="auto"></video>
+    <p id="envLine">With love and blessings,|we invite you to the wedding of|Subhrajit|&amp;|Sukanya</p>
+  </div>
+  <button id="openBtn" type="button" aria-label="Open the invitation"><span class="tap">Tap to Open</span></button>
+</div>
+<div id="flash" aria-hidden="true"></div>
+
+<main>
+  <section id="hero" data-theme="day">
+    <div class="h-bg" id="hBg">
+      <picture class="p-day"><source media="(orientation:landscape)" srcset="assets/img/day-wide.webp"><img src="assets/img/day.webp" alt="A couple walking hand in hand towards a flower mandap beside a lake"></picture>
+      <picture class="p-night"><source media="(orientation:landscape)" srcset="assets/img/night-wide.webp"><img src="assets/img/night.webp" alt=""></picture>
+    </div>
+    <div class="flies" id="flies" aria-hidden="true"></div>
+    <button id="theme" type="button" aria-label="Switch between day and night" aria-pressed="false"><span>☀</span><span>☾</span><i></i></button>
+    <div class="h-text" id="hText">
+      <p class="caps">We are getting married</p>
+      <h1><span>Subhrajit</span><em>&amp;</em><span>Sukanya</span></h1>
+      <p class="h-date">Wednesday · 24 February 2027<span>Behala, Kolkata</span></p>
+    </div>
+    <div class="cue" id="cue" aria-hidden="true">Scroll to explore<b></b></div>
+  </section>
+
+  <section id="detail" class="light">
+    <div class="toran" aria-hidden="true"></div>
+    <div class="petals" data-n="12" aria-hidden="true"></div>
+    <div class="emblem rv"><img src="assets/img/emblem.webp" alt="Lord Ganesha"></div>
+    <p class="mantra rv" lang="sa">॥ ॐ गणेशाय नमः ॥</p>
+    <p class="shloka rv" lang="sa">वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ ।<br>निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥</p>
+    <p class="lead rv">With the blessings of our elders, we request the pleasure of your gracious presence at the wedding celebration of</p>
+    <div class="person rv">
+      <h2>Subhrajit</h2>
+      <p>Son of<br>Mr. Kamal Kumar Sarkar<br>Mrs. Sarbari Sarkar</p>
+    </div>
+    <p class="with rv">with</p>
+    <div class="person rv">
+      <h2>Sukanya</h2>
+      <p>Daughter of<br>Mr. Supriyo Sen<br>Mrs. Kanka Sen</p>
+    </div>
+  </section>
+
+  <section id="date" class="dark" data-when="2027-02-24T20:00:00+05:30">
+    <div class="petals" data-n="14" aria-hidden="true"></div>
+    <p class="caps rv">Save the date</p>
+    <h2 class="rv">Scratch the hearts to<br>reveal our wedding day</h2>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><clipPath id="hc" clipPathUnits="objectBoundingBox"><path d="M.5 .98C.2 .76 0 .56 0 .31C0 .13 .12 0 .27 0C.37 0 .46 .06 .5 .15C.54 .06 .63 0 .73 0C.88 0 1 .13 1 .31C1 .56 .8 .76 .5 .98Z"/></clipPath></svg>
+    <div class="hearts rv">
+      <div class="heart"><div><small>Day</small><b>24</b></div><canvas tabindex="0" role="button" aria-label="Reveal the day"></canvas></div>
+      <div class="heart"><div><small>Month</small><b>Feb</b></div><canvas tabindex="0" role="button" aria-label="Reveal the month"></canvas></div>
+      <div class="heart"><div><small>Year</small><b>2027</b></div><canvas tabindex="0" role="button" aria-label="Reveal the year"></canvas></div>
+    </div>
+    <p class="touch" id="touch">☝ Touch and rub here</p>
+    <div id="reveal" aria-live="polite">
+      <h3>24th February</h3>
+      <p class="caps">Wednesday · Wedding Day</p>
+      <ul class="prog">
+        <li><b>Ashirbad</b><span>8:00 PM – 9:00 PM</span></li>
+        <li><b>Subha Vibaha</b><span>12:01 AM onwards</span></li>
+      </ul>
+      <div class="count">
+        <div><b id="cdD">0</b><small>Days</small></div><div><b id="cdH">0</b><small>Hours</small></div>
+        <div><b id="cdM">0</b><small>Minutes</small></div><div><b id="cdS">0</b><small>Seconds</small></div>
+      </div>
+      <a class="btn cal" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Wedding+of+Subhrajit+%26+Sukanya&amp;dates=20270224T200000%2F20270225T030000&amp;ctz=Asia%2FKolkata&amp;details=Ashirbad%3A+8%3A00+PM+-+9%3A00+PM%2C+24+February+2027%0ASubha+Vibaha%3A+12%3A01+AM+onwards+%28night+of+24+February%29%0A%0AMap%3A+https%3A%2F%2Fwww.google.com%2Fmaps%2Fplace%2FRainbow%2BHouse%2Fdata%3D%214m2%213m1%211s0x0%3A0xd69f51f282fc874f&amp;location=Rainbow+House%2C+187%2C+Banamali+Naskar+Rd%2C+Behala%2C+Kolkata%2C+West+Bengal+700060">📅 Add Date to Calendar</a>
+    </div>
+  </section>
+
+  <section id="venue" class="light alt">
+    <p class="caps rv">Where love awaits</p>
+    <h2 class="rv">Our Wedding Venue</h2>
+    <article class="v-card rv">
+      <div class="v-pic"><img id="vImg" src="assets/img/venue.webp" alt="Rainbow House wedding hall decorated with red flowers and golden chairs" width="720" height="720" decoding="async" fetchpriority="low"></div>
+      <h3>Rainbow House, Behala</h3>
+      <p class="caps">24 February 2027</p>
+      <ul class="prog">
+        <li><b>Ashirbad</b><span>8:00 PM – 9:00 PM</span></li>
+        <li><b>Subha Vibaha</b><span>12:01 AM onwards</span></li>
+      </ul>
+      <p class="v-addr">187, Banamali Naskar Rd, Behala,<br>Kolkata, West Bengal 700060</p>
+      <div class="v-qr"><img src="assets/img/map-qr.svg" alt="QR code that opens the venue on Google Maps" width="150" height="150"><span>Scan to open the map</span></div>
+      <div class="v-btns"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/place/Rainbow+House/data=!4m2!3m1!1s0x0:0xd69f51f282fc874f">View on Maps</a><a class="btn cal" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Wedding+of+Subhrajit+%26+Sukanya&amp;dates=20270224T200000%2F20270225T030000&amp;ctz=Asia%2FKolkata&amp;details=Ashirbad%3A+8%3A00+PM+-+9%3A00+PM%2C+24+February+2027%0ASubha+Vibaha%3A+12%3A01+AM+onwards+%28night+of+24+February%29%0A%0AMap%3A+https%3A%2F%2Fwww.google.com%2Fmaps%2Fplace%2FRainbow%2BHouse%2Fdata%3D%214m2%213m1%211s0x0%3A0xd69f51f282fc874f&amp;location=Rainbow+House%2C+187%2C+Banamali+Naskar+Rd%2C+Behala%2C+Kolkata%2C+West+Bengal+700060">📅 Add Date to Calendar</a></div>
+    </article>
+    <div class="v-map rv"><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4079.5178500435027!2d88.3135681!3d22.5055202!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a027ba9b1e8c9df%3A0xd69f51f282fc874f!2sRainbow%20House!5e1!3m2!1sen!2sin!4v1796404816323!5m2!1sen!2sin" title="Map of Rainbow House, Behala" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+  </section>
+
+  <section id="end" class="dark">
+    <div class="petals" data-n="14" aria-hidden="true"></div>
+    <div class="emblem rv"><img src="assets/img/emblem.webp" alt="" loading="lazy"></div>
+    <p class="caps rv">With love &amp; warm wishes</p>
+    <h2 class="rv">A Warm Welcome</h2>
+    <p class="msg rv">With joyful hearts, we warmly invite you to bless Subhrajit and Sukanya as they begin their journey together. Your presence will make our celebration truly complete.</p>
+    <p class="beat rv" aria-hidden="true">❤</p>
+    <p class="names rv">Subhrajit &amp; Sukanya</p>
+    <p class="dotted rv">24 · 02 · 2027</p>
+    <button class="btn ghost rv" id="toTop" type="button">Back to the invitation</button>
+    <p class="regards rv">With warm regards,<br>Sarkar Family &amp; Sen Family</p>
+    <p class="credit">Made with ❤️ by <a href="https://ahoban.vercel.app" target="_blank" rel="noopener">Ahoban</a></p>
+  </section>
+</main>
+
+<button id="sound" type="button" aria-label="Music on or off" aria-pressed="true" hidden>♫</button>
+<audio id="bgm" src="assets/audio/new_audio.mp3" preload="metadata" loop></audio>
+<script src="js/main.js"></script>
+</body>
+</html>

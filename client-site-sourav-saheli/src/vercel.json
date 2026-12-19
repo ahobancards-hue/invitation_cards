@@ -1,0 +1,14 @@
+{
+  "functions": {
+    "api/card.js": {
+      "includeFiles": "index.html"
+    },
+    "api/portal.js": {
+      "includeFiles": "index.html"
+    }
+  },
+  "rewrites": [
+    { "source": "/:portal", "destination": "/api/portal?id=:portal" },
+    { "source": "/:name/:code", "destination": "/api/card?name=:name&code=:code" }
+  ]
+}

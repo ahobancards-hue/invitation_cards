@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Create Personal Invite · Sudipto &amp; Shreyasi</title>
+<style>
+  :root{--red:#8f0f1f;--maroon:#3e060c;--gold:#ecba4a;--cream:#fbf1e1;--green:#22c55e}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100svh;display:grid;place-items:start center;padding:48px 16px;background:radial-gradient(circle at 50% 0,#8f0f1f,#3e060c 70%);font:16px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--cream)}
+  .card{width:100%;max-width:440px;background:rgba(30,4,8,.92);border:1px solid rgba(236,186,74,.55);border-radius:18px;padding:18px;box-shadow:0 14px 40px rgba(0,0,0,.45)}
+  h1{margin:0 0 14px;font-size:16px;font-weight:700;color:var(--gold)}
+  .lang{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+  .lang button{padding:9px;border-radius:10px;border:1px solid rgba(236,186,74,.5);background:transparent;color:var(--cream);font:600 14px system-ui,sans-serif;cursor:pointer}
+  .lang button[aria-pressed="true"]{background:var(--gold);color:var(--maroon);border-color:var(--gold)}
+  .in{display:flex;gap:8px}
+  input{flex:1;min-width:0;font:16px system-ui,sans-serif;padding:12px 14px;border-radius:12px;border:0;background:#f7efe2;color:#2a0a0f}
+  input:focus{outline:2px solid var(--gold)}
+  .reset{width:46px;flex:none;border-radius:12px;border:1px solid rgba(236,186,74,.5);background:rgba(255,255,255,.06);color:var(--cream);font-size:20px;cursor:pointer}
+  .link{margin:10px 0 12px;padding:9px 12px;border-radius:10px;background:rgba(0,0,0,.35);font-size:13px;word-break:break-all;min-height:38px;color:#f3e3c3}
+  .link.muted{color:rgba(243,227,195,.45)}
+  .btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .btns button,.btns a{display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:24px;border:0;font:600 15px system-ui,sans-serif;text-decoration:none;cursor:pointer}
+  .copy{background:#ffc35c;color:#2a0a0f}
+  .wa{background:var(--green);color:#06210f}
+  .off{opacity:.45;pointer-events:none}
+  .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,90px);background:#fff;color:#2a0a0f;padding:9px 18px;border-radius:30px;font-size:14px;transition:transform .25s}
+  .toast.show{transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<main class="card">
+  <h1>Create Personal Invite</h1>
+  <div class="lang" role="group" aria-label="Invitation language">
+    <button type="button" data-lang="e" aria-pressed="true">English</button>
+    <button type="button" data-lang="b" aria-pressed="false">বাংলা</button>
+  </div>
+  <div class="in">
+    <input id="name" maxlength="60" autocomplete="off" placeholder="Invitee name (optional)" aria-label="Invitee name">
+    <button class="reset" id="reset" type="button" aria-label="Clear">↻</button>
+  </div>
+  <div class="link muted" id="link" aria-live="polite"></div>
+  <div class="btns">
+    <button class="copy off" id="copy" type="button">Copy Invite</button>
+    <a class="wa off" id="wa" target="_blank" rel="noopener">WhatsApp Share</a>
+  </div>
+</main>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function () {
+  'use strict';
+  var KEY = decodeURIComponent(location.pathname.replace(/^\/+|\/+$/g, ''));
+  var $ = function (id) { return document.getElementById(id); };
+  var lang = 'e', seq = 0, timer, current = null;
+
+  // one warm English message for both languages; no name -> "Dear Guest"
+  function msg(n, u) {
+    return 'Dear ' + (n || 'Guest') + ',\n\nYou are warmly invited to celebrate the wedding of Sudipto & Shreyasi. ' +
+      'Your presence would make our joy complete.\n\nYour invitation: ' + u;
+  }
+  function ready(n, u) {
+    current = { text: msg(n, u) };
+    show(u);
+    $('wa').href = 'https://wa.me/?text=' + encodeURIComponent(current.text);
+    setReady(true);
+  }
+
+  function setReady(on) { $('copy').classList.toggle('off', !on); $('wa').classList.toggle('off', !on); }
+  function show(text, muted) { $('link').textContent = text; $('link').classList.toggle('muted', !!muted); }
+
+  function update() {
+    var name = $('name').value.trim(), my = ++seq;
+    current = null; setReady(false);
+    if (!name) { ready('', location.origin + (lang === 'e' ? '/en.html' : '/')); return; } // general link, "Dear Guest"
+    show('Creating link…', true);
+    fetch('/api/sign', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ key: KEY, name: name, lang: lang }) })
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || 'Could not create the link'); return j; }); })
+      .then(function (j) {
+        if (my !== seq) return; // a newer keystroke won
+        ready(j.display, j.url);
+      })
+      .catch(function (e) { if (my === seq) show(e.message, true); });
+  }
+  function soon() { clearTimeout(timer); timer = setTimeout(update, 300); }
+
+  $('name').addEventListener('input', soon);
+  document.querySelectorAll('.lang button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      lang = b.dataset.lang;
+      document.querySelectorAll('.lang button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      update();
+    });
+  });
+  $('reset').addEventListener('click', function () { $('name').value = ''; update(); $('name').focus(); });
+
+  function toast(t) { var el = $('toast'); el.textContent = t; el.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(function () { el.classList.remove('show'); }, 1600); }
+  $('copy').addEventListener('click', function () {
+    if (!current) return;
+    var text = current.text;
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(function () { toast('Invite copied'); }, fallback);
+    else fallback();
+    function fallback() {
+      var ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); toast('Invite copied'); } catch (e) { toast('Copy failed'); }
+      ta.remove();
+    }
+  });
+  update();
+  $('name').focus();
+})();
+</script>
+</body>
+</html>

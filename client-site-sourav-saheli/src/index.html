@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>সহেলী ও সৌরভের বিয়ের চিঠি</title>
+<meta name="description" content="সহেলী ও সৌরভের শুভ বিবাহ · ১৬ই ফেব্রুয়ারি ২০২৭ · ভাটপাড়া কনজারভেন্সি স্কুল গ্রাউন্ড, কাঁকিনাড়া">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sourav-saheli-wedding-invitation-card.vercel.app/">
+<meta property="og:title" content="আমাদের একমাত্র মেয়ের বিয়ের চিঠি · সহেলী ও সৌরভ">
+<meta property="og:description" content="আন্তরিকভাবে সাদর আমন্ত্রণ জানাই। খামটি খুলে দেখুন।">
+<meta property="og:image" content="https://sourav-saheli-wedding-invitation-card.vercel.app/assets/og-couple.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://sourav-saheli-wedding-invitation-card.vercel.app/assets/og-couple.jpg">
+<meta name="theme-color" content="#4e0912">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;600&family=Atma:wght@500;700&family=Baloo+Da+2:wght@500;700&family=Cormorant+Garamond:ital,wght@1,500&family=Galada&family=Great+Vibes&family=Hind+Siliguri:wght@400;600&family=Noto+Serif+Bengali:wght@400;600&family=Tiro+Bangla&display=swap">
+<link rel="preload" as="image" href="/assets/title.webp">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<!-- Shared SVG pieces -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <clipPath id="paanClip" clipPathUnits="objectBoundingBox">
+      <path d="M0.5,0.1 C0.38,-0.02 0.02,0 0.02,0.36 C0.02,0.62 0.3,0.82 0.5,1 C0.7,0.82 0.98,0.62 0.98,0.36 C0.98,0 0.62,-0.02 0.5,0.1 Z"/>
+    </clipPath>
+    <linearGradient id="brass" x1="0" x2="1"><stop offset="0" stop-color="#9a6216"/><stop offset=".45" stop-color="#f3c95e"/><stop offset="1" stop-color="#8a5612"/></linearGradient>
+    <linearGradient id="flame" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#e2541b"/><stop offset=".55" stop-color="#ffb21f"/><stop offset="1" stop-color="#fff2a8"/></linearGradient>
+    <symbol id="kalka" viewBox="0 0 80 80">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <path d="M6 6 H46 M6 6 V46"/>
+        <path d="M14 14 C 32 10, 46 24, 40 38 C 36 48, 22 48, 21 40 C 20 33, 29 31, 31 37"/>
+      </g>
+      <g fill="currentColor"><circle cx="54" cy="6" r="2.4"/><circle cx="62" cy="6" r="1.8"/><circle cx="69" cy="6" r="1.2"/><circle cx="6" cy="54" r="2.4"/><circle cx="6" cy="62" r="1.8"/><circle cx="6" cy="69" r="1.2"/><circle cx="14" cy="14" r="3"/></g>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="progress" aria-hidden="true"></div>
+
+<audio id="music" src="/assets/music.m4a" preload="auto" loop playsinline></audio>
+<button class="music-btn" id="musicBtn" type="button" aria-pressed="true" aria-label="গান বন্ধ করুন" hidden>
+  <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+</button>
+
+<!-- Admin Share Bar (secret portal URL only) -->
+<aside class="invite-bar" id="inviteBar" hidden>
+  <div class="invite-bar-head">
+    <span class="invite-bar-title">Create Personal Invite</span>
+    <div class="invite-bar-actions-top">
+      <button type="button" class="ib-mini" id="toggleInviteBar" aria-expanded="true">Hide</button>
+    </div>
+  </div>
+  <div class="invite-bar-body" id="inviteBarBody">
+    <div class="ib-row">
+      <input type="text" id="inviteeInput" placeholder="Invitee Name (optional, e.g. Amit)" aria-label="Invitee Name">
+      <button type="button" class="ib-regen" id="regenCodeBtn" title="Generate new unique code">↻</button>
+    </div>
+    <p class="ib-url" id="inviteUrlPreview">https://sourav-saheli-wedding-invitation-card.vercel.app/</p>
+    <div class="ib-btns">
+      <button type="button" class="ib-btn copy" id="copyInviteBtn">Copy Invite</button>
+      <a class="ib-btn wa" id="waShareBtn" href="#" target="_blank" rel="noopener">WhatsApp Share</a>
+    </div>
+  </div>
+</aside>
+
+<!-- 1 · Envelope -->
+<div class="env-screen" id="envelope" role="dialog" aria-modal="true" aria-label="সহেলী ও সৌরভের বিয়ের নিমন্ত্রণ খাম">
+  <div class="env-bg" aria-hidden="true"></div>
+  <div class="invitee-badge env-invitee" hidden></div>
+  <p class="env-top">॥ শ্রী শ্রী প্রজাপতয়ে নমঃ ॥</p>
+  <button class="env" id="openEnv" type="button" aria-label="খামটি খুলুন">
+    <span class="env-back"></span>
+    <span class="env-letter"><span class="env-letter-in"><img src="/assets/title.webp" alt=""><span class="g">সহেলী ও সৌরভ</span></span></span>
+    <span class="env-front"></span>
+    <svg class="env-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,0 50,56 100,0" fill="none" stroke="#f3d58f" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>
+    <span class="env-flap"></span>
+    <img class="env-paan" src="/assets/paan.webp" alt="">
+    <span class="env-seal"><span class="g">স</span><i>❤</i><span class="g">সৌ</span></span>
+  </button>
+  <p class="env-to g">সহেলী <b>ও</b> সৌরভ</p>
+  <p class="env-hint"><i></i>খামটি খুলতে ছুঁয়ে দিন</p>
+  <img class="env-prop l" src="/assets/kalash.webp" alt="">
+  <img class="env-prop r" src="/assets/kula.webp" alt="">
+</div>
+
+<main>
+
+<!-- 2 · Hero -->
+<section class="hero paper" id="top">
+  <div class="toran" aria-hidden="true"><div class="strands"></div><div class="leaves"></div></div>
+  <canvas class="petals" data-count="30" aria-hidden="true"></canvas>
+  <div class="frame" aria-hidden="true">
+    <svg class="corner tl"><use href="#kalka"/></svg><svg class="corner tr"><use href="#kalka"/></svg>
+    <svg class="corner bl"><use href="#kalka"/></svg><svg class="corner br"><use href="#kalka"/></svg>
+  </div>
+  <div class="hero-inner">
+    <p class="mantra">॥ শ্রী শ্রী প্রজাপতয়ে নমঃ ॥</p>
+    <h1 class="title-wrap"><img src="/assets/title.webp" alt="আমাদের একমাত্র মেয়ের বিয়ের চিঠি" width="1274" height="921"></h1>
+    <p class="hero-names g"><span>সহেলী</span><i>ও</i><span>সৌরভ</span></p>
+    <p class="hero-sub">আন্তরিকভাবে সাদর আমন্ত্রণ জানাই</p>
+  </div>
+  <img class="hero-prop kalash" src="/assets/kalash.webp" alt="">
+  <img class="hero-prop kula" src="/assets/kula.webp" alt="">
+  <a class="scroll-cue" href="#families"><span>নিচে নামুন</span><i></i></a>
+</section>
+
+<!-- 3 · Families -->
+<section class="families maroon scallop" id="families">
+  <div class="wrap">
+    <p class="eyebrow">দুই পরিবারের মিলন</p>
+    <h2 class="sec-title">পাত্র ও পাত্রী</h2>
+    <div class="fam-grid">
+      <article class="fam-card groom">
+        <div class="portrait">
+          <img src="/assets/groom.webp" alt="বরের সাজে সৌরভ">
+          <span class="shutter l" aria-hidden="true"></span><span class="shutter r" aria-hidden="true"></span>
+        </div>
+        <p class="fam-role">পাত্র</p>
+        <h3>সৌরভ মুখার্জ্জী</h3>
+        <dl>
+          <div><dt>বাবা</dt><dd>সলীল মুখার্জ্জী</dd></div>
+          <div><dt>মা</dt><dd>অনু মুখার্জ্জী</dd></div>
+          <div><dt>ভাই</dt><dd>সৈকত মুখার্জ্জী</dd></div>
+          <div><dt>ঠিকানা</dt><dd>শ্যামনগর, উত্তর ২৪ পরগনা, ৭৪৩১২৭</dd></div>
+        </dl>
+      </article>
+      <div class="knot" aria-hidden="true">
+        <svg viewBox="0 0 160 120">
+          <path class="t-red" pathLength="1" d="M0 64 C30 64 52 40 76 44 C100 48 104 78 82 82 C60 86 56 58 80 54 C104 50 128 62 160 60"/>
+          <path class="t-gold" pathLength="1" d="M160 56 C130 56 106 72 82 66 C58 64 62 36 84 40 C106 44 102 72 78 76 C54 80 32 56 0 56"/>
+        </svg>
+        <span class="knot-label">গাঁটছড়া</span>
+      </div>
+      <article class="fam-card bride">
+        <div class="portrait">
+          <img src="/assets/bride.webp" alt="কনের সাজে সহেলী">
+          <span class="shutter l" aria-hidden="true"></span><span class="shutter r" aria-hidden="true"></span>
+        </div>
+        <p class="fam-role">পাত্রী</p>
+        <h3>সহেলী সাহা</h3>
+        <dl>
+          <div><dt>বাবা</dt><dd>৺ জীবন সাহা</dd></div>
+          <div><dt>মা</dt><dd>সোনালী সাহা</dd></div>
+          <div><dt>মামা</dt><dd>পার্থ সাহা</dd></div>
+          <div><dt>মামী</dt><dd>বন্দনা সাহা</dd></div>
+          <div><dt>ঠিকানা</dt><dd>২ নং সুকান্ত পল্লী, কাঁকিনাড়া, উত্তর ২৪ পরগনা, ৭৪৩১২৬</dd></div>
+        </dl>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · Date scratch card -->
+<section class="date scallop" id="date">
+  <canvas class="alpona-bg" aria-hidden="true"></canvas>
+  <div class="wrap date-inner">
+    <p class="eyebrow">বিবাহের তারিখ</p>
+    <h2 class="sec-title">শুভ দিনটি</h2>
+    <p class="sec-sub">শুভদৃষ্টির মতো, পান পাতা সরিয়ে দেখুন</p>
+    <div class="scratch-wrap">
+      <svg class="scratch-stem" viewBox="0 0 40 44" aria-hidden="true"><path d="M20 44 C 20 30, 22 14, 34 2" fill="none" stroke="#1d5a2c" stroke-width="5" stroke-linecap="round"/></svg>
+      <div class="scratch" id="scratch">
+        <div class="scratch-under" id="dateText">
+          <span class="d-day g">১৬</span>
+          <span class="d-month">ফেব্রুয়ারি, ২০২৭</span>
+          <span class="d-week g">মঙ্গলবার</span>
+          <span class="d-lagna">শুভ লগ্ন · সন্ধ্যা ৭টা</span>
+        </div>
+        <canvas class="scratch-cover" aria-label="Scratch the paan leaf to see the date" role="img"></canvas>
+      </div>
+    </div>
+    <button class="reveal-btn" id="revealBtn" type="button">Don't want to scratch? <u>Press here</u></button>
+    <div class="countdown hidden-cd" id="countdown" aria-label="বিয়ের বাকি সময়">
+      <div class="cd"><b data-u="0">০০</b><span>দিন</span></div>
+      <div class="cd"><b data-u="1">০০</b><span>ঘণ্টা</span></div>
+      <div class="cd"><b data-u="2">০০</b><span>মিনিট</span></div>
+      <div class="cd"><b data-u="3">০০</b><span>সেকেন্ড</span></div>
+    </div>
+  </div>
+  <img class="date-prop l" src="/assets/bride-paan.webp" alt="">
+  <img class="date-prop r" src="/assets/topor-set.webp" alt="">
+</section>
+
+<!-- 5 · Letter -->
+<section class="letter paper scallop" id="letter">
+  <img class="wc deco-l" src="/assets/kalash-jasmine.webp" alt="">
+  <img class="wc deco-r" src="/assets/banana-jasmine.webp" alt="">
+  <div class="wrap letter-grid">
+    <div class="photo-fan">
+      <figure class="polaroid p1"><img src="/assets/couple-selfie.webp" alt="সহেলী ও সৌরভ, হাসিমুখে"><figcaption>দুটি মন</figcaption></figure>
+      <figure class="polaroid p2"><img src="/assets/couple-sindoor.webp" alt="সিঁদুরদানের মুহূর্ত"><figcaption>সিঁদুরদান</figcaption></figure>
+    </div>
+    <div class="letter-text">
+      <p class="eyebrow">সবিনয় নিবেদন</p>
+      <h2 class="sec-title">আমাদের একমাত্র মেয়ের শুভ বিবাহ</h2>
+      <p class="body split">আমাদের একমাত্র আদরের মেয়ে সহেলী-র জীবনের এক নতুন অধ্যায় শুরু হতে চলেছে। ছোট ছোট হাসি, আনন্দ আর ভালোবাসায় যাকে এতগুলো বছর আগলে রেখেছি, আজ তাকে নতুন জীবনের পথে এগিয়ে দিতে চলেছি।</p>
+      <p class="body split">এই শুভক্ষণে আমাদের আনন্দের মুহূর্তটিকে আপনাদের উপস্থিতি ও আশীর্বাদে আরও সুন্দর করে তুলতে চাই।</p>
+      <p class="invite-ribbon g">তাই আপনাদের আন্তরিকভাবে জানাই সাদর আমন্ত্রণ</p>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · Schedule (slider) -->
+<section class="schedule maroon scallop" id="schedule">
+  <div class="sched-pin">
+    <div class="wrap sched-head">
+      <p class="eyebrow">অনুষ্ঠানের সময়সূচি</p>
+      <h2 class="sec-title">চারটি শুভ মুহূর্ত</h2>
+    </div>
+    <div class="sched-slider">
+      <button class="sched-arrow prev" id="schedPrev" type="button" aria-label="আগের অনুষ্ঠান" disabled>
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <div class="sched-viewport" id="schedViewport">
+        <div class="track">
+          <div class="thread"><i></i></div>
+
+          <article class="ev-card">
+            <span class="ev-num g">১</span>
+            <div class="ev-icon"><img src="/assets/ev-mehendi.webp" alt="মেহেন্দির বাটি ও কোন"></div>
+            <h3 class="g">মেহেন্দি</h3>
+            <p class="ev-when"><b>১৪ই ফেব্রুয়ারি</b><span>সন্ধ্যা ৭টা</span></p>
+          </article>
+
+          <article class="ev-card">
+            <span class="ev-num g">২</span>
+            <div class="ev-icon"><img src="/assets/ev-bhaat.webp" alt="কাঁসার থালায় আইবুড়োভাতের আয়োজন"></div>
+            <h3 class="g">আইবুড়োভাত</h3>
+            <p class="ev-when"><b>১৫ই ফেব্রুয়ারি</b><span>দুপুর ২টো</span></p>
+          </article>
+
+          <article class="ev-card">
+            <span class="ev-num g">৩</span>
+            <div class="ev-icon"><img src="/assets/ev-haldi.webp" alt="গায়ে হলুদের আয়োজন"></div>
+            <h3 class="g">গায়ে হলুদ</h3>
+            <p class="ev-when"><b>১৬ই ফেব্রুয়ারি</b><span>সকাল ১১টা</span></p>
+          </article>
+
+          <article class="ev-card main">
+            <span class="ev-num g">৪</span>
+            <div class="ev-icon"><img src="/assets/ev-biye.webp" alt="টোপর ও পান পাতা"></div>
+            <h3 class="g">শুভ বিবাহ</h3>
+            <p class="ev-when"><b>১৬ই ফেব্রুয়ারি</b><span>সন্ধ্যা ৭টা</span></p>
+          </article>
+        </div>
+      </div>
+      <button class="sched-arrow next" id="schedNext" type="button" aria-label="পরের অনুষ্ঠান">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+    </div>
+    <div class="sched-dots" id="schedDots" role="tablist" aria-label="অনুষ্ঠান নির্বাচন">
+      <button class="sched-dot is-active" type="button" aria-label="মেহেন্দি" aria-selected="true"></button>
+      <button class="sched-dot" type="button" aria-label="আইবুড়োভাত" aria-selected="false"></button>
+      <button class="sched-dot" type="button" aria-label="গায়ে হলুদ" aria-selected="false"></button>
+      <button class="sched-dot" type="button" aria-label="শুভ বিবাহ" aria-selected="false"></button>
+    </div>
+  </div>
+</section>
+
+<!-- 7 · Venue -->
+<section class="venue paper scallop" id="venue">
+  <div class="wrap">
+    <h2 class="sec-title">বিবাহের স্থান</h2>
+    <div class="venue-grid">
+      <div class="venue-info">
+        <img class="venue-prop" src="/assets/ev-sindoor.webp" alt="">
+        <h3 class="venue-name">ভাটপাড়া কনজারভেন্সি স্কুল গ্রাউন্ড</h3>
+        <p class="venue-addr">নিউ কর্ড রোড, কাঁকিনাড়া,<br>উত্তর ২৪ পরগনা – ৭৪৩১২৬</p>
+        <p class="venue-call">যোগাযোগ: <span class="phone">৯১৪৩৪৭৯০৪৮ / ৮০১৭৪৪৬৩৫৫</span></p>
+        <div class="venue-actions">
+          <a class="btn solid" href="https://maps.app.goo.gl/jjbaLDfiyp9vwV4z5" target="_blank" rel="noopener">ম্যাপে পথ দেখুন</a>
+          <a class="btn" href="tel:+919143479048">ফোন করুন</a>
+        </div>
+      </div>
+      <div class="map-card" id="mapCard">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4059.4431539007787!2d88.3951294!3d22.858838!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39f891c0c7f6853b%3A0x51dbf9e2031b9db0!2sBhatpara%20Municipality%20Conservancy%20School!5e1!3m2!1sen!2sin!4v1795961815404!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" title="ভাটপাড়া কনজারভেন্সি স্কুল গ্রাউন্ড ম্যাপ"></iframe>
+        <a class="map-badge" href="https://maps.app.goo.gl/jjbaLDfiyp9vwV4z5" target="_blank" rel="noopener">পথ নির্দেশ দেখুন ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 · Closing -->
+<section class="closing scallop" id="closing">
+  <canvas class="petals" data-count="40" aria-hidden="true"></canvas>
+  <div class="wrap closing-inner">
+    <div class="arch-wrap">
+      <div class="arch"><img src="/assets/couple-full.webp" alt="কনে-বরের সাজে সহেলী ও সৌরভ"></div>
+      <img class="close-prop l" src="/assets/kalash.webp" alt="">
+      <img class="close-prop r" src="/assets/kula.webp" alt="">
+    </div>
+    <p class="eyebrow">শেষের মিষ্টি কথাটি</p>
+    <blockquote class="quote g split">“দুটি মনের এক বন্ধনে, দুটি পরিবারের এক মিলনে—শুরু হোক ভালোবাসার এক নতুন গল্প।”</blockquote>
+    <p class="sign">আপনাদের অপেক্ষায়,<span class="g">সহেলীর পরিবার <span class="heart">❤️</span></span></p>
+  </div>
+  <footer>
+    <span>॥ শুভ বিবাহ ॥ &nbsp;১৬ · ০২ · ২০২৭</span>
+    <span class="copyright">Made with ❤️ by <a href="https://nimontron-invites.vercel.app/" target="_blank" rel="noopener">Nimontron</a></span>
+  </footer>
+</section>
+
+</main>
+
+<script src="/vendor/gsap.min.js"></script>
+<script src="/vendor/ScrollTrigger.min.js"></script>
+<script src="/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>গুবলুর মুখে ভাত · ঋদ্ধিমানের শুভ অন্নপ্রাশন</title>
+<meta name="description" content="ঋদ্ধিমান (গুবলু)-র শুভ অন্নপ্রাশন · রবিবার, ১৭ই জানুয়ারি ২০২৭ · আনন্দমেলা ভবন, কলকাতা">
+<meta property="og:title" content="গুবলুর মুখে ভাত">
+<meta property="og:description" content="সপরিবারে সাদর আমন্ত্রণ। বেলুন ছুঁয়ে খুলুন।">
+<meta name="theme-color" content="#8ED1F5">
+<link rel="preload" href="assets/fonts/rajon.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/img/baby-balloon.webp" as="image">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="locked">
+
+<!-- whole-page sky that changes from morning to night -->
+<div class="sky" aria-hidden="true"><b class="sk1"></b><b class="sk2"></b><b class="sk3"></b><i class="sun"></i><i class="moon"></i><div class="stars"></div></div>
+<div class="floaters" aria-hidden="true"></div>
+<div id="confetti" aria-hidden="true"></div>
+<div class="alt" aria-hidden="true"><i></i><b></b></div>
+<button id="sound" type="button" aria-label="গান চালু বা বন্ধ" aria-pressed="false"><span>♪</span></button>
+<audio id="song" src="assets/audio/music.mp3" loop preload="none"></audio>
+<img class="flybird" src="assets/img/bird.webp" alt="" aria-hidden="true">
+
+<!-- 0 · balloon bunch cover -->
+<div id="cover">
+  <div class="cv-rays" aria-hidden="true"></div>
+  <div class="cv-rainbow" aria-hidden="true"></div>
+  <div class="bunting cv-bunting" aria-hidden="true"></div>
+  <div class="cv-spark" aria-hidden="true"></div>
+  <img class="cv-bird" src="assets/img/bird.webp" alt="" aria-hidden="true">
+  <div class="cv-clouds" aria-hidden="true"></div>
+  <p class="cv-top">শুভ অন্নপ্রাশন</p>
+  <button class="bunch" id="pop" type="button" aria-label="বেলুন ফাটিয়ে নিমন্ত্রণ খুলুন">
+    <span class="bunch-bl" aria-hidden="true"></span>
+    <svg class="bunch-str" viewBox="0 0 200 120" preserveAspectRatio="none" aria-hidden="true"></svg>
+    <span class="tag">
+      <img class="tag-face" src="assets/img/baby-clap.webp" alt="">
+      <small>আমার</small>
+      <b class="rj"><span aria-hidden="true">gy‡L fvZ</span><span class="sr">মুখে ভাত</span></b>
+      <em>ঋদ্ধিমান · গুবলু</em>
+      <span class="tag-date">রবিবার · ১৭ই জানুয়ারি ২০২৭</span>
+    </span>
+  </button>
+  <p class="cv-hint"><i aria-hidden="true"></i>বেলুনে টোকা দাও, চমক আছে!</p>
+  <img class="cv-ele" src="assets/img/elephant.webp" alt="">
+  <img class="cv-bunny" src="assets/img/bunny.webp" alt="">
+</div>
+
+<main>
+
+<!-- 1 · hero: the balloon ride -->
+<section id="hero">
+ <div class="pin">
+  <div class="bunting" aria-hidden="true"></div>
+  <div class="h-cloud far l" aria-hidden="true"></div>
+  <div class="h-cloud far r" aria-hidden="true"></div>
+  <div class="h-title">
+    <p class="h-kick">শ্রী শ্রী গণেশায় নমঃ</p>
+    <p class="h-my">আমার</p>
+    <h1 class="rj"><span aria-hidden="true">gy‡L fvZ</span><span class="sr">মুখে ভাত</span></h1>
+    <p class="h-name">ঋদ্ধিমান <i>(গুবলু)</i></p>
+    <p class="h-date"><span>রবিবার</span><b>১৭ই জানুয়ারি ২০২৭</b><span>৩রা মাঘ ১৪৩৩</span></p>
+  </div>
+  <div class="h-ride">
+    <img class="h-balloon" src="assets/img/baby-balloon.webp" alt="হট এয়ার বেলুনে চড়ে হাত নাড়ছে গুবলু">
+  </div>
+  <div class="h-cloud near l" aria-hidden="true"></div>
+  <div class="h-cloud near r" aria-hidden="true"></div>
+  <div class="h-rhyme">
+    <p>গুবলু সোনা চাঁদের কণা,<br>ছ'মাস হল আজ,<br>মুখে ভাতের থালা সেজে<br>ঝলমলে তার সাজ।</p>
+  </div>
+  <div class="h-hint">নিচে টানো<i></i><i></i></div>
+ </div>
+</section>
+
+<!-- 2 · rhyme picture book -->
+<section id="chhora" class="sec">
+  <header class="head">
+    <h2 class="rj"><span aria-hidden="true">Qovi Sywj</span><span class="sr">ছড়ার ঝুলি</span></h2>
+    <p>পাতা উল্টে পড়ো গুবলুর ছড়া</p>
+  </header>
+  <div class="book" role="group" aria-label="ছড়ার বই">
+    <article class="page p0">
+      <img src="assets/img/bunny.webp" alt="">
+      <p>টোপর মাথায় ধুতি পরে<br>বসবে সোনা পিঁড়িতে,<br>মামার হাতে প্রথম ভাতে<br>হাসবে খিলখিল হাসিতে।</p>
+    </article>
+    <article class="page p1">
+      <img src="assets/img/teddy.webp" alt="">
+      <p>ঢাক বাজে, শাঁখ বাজে,<br>উলু দেয় মা-মাসি,<br>আপনারা সব আসবেন কিন্তু,<br>দেখবেন সোনার হাসি।</p>
+    </article>
+    <article class="page p2">
+      <img src="assets/img/bird.webp" alt="">
+      <p>পাখি গায় বাঁশি বাজায়,<br>বেলুন ওড়ে আকাশে,<br>পায়েস খেয়ে গুবলু বাবু<br>ফিক ফিক করে হাসে।</p>
+    </article>
+  </div>
+  <div class="book-ctl">
+    <button type="button" class="turn" data-d="-1" aria-label="আগের পাতা">‹</button>
+    <span class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i></span>
+    <button type="button" class="turn" data-d="1" aria-label="পরের পাতা">›</button>
+  </div>
+  <div class="clouds" aria-hidden="true"></div>
+</section>
+
+<!-- 3 · the parents' invitation comes out of a gift box -->
+<section id="gift" class="sec">
+  <header class="head">
+    <h2 class="rj"><span aria-hidden="true">Avgš¿Y</span><span class="sr">আমন্ত্রণ</span></h2>
+    <p>বাবা-মায়ের পাঠানো উপহার, ফিতে খুলে দেখো</p>
+  </header>
+  <div class="giftbox">
+    <div class="letter" id="letter">
+      <img class="lt-fam" src="assets/img/family.webp" alt="বাবা-মায়ের কোলে গুবলু">
+      <p class="sal">সুধী,</p>
+      <p>ঈশ্বরের অশেষ কৃপায় আমাদের একমাত্র পুত্র <b>শ্রীমান ঋদ্ধিমান (গুবলু)</b>-র শুভ অন্নপ্রাশন আগামী <b>৩রা মাঘ ১৪৩৩, রবিবার</b> (১৭ই জানুয়ারি ২০২৭) অনুষ্ঠিত হবে।</p>
+      <p>এই আনন্দের দিনে সপরিবারে উপস্থিত থেকে আমাদের সোনামণিকে আশীর্বাদ করলে আমরা অত্যন্ত আনন্দিত হব।</p>
+      <p class="sign">বিনীত<br><b>অনিন্দ্য ও পৌলমী</b></p>
+    </div>
+    <button class="box" id="box" type="button" aria-expanded="false" aria-controls="letter">
+      <span class="lid"><span class="bow" aria-hidden="true"><i></i><i></i></span></span>
+      <span class="base"><span class="ribbon" aria-hidden="true"></span></span>
+      <span class="box-say">ফিতে খোলো</span>
+    </button>
+  </div>
+  <div class="clouds" aria-hidden="true"></div>
+</section>
+
+<!-- 4 · family on a clothesline of baby clothes -->
+<section id="apon" class="sec">
+  <header class="head">
+    <h2 class="rj"><span aria-hidden="true">Avgvi AvcbRb</span><span class="sr">আমার আপনজন</span></h2>
+    <p>এঁদের কোলেই আমার দিন কাটে</p>
+  </header>
+  <img class="ap-baby" src="assets/img/baby-clap.webp" alt="হাততালি দিচ্ছে গুবলু">
+  <div class="lines">
+    <div class="line">
+      <article class="jhabla c1"><small>বাবা ও মা</small><h3>শ্রী অনিন্দ্য সেনগুপ্ত</h3><h3>শ্রীমতী পৌলমী সেনগুপ্ত</h3></article>
+      <article class="jhabla c2"><small>ঠাকুরদা ও ঠাকুমা</small><h3>শ্রী প্রদীপ সেনগুপ্ত</h3><h3>শ্রীমতী রত্না সেনগুপ্ত</h3></article>
+    </div>
+    <div class="line">
+      <article class="jhabla c3"><small>দাদু ও দিদা</small><h3>শ্রী তপন রায়</h3><h3>শ্রীমতী কল্পনা রায়</h3></article>
+      <article class="jhabla c4"><small>মামা</small><h3>শ্রী সৌরভ রায়</h3><p>প্রথম গ্রাস তুলে দেবেন মামা</p></article>
+    </div>
+  </div>
+  <img class="ap-bunny" src="assets/img/bunny.webp" alt="">
+  <div class="clouds" aria-hidden="true"></div>
+</section>
+
+<!-- 5 · the date hides in three balloons -->
+<section id="din" class="sec">
+  <header class="head">
+    <h2 class="rj"><span aria-hidden="true">kyf w`b</span><span class="sr">শুভ দিন</span></h2>
+    <p>তিনটে বেলুন ফাটাও, দিন বেরিয়ে আসবে</p>
+  </header>
+  <div class="trio">
+    <button type="button" class="dbl b1" aria-label="প্রথম বেলুন"><span class="dv"><b>১৭ই</b></span></button>
+    <button type="button" class="dbl b2" aria-label="দ্বিতীয় বেলুন"><span class="dv"><b>জানুয়ারি</b></span></button>
+    <button type="button" class="dbl b3" aria-label="তৃতীয় বেলুন"><span class="dv"><b>২০২৭</b></span></button>
+  </div>
+  <p class="din-more">রবিবার · ৩রা মাঘ ১৪৩৩<br><b>শুভ লগ্ন সকাল ১০টা ৩০</b></p>
+  <div class="blocks" role="timer" aria-label="অনুষ্ঠানের বাকি সময়">
+    <div class="blk k1"><b data-u="d">০</b><span>দিন</span></div>
+    <div class="blk k2"><b data-u="h">০</b><span>ঘণ্টা</span></div>
+    <div class="blk k3"><b data-u="m">০</b><span>মিনিট</span></div>
+    <div class="blk k4"><b data-u="s">০</b><span>সেকেন্ড</span></div>
+  </div>
+  <img class="din-teddy" src="assets/img/teddy.webp" alt="">
+  <div class="clouds" aria-hidden="true"></div>
+</section>
+
+<!-- 6 · what will the baby pick? -->
+<section id="pick" class="sec">
+  <header class="head">
+    <h2 class="rj"><span aria-hidden="true">‡mvbv Kx ‡e‡Q ‡b‡e?</span><span class="sr">সোনা কী বেছে নেবে?</span></h2>
+    <p>একটা জিনিস ছুঁয়ে দাও, দেখো গুবলু কী বলে</p>
+  </header>
+  <div class="mat">
+    <img class="pk-baby" src="assets/img/baby-sit.webp" alt="মাদুরে বসে গুবলু">
+    <button type="button" class="item i0" data-say="বড় হয়ে পণ্ডিত হব!"><img src="assets/img/pick-book.webp" alt="বই"></button>
+    <button type="button" class="item i1" data-say="আমি লেখক হব!"><img src="assets/img/pick-pen.webp" alt="কলম আর দোয়াত"></button>
+    <button type="button" class="item i2" data-say="লক্ষ্মীমন্ত হব, টাকা জমাব!"><img src="assets/img/pick-coin.webp" alt="সোনার মোহর"></button>
+    <button type="button" class="item i3" data-say="সোনার মতো ভাগ্য আমার!"><img src="assets/img/pick-gold.webp" alt="সোনার গয়না"></button>
+    <button type="button" class="item i4" data-say="জমি-জায়গার মালিক হব!"><img src="assets/img/pick-soil.webp" alt="মাটির হাঁড়ি"></button>
+    <p class="say" aria-live="polite">কোনটা নেব বলো তো?</p>
+  </div>
+  <p class="pk-note">আসল উত্তর জানতে আসতেই হবে ১৭ই জানুয়ারি!</p>
+</section>
+
+<!-- 7 · events ride a toy train -->
+<section id="rail">
+ <div class="pin">
+  <div class="hills far" aria-hidden="true"></div>
+  <header class="head">
+    <h2 class="rj"><span aria-hidden="true">Avb›` ‡ijMvwo</span><span class="sr">আনন্দ রেলগাড়ি</span></h2>
+    <p>নিচে টানো, গাড়ি ছুটবে কু ঝিক ঝিক</p>
+  </header>
+  <div class="train-wrap">
+    <div class="train">
+      <div class="car eng"><span class="smoke" aria-hidden="true"><i></i><i></i><i></i></span><img src="assets/img/engine.webp" alt="খেলনা রেলগাড়ির ইঞ্জিন"></div>
+      <div class="car"><div class="cargo"><img src="assets/img/bunny.webp" alt=""><h3>পূজা ও আশীর্বাদ</h3><p>সকাল ৯টা</p></div><img src="assets/img/wagon-blue.webp" alt=""></div>
+      <div class="car"><div class="cargo big"><img src="assets/img/payesh.webp" alt=""><h3>মুখে ভাত</h3><p>সকাল ১০টা ৩০</p></div><img src="assets/img/wagon-coral.webp" alt=""></div>
+      <div class="car"><div class="cargo"><img src="assets/img/pick-book.webp" alt=""><h3>ভবিষ্যৎ বাছাই</h3><p>সকাল ১১টা ৩০</p></div><img src="assets/img/wagon-blue.webp" alt=""></div>
+      <div class="car"><div class="cargo"><img src="assets/img/thala.webp" alt=""><h3>প্রীতিভোজ</h3><p>দুপুর ১টা থেকে</p></div><img src="assets/img/wagon-coral.webp" alt=""></div>
+    </div>
+  </div>
+  <div class="rails" aria-hidden="true"></div>
+  <div class="hills near" aria-hidden="true"></div>
+ </div>
+</section>
+
+<!-- 8 · first bite from mama, lunch from the tiger -->
+<section id="mama" class="sec">
+  <header class="head">
+    <h2 class="rj"><span aria-hidden="true">cÖ_g MÖvm</span><span class="sr">প্রথম গ্রাস</span></h2>
+    <p>মামার হাতে পায়েস, তারপর ভুরিভোজ</p>
+  </header>
+  <div class="feed">
+    <img class="fd-mama" src="assets/img/mama-feed.webp" alt="মামা গুবলুকে খাইয়ে দিচ্ছেন">
+    <img class="fd-eat" src="assets/img/baby-eat.webp" alt="পায়েস খেয়ে খুশি গুবলু">
+  </div>
+  <button type="button" class="spoon" id="spoon">এক চামচ পায়েস খাওয়াও</button>
+  <p class="yum" aria-live="polite"></p>
+  <div class="lunch">
+    <img src="assets/img/tiger.webp" alt="রসগোল্লার হাঁড়ি হাতে বাঘমামা">
+    <div class="bubble">
+      <h3>প্রীতিভোজ</h3>
+      <p>দুপুর ১টা থেকে<br>বাঘমামা রসগোল্লা নিয়ে অপেক্ষায়!</p>
+    </div>
+  </div>
+  <div class="clouds" aria-hidden="true"></div>
+</section>
+
+<!-- 9 · venue as a train ticket -->
+<section id="ticket" class="sec">
+  <header class="head">
+    <h2 class="rj"><span aria-hidden="true">wUwKU</span><span class="sr">টিকিট</span></h2>
+    <p>আপনার টিকিট কাটা আছে, শুধু চলে আসুন</p>
+  </header>
+  <div class="tk">
+    <div class="tk-main">
+      <p class="tk-co">গুবলু এক্সপ্রেস <i>· ১৭০১</i></p>
+      <div class="tk-route">
+        <div><small>যাত্রা শুরু</small><b>আপনার বাড়ি</b></div>
+        <span class="tk-arrow" aria-hidden="true"></span>
+        <div><small>গন্তব্য</small><b>আনন্দমেলা ভবন</b></div>
+      </div>
+      <dl class="tk-grid">
+        <div><dt>তারিখ</dt><dd>১৭.০১.২০২৭</dd></div>
+        <div><dt>সময়</dt><dd>সকাল ১০টা ৩০</dd></div>
+        <div><dt>কামরা</dt><dd>আশীর্বাদ</dd></div>
+        <div><dt>আসন</dt><dd>সামনের সারি</dd></div>
+      </dl>
+      <p class="tk-addr">১২ লেক গার্ডেনস, কলকাতা ৭০০ ০৪৫</p>
+      <div class="tk-act">
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Lake+Gardens+Kolkata+700045" target="_blank" rel="noopener">পথ দেখুন</a>
+        <a class="btn ghost" href="tel:+919830000000">ফোন করুন</a>
+      </div>
+    </div>
+    <button class="tk-stub" id="stub" type="button" aria-label="টিকিটের অংশ ছিঁড়ুন">
+      <span class="stamp">স্বাগতম</span>
+      <span class="tk-tear">ছিঁড়ে নিন</span>
+    </button>
+  </div>
+  <img class="tk-ele" src="assets/img/elephant.webp" alt="">
+</section>
+
+<!-- 10 · lullaby night -->
+<footer id="ghum" class="sec">
+  <header class="head">
+    <h2 class="rj"><span aria-hidden="true">Nyg cvovwb</span><span class="sr">ঘুম পাড়ানি</span></h2>
+  </header>
+  <img class="gh-baby" src="assets/img/baby-sleep.webp" alt="মেঘের বিছানায় ঘুমিয়ে গুবলু">
+  <p class="lull">ঘুম আয় রে, ঘুম আয়,<br>তারার দেশের নায়,<br>আশীর্বাদের বেলুন উড়ুক<br>গুবলু সোনার গায়।</p>
+  <button type="button" class="bless" id="bless">আশীর্বাদের বেলুন ওড়াও</button>
+  <p class="bless-msg" aria-live="polite"></p>
+  <p class="from">নিমন্ত্রণে<br><b>সেনগুপ্ত ও রায় পরিবার</b><br><span>যোগাযোগ: ৯৮৩০০ ০০০০০</span></p>
+  <p class="end">॥ শুভ অন্নপ্রাশন ॥</p>
+</footer>
+</main>
+
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

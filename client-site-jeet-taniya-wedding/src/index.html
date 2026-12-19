@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>তানিয়া ও জিতের বিয়ের চিঠি</title>
+<meta name="description" content="তানিয়া ও জিতের শুভ বিবাহ · ১০ মার্চ ২০২৭ · রাজ মহল, বারুইপুর, কলকাতা">
+<meta property="og:title" content="আমাদের বিয়ের চিঠি · তানিয়া ও জিৎ">
+<meta property="og:description" content="সপরিবারে সাদর আমন্ত্রণ। খামটি খুলে দেখুন।">
+<meta name="theme-color" content="#4e0912">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Anek+Bangla:wght@400;600&family=Atma:wght@500;700&family=Baloo+Da+2:wght@500;700&family=Cormorant+Garamond:ital,wght@1,500&family=Galada&family=Great+Vibes&family=Hind+Siliguri:wght@400;600&family=Montserrat:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@400;600&family=Tiro+Bangla&display=swap">
+<link rel="preload" as="image" href="assets/hero.png">
+<link rel="preload" as="image" href="assets/hero-en.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Shared SVG pieces -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <clipPath id="paanClip" clipPathUnits="objectBoundingBox">
+      <path d="M0.5,0.1 C0.38,-0.02 0.02,0 0.02,0.36 C0.02,0.62 0.3,0.82 0.5,1 C0.7,0.82 0.98,0.62 0.98,0.36 C0.98,0 0.62,-0.02 0.5,0.1 Z"/>
+    </clipPath>
+    <linearGradient id="brass" x1="0" x2="1"><stop offset="0" stop-color="#9a6216"/><stop offset=".45" stop-color="#f3c95e"/><stop offset="1" stop-color="#8a5612"/></linearGradient>
+    <linearGradient id="flame" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#e2541b"/><stop offset=".55" stop-color="#ffb21f"/><stop offset="1" stop-color="#fff2a8"/></linearGradient>
+    <symbol id="kalka" viewBox="0 0 80 80">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <path d="M6 6 H46 M6 6 V46"/>
+        <path d="M14 14 C 32 10, 46 24, 40 38 C 36 48, 22 48, 21 40 C 20 33, 29 31, 31 37"/>
+      </g>
+      <g fill="currentColor"><circle cx="54" cy="6" r="2.4"/><circle cx="62" cy="6" r="1.8"/><circle cx="69" cy="6" r="1.2"/><circle cx="6" cy="54" r="2.4"/><circle cx="6" cy="62" r="1.8"/><circle cx="6" cy="69" r="1.2"/><circle cx="14" cy="14" r="3"/></g>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="progress" aria-hidden="true"></div>
+
+<div class="lang-toggle" id="langToggle" role="group" aria-label="Language switch">
+  <button type="button" data-lang="bn" aria-pressed="true">বাংলা</button>
+  <button type="button" data-lang="en" aria-pressed="false">EN</button>
+</div>
+
+<audio id="music" src="assets/music.mp3" preload="auto" loop playsinline></audio>
+<button class="music-btn" id="musicBtn" type="button" aria-pressed="true" aria-label="গান বন্ধ করুন" hidden>
+  <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+</button>
+
+<!-- 1 · Envelope -->
+<div class="env-screen" id="envelope" role="dialog" aria-modal="true" aria-label="তানিয়া ও জিতের বিয়ের নিমন্ত্রণ খাম">
+  <div class="env-bg" aria-hidden="true"></div>
+  <p class="env-top" data-i18n="mantra">॥ শ্রী শ্রী প্রজাপতয়ে নমঃ ॥</p>
+  <p class="env-dear" id="envDear" hidden><span data-i18n="dear">প্রিয়</span> <b id="envInvitee"></b>, <span data-i18n="cordiallyInvited">আপনাকে সাদর আমন্ত্রণ</span></p>
+  <button class="env" id="openEnv" type="button" aria-label="খামটি খুলুন">
+    <span class="env-back"></span>
+    <span class="env-letter"><span class="env-letter-in"><img id="envHeroImg" src="assets/hero.png" alt=""></span></span>
+    <span class="env-front"></span>
+    <svg class="env-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,0 50,56 100,0" fill="none" stroke="#f3d58f" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>
+    <span class="env-flap"></span>
+    <img class="env-paan" src="assets/paan.webp" alt="">
+    <span class="env-seal"><span class="g" data-i18n="sealBride">তা</span><i>❤</i><span class="g" data-i18n="sealGroom">জি</span></span>
+  </button>
+  <p class="env-to g"><span data-i18n="brideShort">তানিয়া</span> <b data-i18n="andWord">ও</b> <span data-i18n="groomShort">জিৎ</span></p>
+  <p class="env-hint"><i></i><span data-i18n="envHint">খামটি খুলতে ছুঁয়ে দিন</span></p>
+  <img class="env-prop l" src="assets/kalash.webp" alt="">
+  <img class="env-prop r" src="assets/kula.webp" alt="">
+</div>
+
+<main>
+
+<!-- 2 · Hero -->
+<section class="hero paper" id="top">
+  <div class="toran" aria-hidden="true"><div class="strands"></div><div class="leaves"></div></div>
+  <canvas class="petals" data-count="30" aria-hidden="true"></canvas>
+  <div class="frame" aria-hidden="true">
+    <svg class="corner tl"><use href="#kalka"/></svg><svg class="corner tr"><use href="#kalka"/></svg>
+    <svg class="corner bl"><use href="#kalka"/></svg><svg class="corner br"><use href="#kalka"/></svg>
+  </div>
+  <div class="hero-inner">
+    <p class="mantra" data-i18n="mantra">॥ শ্রী শ্রী প্রজাপতয়ে নমঃ ॥</p>
+    <p class="hero-dear" id="heroDear" hidden><span data-i18n="dear">প্রিয়</span> <b id="heroInvitee"></b>,</p>
+    <h1 class="title-wrap"><img id="heroTitleImg" src="assets/hero.png" alt="আমাদের মেয়ের বিয়ের চিঠি"></h1>
+    <p class="hero-names g"><span data-i18n="brideShort">তানিয়া</span><i data-i18n="andWord">ও</i><span data-i18n="groomShort">জিৎ</span></p>
+    <p class="hero-sub" data-i18n="heroSub">সপরিবারে সাদর আমন্ত্রণ</p>
+    <p class="hero-date"><span data-i18n="eventTitle">শুভ বিবাহ</span><i>·</i><b data-i18n="heroDate">১০ মার্চ ২০২৭</b></p>
+  </div>
+  <img class="hero-prop kalash" src="assets/kalash.webp" alt="">
+  <img class="hero-prop kula" src="assets/kula.webp" alt="">
+  <a class="scroll-cue" href="#families"><span data-i18n="scrollCue">নিচে নামুন</span><i></i></a>
+</section>
+
+<!-- 3 · Families -->
+<section class="families maroon scallop" id="families">
+  <div class="wrap">
+    <p class="eyebrow" data-i18n="famEyebrow">দুই পরিবারের মিলন</p>
+    <h2 class="sec-title" data-i18n="famTitle">পাত্রী ও পাত্র</h2>
+    <div class="fam-grid">
+      <article class="fam-card bride">
+        <div class="portrait">
+          <img src="assets/bride.jpg?v=2" alt="কনের সাজে তানিয়া">
+          <span class="shutter l" aria-hidden="true"></span><span class="shutter r" aria-hidden="true"></span>
+        </div>
+        <p class="fam-role" data-i18n="brideRole">পাত্রী</p>
+        <h3 data-i18n="brideFull">কল্যাণীয়া তানিয়া নস্কর</h3>
+        <dl>
+          <div><dt data-i18n="fatherLbl">পিতা</dt><dd data-i18n="brideFather">শ্রী ইন্দ্রজিৎ নস্কর</dd></div>
+          <div><dt data-i18n="motherLbl">মাতা</dt><dd data-i18n="brideMother">শ্রীমতী নিয়তি নস্কর</dd></div>
+          <div><dt data-i18n="addrLbl">ঠিকানা</dt><dd data-i18n="brideAddr">নবীন চন্দ্র রোড, পুরাতন বাজার, বারুইপুর, কলকাতা – ৭০০১৪৪</dd></div>
+        </dl>
+      </article>
+      <div class="knot" aria-hidden="true">
+        <svg viewBox="0 0 160 120">
+          <path class="t-red" pathLength="1" d="M0 64 C30 64 52 40 76 44 C100 48 104 78 82 82 C60 86 56 58 80 54 C104 50 128 62 160 60"/>
+          <path class="t-gold" pathLength="1" d="M160 56 C130 56 106 72 82 66 C58 64 62 36 84 40 C106 44 102 72 78 76 C54 80 32 56 0 56"/>
+        </svg>
+        <span class="knot-label" data-i18n="knotLabel">গাঁটছড়া</span>
+      </div>
+      <article class="fam-card groom">
+        <div class="portrait">
+          <img src="assets/groom.jpg" alt="বরের সাজে জিৎ">
+          <span class="shutter l" aria-hidden="true"></span><span class="shutter r" aria-hidden="true"></span>
+        </div>
+        <p class="fam-role" data-i18n="groomRole">পাত্র</p>
+        <h3 data-i18n="groomFull">কল্যাণীয় জিৎ মুখার্জি</h3>
+        <dl>
+          <div><dt data-i18n="fatherLbl">পিতা</dt><dd data-i18n="groomFather">শ্রী মলয় মুখার্জি</dd></div>
+          <div><dt data-i18n="motherLbl">মাতা</dt><dd data-i18n="groomMother">শ্রীমতী শুক্লা মুখার্জি</dd></div>
+          <div><dt data-i18n="addrLbl">ঠিকানা</dt><dd data-i18n="groomAddr">পূর্ব সালেপুর, বারুইপুর, কলকাতা – ৭০০১৪৪</dd></div>
+        </dl>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · Date scratch card -->
+<section class="date scallop" id="date">
+  <canvas class="alpona-bg" aria-hidden="true"></canvas>
+  <div class="wrap date-inner">
+    <p class="eyebrow" data-i18n="dateEyebrow">বিবাহের তারিখ</p>
+    <h2 class="sec-title" data-i18n="dateTitle">শুভ দিনটি</h2>
+    <p class="sec-sub" data-i18n="dateSub">শুভদৃষ্টির মতো, পান পাতা সরিয়ে দেখুন</p>
+    <div class="scratch-wrap">
+      <svg class="scratch-stem" viewBox="0 0 40 44" aria-hidden="true"><path d="M20 44 C 20 30, 22 14, 34 2" fill="none" stroke="#1d5a2c" stroke-width="5" stroke-linecap="round"/></svg>
+      <div class="scratch" id="scratch">
+        <div class="scratch-under" id="dateText">
+          <span class="d-day g" data-i18n="dDay">১০</span>
+          <span class="d-month" data-i18n="dMonth">মার্চ ২০২৭</span>
+          <span class="d-week g" data-i18n="dWeek">বুধবার</span>
+          <span class="d-lagna" data-i18n="dLagna">শুভ লগ্ন · সন্ধ্যা ৬:০০</span>
+        </div>
+        <canvas class="scratch-cover" aria-label="Scratch the paan leaf to see the date" role="img"></canvas>
+      </div>
+    </div>
+    <button class="reveal-btn" id="revealBtn" type="button" data-i18n-html="revealBtn">Don't want to scratch? <u>Press here</u></button>
+    <div class="countdown hidden-cd" id="countdown" aria-label="বিয়ের বাকি সময়">
+      <div class="cd"><b data-u="0">০০</b><span data-i18n="cdDays">দিন</span></div>
+      <div class="cd"><b data-u="1">০০</b><span data-i18n="cdHours">ঘণ্টা</span></div>
+      <div class="cd"><b data-u="2">০০</b><span data-i18n="cdMins">মিনিট</span></div>
+      <div class="cd"><b data-u="3">০০</b><span data-i18n="cdSecs">সেকেন্ড</span></div>
+    </div>
+  </div>
+  <img class="date-prop l" src="assets/bride-paan.webp" alt="">
+  <img class="date-prop r" src="assets/topor-set.webp" alt="">
+</section>
+
+<!-- 5 · Letter -->
+<section class="letter paper scallop" id="letter">
+  <img class="wc deco-l" src="assets/kalash-jasmine.webp" alt="">
+  <img class="wc deco-r" src="assets/banana-jasmine.webp" alt="">
+  <div class="wrap letter-grid">
+    <div class="photo-fan">
+      <figure class="polaroid p1"><img src="assets/couple-selfie.jpg?v=2" alt="তানিয়া ও জিৎ, হাসিমুখে"><figcaption data-i18n="cap1">দুটি মন</figcaption></figure>
+      <figure class="polaroid p2"><img src="assets/couple-sindoor.jpg?v=2" alt="সিঁদুরদানের মুহূর্ত"><figcaption data-i18n="cap2">সিঁদুরদান</figcaption></figure>
+    </div>
+    <div class="letter-text">
+      <p class="eyebrow" data-i18n="letterEyebrow">সবিনয় নিবেদন</p>
+      <h2 class="sec-title" data-i18n="letterTitle">শুভ বিবাহের পত্র</h2>
+      <div class="letter-card" data-i18n-html="letterBody">
+        <p class="body letter-sal">মহাশয় / মহাশয়া,</p>
+        <p class="body letter-p">মঙ্গলশঙ্খ, উলুধ্বনি ও সানাইয়ের মধুর মূর্ছনায়, রজনীগন্ধা-গোলাপের সুবাস এবং সিঁদুর-চন্দন-দূর্বার পবিত্রতায় অগ্নিদেবতাকে সাক্ষী রেখে বৈদিক মন্ত্রোচ্চারণের মধ্য দিয়ে আগামী <span class="hl-red">২৫শে ফাল্গুন, ১৪৩৩ (ইং ১০ই মার্চ, ২০২৭) বুধবার সন্ধ্যা ৬:০০ ঘটিকায়</span> আমাদের একমাত্র কন্যা কল্যাণীয়া <span class="hl-red">‘তানিয়া নস্কর’</span>-এর সহিত পূর্ব সালেপুর, বারুইপুর, কলকাতা নিবাসী শ্রী মলয় মুখার্জি ও শ্রীমতী শুক্লা মুখার্জির সুপুত্র কল্যাণীয় <span class="hl-red">‘জিৎ মুখার্জি’</span>-র শুভ পরিণয় সুসম্পন্ন হইবে।</p>
+        <p class="body letter-p">এই পবিত্র মাঙ্গলিক লগ্নে <span class="hl-red">রাজমহল</span> (২১৮ বাসস্ট্যান্ডের পাশে, শিবানী পীঠের নিকটে, বারুইপুর, কলকাতা – ৭০০১৪৪)-এ আয়োজিত শুভ বিবাহ অনুষ্ঠানে আপনার / আপনাদের সপরিবার ও সবান্ধব শুভাগমন আমাদের পরম আনন্দ ও সৌভাগ্যের কারণ হইবে। আপনাদের সস্নেহ উপস্থিতি ও আশীর্বাদ নবদম্পতির নূতন জীবনকে আলোকিত করুক, এই একান্ত কামনা।</p>
+        <p class="body letter-note">পত্রদ্বারা নিমন্ত্রণের ত্রুটি মার্জনীয়।</p>
+        <p class="letter-sign"><span>বিনীত / বিনীতা,</span><strong>শ্রী ইন্দ্রজিৎ নস্কর ও শ্রীমতী নিয়তি নস্কর</strong></p>
+      </div>
+      <p class="invite-ribbon g" data-i18n="letterRibbon">সপরিবারে সাদর আমন্ত্রণ।</p>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · Schedule (horizontal) -->
+<section class="schedule maroon scallop" id="schedule">
+  <div class="sched-pin">
+    <div class="wrap sched-head">
+      <p class="eyebrow" data-i18n="schedEyebrow">অনুষ্ঠানের সময়সূচি</p>
+      <h2 class="sec-title" data-i18n="eventTitle">শুভ বিবাহ</h2>
+    </div>
+    <div class="sched-viewport">
+      <div class="track single-event">
+        <div class="thread"><i></i></div>
+
+        <article class="ev-card main">
+          <div class="ev-icon"><img src="assets/biye.png" alt="শুভ বিবাহ"></div>
+          <h3 class="g" data-i18n="eventTitle">শুভ বিবাহ</h3>
+          <p class="ev-when"><b data-i18n="heroDate">১০ মার্চ ২০২৭</b><span data-i18n="eventTime">সন্ধ্যা ৬:০০</span></p>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 · Venue -->
+<section class="venue paper scallop" id="venue">
+  <div class="wrap">
+    <h2 class="sec-title" data-i18n="venueTitle">বিবাহের স্থান</h2>
+    <div class="venue-grid">
+      <div class="venue-info">
+        <img class="venue-prop" src="assets/ev-sindoor.webp" alt="">
+        <h3 class="venue-name" data-i18n="venueName">রাজমহল</h3>
+        <p class="venue-addr" data-i18n-html="venueAddr">২১৮ বাসস্ট্যান্ডের পাশে, শিবানী পীঠের নিকটে,<br>বারুইপুর, পশ্চিমবঙ্গ, কলকাতা – ৭০০১৪৪</p>
+        <div class="venue-actions">
+          <a class="btn solid" href="https://maps.app.goo.gl/o4tuBDYd8QCk3nad8" target="_blank" rel="noopener" data-i18n="mapBtn">ম্যাপে পথ দেখুন</a>
+        </div>
+      </div>
+      <div class="map-card map-embed" id="mapCard">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3689.9608331860873!2d88.4349593!3d22.355107699999998!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a026c5c1a7ed73d%3A0x394cad0b437345b!2sRaj%20Mahal!5e0!3m2!1sen!2sin!4v1797269580600!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" title="Raj Mahal Google Map"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 · Closing -->
+<section class="closing scallop" id="closing">
+  <canvas class="petals" data-count="40" aria-hidden="true"></canvas>
+  <div class="wrap closing-inner">
+    <div class="arch-wrap">
+      <div class="arch"><img src="assets/couple-full.jpg?v=2" alt="কনে-বরের সাজে তানিয়া ও জিৎ"></div>
+      <img class="close-prop l" src="assets/kalash.webp" alt="">
+      <img class="close-prop r" src="assets/kula.webp" alt="">
+    </div>
+    <p class="eyebrow" data-i18n="closeEyebrow">শেষের মিষ্টি কথাটি</p>
+    <blockquote class="quote g split" data-i18n="closeQuote">“দুটি মনের এক বন্ধনে, দুটি পরিবারের এক মিলনে—শুরু হোক ভালোবাসার এক নতুন গল্প।”</blockquote>
+    <p class="sign"><span data-i18n="closeAwait">আপনাদের অপেক্ষায়,</span><span class="g"><span data-i18n="familyName">নস্কর পরিবার</span> <span class="heart">❤️</span></span></p>
+  </div>
+  <footer>
+    <p data-i18n="footerMain">॥ শুভ বিবাহ ॥ · ১০ · ০৩ · ২০২৭</p>
+    <p class="footer-credit">Made with ❤️ by <a href="https://ahoban.vercel.app" target="_blank" rel="noopener">Ahoban</a></p>
+  </footer>
+</section>
+
+</main>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

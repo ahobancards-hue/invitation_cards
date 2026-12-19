@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Sanjana &amp; Arijit · Wedding Invitation</title>
+<meta name="description" content="The wedding of Sanjana &amp; Arijit · 29 January 2027 · Binapani Anushthan Bhavan, Suri, Birbhum">
+<meta property="og:title" content="Our Wedding Invitation · Sanjana &amp; Arijit">
+<meta property="og:description" content="You are cordially invited. Open the envelope.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://sanjana-arijit-wedding-invitation.vercel.app/assets/og.jpg?v=1">
+<meta property="og:image:secure_url" content="https://sanjana-arijit-wedding-invitation.vercel.app/assets/og.jpg?v=1">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sanjana and Arijit's wedding invitation, Friday 29 January 2027">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://sanjana-arijit-wedding-invitation.vercel.app/assets/og.jpg?v=1">
+<meta name="theme-color" content="#4e0912">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,500&display=swap">
+<link rel="preload" as="image" href="assets/hero.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Shared SVG pieces -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <clipPath id="paanClip" clipPathUnits="objectBoundingBox">
+      <path d="M0.5,0.1 C0.38,-0.02 0.02,0 0.02,0.36 C0.02,0.62 0.3,0.82 0.5,1 C0.7,0.82 0.98,0.62 0.98,0.36 C0.98,0 0.62,-0.02 0.5,0.1 Z"/>
+    </clipPath>
+    <linearGradient id="brass" x1="0" x2="1"><stop offset="0" stop-color="#9a6216"/><stop offset=".45" stop-color="#f3c95e"/><stop offset="1" stop-color="#8a5612"/></linearGradient>
+    <linearGradient id="flame" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#e2541b"/><stop offset=".55" stop-color="#ffb21f"/><stop offset="1" stop-color="#fff2a8"/></linearGradient>
+    <symbol id="kalka" viewBox="0 0 80 80">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <path d="M6 6 H46 M6 6 V46"/>
+        <path d="M14 14 C 32 10, 46 24, 40 38 C 36 48, 22 48, 21 40 C 20 33, 29 31, 31 37"/>
+      </g>
+      <g fill="currentColor"><circle cx="54" cy="6" r="2.4"/><circle cx="62" cy="6" r="1.8"/><circle cx="69" cy="6" r="1.2"/><circle cx="6" cy="54" r="2.4"/><circle cx="6" cy="62" r="1.8"/><circle cx="6" cy="69" r="1.2"/><circle cx="14" cy="14" r="3"/></g>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="progress" aria-hidden="true"></div>
+
+<audio id="music" src="assets/music.mp3" preload="auto" loop playsinline></audio>
+<button class="music-btn" id="musicBtn" type="button" aria-pressed="true" aria-label="Pause music" hidden>
+  <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+</button>
+
+<!-- 1 · Envelope -->
+<div class="env-screen" id="envelope" role="dialog" aria-modal="true" aria-label="Wedding invitation envelope of Sanjana and Arijit">
+  <div class="env-bg" aria-hidden="true"></div>
+  <p class="env-top">॥ Sri Sri Prajapataye Namah ॥</p>
+  <p class="env-dear" id="envDear" hidden>Dear <b id="envInvitee"></b>, you are cordially invited</p>
+  <button class="env" id="openEnv" type="button" aria-label="Open the envelope">
+    <span class="env-back"></span>
+    <span class="env-letter"><span class="env-letter-in"><img src="assets/hero.png" alt=""></span></span>
+    <span class="env-front"></span>
+    <svg class="env-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,0 50,56 100,0" fill="none" stroke="#f3d58f" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>
+    <span class="env-flap"></span>
+    <img class="env-paan" src="assets/paan.webp" alt="">
+    <span class="env-seal"><span class="g">S</span><i>❤</i><span class="g">A</span></span>
+  </button>
+  <p class="env-to g">Sanjana <b>&amp;</b> Arijit</p>
+  <p class="env-hint"><i></i>Tap to open the envelope</p>
+  <img class="env-prop l" src="assets/kalash.webp" alt="">
+  <img class="env-prop r" src="assets/kula.webp" alt="">
+</div>
+
+<main>
+
+<!-- 2 · Hero -->
+<section class="hero paper" id="top">
+  <div class="toran" aria-hidden="true"><div class="strands"></div><div class="leaves"></div></div>
+  <canvas class="petals" data-count="30" aria-hidden="true"></canvas>
+  <div class="frame" aria-hidden="true">
+    <svg class="corner tl"><use href="#kalka"/></svg><svg class="corner tr"><use href="#kalka"/></svg>
+    <svg class="corner bl"><use href="#kalka"/></svg><svg class="corner br"><use href="#kalka"/></svg>
+  </div>
+  <div class="hero-inner">
+    <p class="mantra">॥ Sri Sri Prajapataye Namah ॥</p>
+    <p class="hero-dear" id="heroDear" hidden>Dear <b id="heroInvitee"></b>,</p>
+    <h1 class="title-wrap"><img src="assets/hero.png" alt="Our Beloved Daughter’s Wedding Invitation Letter"></h1>
+    <p class="hero-names g"><span>Sanjana</span><i>&amp;</i><span>Arijit</span></p>
+    <p class="hero-sub">You are cordially invited</p>
+    <p class="hero-date"><span>Wedding Ceremony</span><i>·</i><b>29 January 2027</b></p>
+  </div>
+  <img class="hero-prop kalash" src="assets/kalash.webp" alt="">
+  <img class="hero-prop kula" src="assets/kula.webp" alt="">
+  <a class="scroll-cue" href="#families"><span>Scroll down</span><i></i></a>
+</section>
+
+<!-- 3 · Families -->
+<section class="families maroon scallop" id="families">
+  <div class="wrap">
+    <p class="eyebrow">Two families, one union</p>
+    <h2 class="sec-title">The Bride &amp; The Groom</h2>
+    <div class="fam-grid">
+      <article class="fam-card bride">
+        <div class="portrait">
+          <img src="assets/bride.webp" alt="Sanjana in bridal attire">
+          <span class="shutter l" aria-hidden="true"></span><span class="shutter r" aria-hidden="true"></span>
+        </div>
+        <p class="fam-role">Bride</p>
+        <h3>Sanjana Chatterjee <small>(Juin)</small></h3>
+        <dl>
+          <div><dt>Father</dt><dd>Sri Sanjay Chatterjee</dd></div>
+          <div><dt>Mother</dt><dd>Smt. Suparna Chatterjee</dd></div>
+          <div><dt>Grandparents</dt><dd><span>Late Biswanath Chatterjee</span><span>Late Jyotsnarani Chatterjee</span></dd></div>
+          <div><dt>Maternal<br>Grandparents</dt><dd><span>Sri Suranjan Bhattacharya</span><span>Late Swarnamoyee Bhattacharya</span></dd></div>
+          <div><dt>Address</dt><dd>Rabindranath Thakur Road (near Police Line), Suri, Birbhum</dd></div>
+        </dl>
+      </article>
+      <div class="knot" aria-hidden="true">
+        <svg viewBox="0 0 160 120">
+          <path class="t-red" pathLength="1" d="M0 64 C30 64 52 40 76 44 C100 48 104 78 82 82 C60 86 56 58 80 54 C104 50 128 62 160 60"/>
+          <path class="t-gold" pathLength="1" d="M160 56 C130 56 106 72 82 66 C58 64 62 36 84 40 C106 44 102 72 78 76 C54 80 32 56 0 56"/>
+        </svg>
+        <span class="knot-label">Gathchhora</span>
+      </div>
+      <article class="fam-card groom">
+        <div class="portrait">
+          <img src="assets/groom.webp" alt="Arijit in groom's attire">
+          <span class="shutter l" aria-hidden="true"></span><span class="shutter r" aria-hidden="true"></span>
+        </div>
+        <p class="fam-role">Groom</p>
+        <h3>Arijit Mukherjee <small>(Shubho)</small></h3>
+        <dl>
+          <div><dt>Father</dt><dd>Sri Jaladhar Mukherjee</dd></div>
+          <div><dt>Mother</dt><dd>Smt. Papiya Mukherjee</dd></div>
+          <div><dt>Grandparents</dt><dd><span>Late Sasthipada Mukherjee</span><span>Late Hiranmoyee Devi</span></dd></div>
+          <div><dt>Maternal<br>Grandparents</dt><dd><span>Late Abhoypada Chattaraj</span><span>Late Gita Chattaraj</span></dd></div>
+          <div><dt>Address</dt><dd>Kamalpur (Tilpara), Suri, Birbhum</dd></div>
+        </dl>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · Date scratch card -->
+<section class="date scallop" id="date">
+  <canvas class="alpona-bg" aria-hidden="true"></canvas>
+  <div class="wrap date-inner">
+    <p class="eyebrow">Wedding date</p>
+    <h2 class="sec-title">The Auspicious Day</h2>
+    <p class="sec-sub">Like Subho Drishti, move the paan leaf aside to see</p>
+    <div class="scratch-wrap">
+      <svg class="scratch-stem" viewBox="0 0 40 44" aria-hidden="true"><path d="M20 44 C 20 30, 22 14, 34 2" fill="none" stroke="#1d5a2c" stroke-width="5" stroke-linecap="round"/></svg>
+      <div class="scratch" id="scratch">
+        <div class="scratch-under" id="dateText">
+          <span class="d-day">29</span>
+          <span class="d-month">January 2027</span>
+          <span class="d-week">Friday</span>
+          <span class="d-lagna">Wedding · 7:00 PM</span>
+        </div>
+        <canvas class="scratch-cover" aria-label="Scratch the paan leaf to see the date" role="img"></canvas>
+      </div>
+    </div>
+    <button class="reveal-btn" id="revealBtn" type="button">Don't want to scratch? <u>Press here</u></button>
+    <div class="countdown hidden-cd" id="countdown" aria-label="Time left until the wedding">
+      <div class="cd"><b data-u="0">00</b><span>Days</span></div>
+      <div class="cd"><b data-u="1">00</b><span>Hours</span></div>
+      <div class="cd"><b data-u="2">00</b><span>Minutes</span></div>
+      <div class="cd"><b data-u="3">00</b><span>Seconds</span></div>
+    </div>
+  </div>
+  <img class="date-prop l" src="assets/bride-paan.webp" alt="">
+  <img class="date-prop r" src="assets/topor-set.webp" alt="">
+</section>
+
+<!-- 5 · Letter -->
+<section class="letter paper scallop" id="letter">
+  <img class="wc deco-l" src="assets/kalash-jasmine.webp" alt="">
+  <img class="wc deco-r" src="assets/banana-jasmine.webp" alt="">
+  <div class="wrap letter-grid">
+    <div class="photo-fan">
+      <figure class="polaroid p1"><img src="assets/invite-1.webp" alt="Sanjana and Arijit standing side by side"><figcaption>Side by Side</figcaption></figure>
+      <figure class="polaroid p2"><img src="assets/invite-2.webp" alt="Sanjana and Arijit against a floral backdrop"><figcaption>Blooming Love</figcaption></figure>
+    </div>
+    <div class="letter-text">
+      <p class="eyebrow">With humble regards</p>
+      <h2 class="sec-title">Wedding Invitation</h2>
+      <p class="body letter-sal">Respected Sir / Madam,</p>
+      <p class="body letter-p">With the blessings of our elders and the good wishes of our loved ones, we joyfully invite you to the wedding of our daughter <span class="hl-red">Sanjana (Juin)</span> with <span class="hl-red">Arijit (Shubho)</span>, son of Sri Jaladhar Mukherjee and Smt. Papiya Mukherjee.</p>
+      <p class="body letter-p">The wedding will take place on <span class="hl-red">Friday, 29th January 2027 (14th Magh 1433)</span> at Binapani Anushthan Bhavan, Police Line, Suri, Birbhum.</p>
+      <p class="body letter-p">Your gracious presence and blessings will make our joy complete on this auspicious occasion.</p>
+      <p class="invite-ribbon g">You are cordially invited.</p>
+      <p class="letter-sign"><span>With warm regards,</span><strong>Suparna and Sanjay Chatterjee</strong></p>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · Schedule (horizontal) -->
+<section class="schedule maroon scallop" id="schedule">
+  <div class="sched-pin">
+    <div class="wrap sched-head">
+      <p class="eyebrow">Ceremony schedule</p>
+      <h2 class="sec-title">Wedding Celebrations</h2>
+    </div>
+    <div class="sched-viewport">
+      <div class="track">
+        <div class="thread"><i></i></div>
+
+        <article class="ev-card">
+          <div class="ev-icon"><img src="assets/ev-bhaat.webp" alt="Aiburobhat"></div>
+          <h3 class="g">Aiburobhat</h3>
+          <p class="ev-when"><b>Thursday, 28 January 2027</b><span>12:00 PM</span></p>
+        </article>
+
+        <article class="ev-card">
+          <div class="ev-icon"><img src="assets/ev-haldi.webp" alt="Gaye Holud"></div>
+          <h3 class="g">Gaye Holud</h3>
+          <p class="ev-when"><b>Friday, 29 January 2027</b><span>11:00 AM</span></p>
+        </article>
+
+        <article class="ev-card main">
+          <div class="ev-icon"><img src="assets/ev-wedding.webp" alt="Wedding Ceremony"></div>
+          <h3 class="g">Wedding Ceremony</h3>
+          <p class="ev-when"><b>Friday, 29 January 2027</b><span>7:00 PM</span></p>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 · Venue -->
+<section class="venue paper scallop" id="venue">
+  <div class="wrap">
+    <h2 class="sec-title">Wedding Venue</h2>
+    <div class="venue-grid">
+      <div class="venue-info">
+        <img class="venue-prop" src="assets/ev-sindoor.webp" alt="">
+        <h3 class="venue-name">Binapani Anushthan Bhavan</h3>
+        <p class="venue-addr">Police Line (near Jatrik Club),<br>Suri, Birbhum</p>
+        <div class="venue-actions">
+          <a class="btn solid" href="https://share.google/HpM2JpvZC75J6CUdY" target="_blank" rel="noopener">Get directions</a>
+        </div>
+      </div>
+      <div class="map-card map-embed" id="mapCard">
+        <iframe src="https://maps.google.com/maps?q=Binapani%20Anushthan%20Bhavan%2C%20Police%20Line%2C%20Suri%2C%20Birbhum&amp;z=16&amp;output=embed" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" title="Binapani Anushthan Bhavan on Google Maps"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 · Our family: one photo in a gilded frame -->
+<section class="moments paper scallop" id="moments">
+  <canvas class="petals" data-count="16" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <p class="eyebrow">Two families · One bond</p>
+    <h2 class="sec-title">Our Family</h2>
+    <div class="mo-board solo">
+      <figure class="fam-frame">
+        <span class="mg fam-corner" aria-hidden="true"></span><span class="mg y fam-corner" aria-hidden="true"></span><span class="mg y fam-corner" aria-hidden="true"></span><span class="mg fam-corner" aria-hidden="true"></span>
+        <div class="fam-mat"><img src="assets/moment-4.webp" data-full="assets/moment-4-lg.webp" alt="Sanjana and Arijit with their families" width="1100" height="733" decoding="async" fetchpriority="low"></div>
+        <figcaption>Bound together with love &amp; blessings</figcaption>
+      </figure>
+      <img class="mo-prop l" src="assets/kalash.webp" alt="">
+      <img class="mo-prop r" src="assets/kula.webp" alt="">
+    </div>
+  </div>
+</section>
+
+<!-- 9 · Closing -->
+<section class="closing scallop" id="closing">
+  <canvas class="petals" data-count="40" aria-hidden="true"></canvas>
+  <div class="wrap closing-inner">
+    <div class="arch-wrap">
+      <div class="arch"><img src="assets/couple-footer.webp" alt="Sanjana and Arijit as bride and groom"></div>
+      <img class="close-prop l" src="assets/kalash.webp" alt="">
+      <img class="close-prop r" src="assets/kula.webp" alt="">
+    </div>
+    <p class="eyebrow">One last sweet word</p>
+    <blockquote class="quote g split">“Two hearts in one bond, two families in one union — may a new story of love begin.”</blockquote>
+    <p class="sign">Awaiting you,<span class="g">The Chatterjee Family <span class="heart">❤️</span></span></p>
+  </div>
+  <footer>
+    <p class="footer-credit">Made with ❤️ by <a href="https://ahoban.vercel.app" target="_blank" rel="noopener">Ahoban</a></p>
+  </footer>
+</section>
+
+</main>
+
+<dialog class="lightbox" id="lightbox" aria-label="Photo">
+  <button class="lb-x" type="button" aria-label="Close photo">&times;</button>
+  <figure><img alt=""><figcaption></figcaption></figure>
+</dialog>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

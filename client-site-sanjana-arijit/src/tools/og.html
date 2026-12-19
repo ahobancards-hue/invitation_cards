@@ -1,0 +1,51 @@
+<!doctype html>
+<!-- Share-preview card (1200x630). Rendered to assets/og.jpg by tools/og.sh with headless Chrome. -->
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Montserrat:wght@500;600;700&display=block" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1200px;height:630px;overflow:hidden}
+body{position:relative;display:grid;grid-template-columns:450px 1fr;font-family:Montserrat,sans-serif;
+  background:radial-gradient(ellipse at 70% 40%,#fffaf0 0,#fbf1df 55%,#f3e1c4 100%)}
+.left{position:relative;display:grid;place-items:center;
+  background:radial-gradient(ellipse at 50% 35%,#8e1424 0,#5e0a16 55%,#3a060d 100%)}
+.left::after{content:"";position:absolute;inset:0;background:radial-gradient(rgba(255,214,140,.10) 1.2px,transparent 1.6px) 0 0/18px 18px}
+.arch{position:relative;z-index:1;width:318px;height:400px;margin-top:28px;border-radius:999px 999px 14px 14px;overflow:hidden;background:#fbf4e6;
+  box-shadow:0 0 0 6px #3a060d,0 0 0 8.5px #d4a04a,0 0 0 15px rgba(212,160,74,.22),0 34px 50px -18px rgba(0,0,0,.7)}
+.arch img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;mix-blend-mode:multiply}
+.right{position:relative;display:grid;justify-items:center;align-content:center;gap:6px;padding:40px 40px 30px;text-align:center}
+.mantra{font-size:15px;font-weight:600;letter-spacing:.08em;color:#c1121f}
+.title{width:470px;margin:2px 0 -4px;filter:drop-shadow(0 8px 14px rgba(193,18,31,.2))}
+.names{font-family:"Alex Brush",cursive;font-size:92px;line-height:1.05;color:#c1121f}
+.names i{font-style:normal;font-size:.55em;color:#b8862e;margin:0 .12em}
+.date{margin-top:10px;padding:10px 30px;border-radius:999px;border:2px solid #d4a04a;background:linear-gradient(180deg,#fffaf0,#f8ebd2);
+  font-size:25px;font-weight:600;color:#6b3a2e;box-shadow:0 10px 22px -12px rgba(78,9,18,.45)}
+.date b{color:#c1121f;font-weight:700}.date i{font-style:normal;color:#d4a04a;margin:0 10px}
+.venue{margin-top:12px;font-size:17px;font-weight:500;letter-spacing:.04em;color:#6b3a2e}
+/* gold frame + marigold garland along the top */
+.frame{position:absolute;inset:12px;border:2px solid rgba(212,160,74,.85);pointer-events:none;z-index:3}
+.garland{position:absolute;top:0;left:0;right:0;height:26px;z-index:4;display:flex;justify-content:space-between;padding:0 6px;
+  background:linear-gradient(#6e360a,#a6601d 40%,transparent 41%) 0 0/100% 8px no-repeat}
+.mg{width:24px;height:24px;margin-top:3px;border-radius:50%;box-shadow:0 2px 2px rgba(90,30,0,.3);
+  background:radial-gradient(circle,#ffd447 0 20%,transparent 23%),repeating-conic-gradient(#ee7f00 0 11deg,#c95c00 11deg 22deg)}
+.mg.y{background:radial-gradient(circle,#fff1a6 0 20%,transparent 23%),repeating-conic-gradient(#ffc400 0 11deg,#e09a00 11deg 22deg)}
+.prop{position:absolute;bottom:22px;z-index:2;filter:drop-shadow(0 8px 10px rgba(80,20,10,.25))}
+.prop.kula{right:30px;width:96px}
+</style></head>
+<body>
+<div class="garland" id="g"></div>
+<div class="frame"></div>
+<div class="left"><div class="arch"><img src="../assets/couple-footer.webp" alt=""></div></div>
+<div class="right">
+  <p class="mantra">॥ Sri Sri Prajapataye Namah ॥</p>
+  <img class="title" src="../assets/hero.png" alt="">
+  <p class="names">Sanjana<i>&amp;</i>Arijit</p>
+  <p class="date">Friday<i>·</i><b>29 January 2027</b></p>
+  <p class="venue">Binapani Anushthan Bhavan · Suri, Birbhum</p>
+</div>
+<img class="prop kula" src="../assets/kula.webp" alt="">
+<script>
+  const g = document.getElementById('g');
+  for (let i = 0; i < 34; i++) { const s = document.createElement('span'); s.className = 'mg' + (i % 2 ? ' y' : ''); g.append(s); }
+</script>
+</body></html>
