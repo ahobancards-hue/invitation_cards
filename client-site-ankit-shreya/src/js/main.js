@@ -111,7 +111,7 @@
       ev5Title: 'শুভ বৌভাত ও প্রীতিভোজ',
       ev5Date: '১ ফেব্রুয়ারি',
       ev5Time: 'সন্ধ্যা ৭:০০ থেকে',
-      ev5Venue: 'হোটেল ভিভান্তা',
+      ev5Venue: 'হোটেল ভিভান্তা, জামশেদপুর',
       contactLbl: 'যোগাযোগ:',
       mapBtn: 'ম্যাপে পথ দেখুন',
       callBtn: 'ফোন করুন',
@@ -190,7 +190,7 @@
       ev5Title: 'Reception (Boubhat)',
       ev5Date: '1 February',
       ev5Time: '7:00 PM onwards',
-      ev5Venue: 'Hotel Vivanta',
+      ev5Venue: 'Hotel Vivanta, Jamshedpur',
       contactLbl: 'Contact:',
       mapBtn: 'View on Google Maps',
       callBtn: 'Call Now',
@@ -273,11 +273,9 @@
         letterSign: 'নিবেদক / নিবেদিকা,<br><span class="hl">শ্রী আনন্দ দাস</span><br><small>ও</small><br><span class="hl">শ্রীমতী সুপর্ণা দাস</span>',
         dateEyebrow: 'প্রীতিভোজের তারিখ',
         dateTitle: 'শুভ সন্ধ্যাটি',
-        evEyebrow: 'অনুষ্ঠানের সময়সূচি',
-        evTitle: 'দুটি শুভ মুহূর্ত',
-        num4: '১',
-        numRec: '২',
-        mainBadge: 'শুভ বিবাহ',
+        evEyebrow: 'পাত্র পক্ষের অনুষ্ঠান',
+        evTitle: 'শুভ বৌভাত ও প্রীতিভোজ',
+        numRec: '১',
         recBadge: 'প্রীতিভোজ',
         venueEyebrow: 'ঠিকানা',
         venueTitle: 'প্রীতিভোজের স্থান',
@@ -301,11 +299,9 @@
         letterSign: 'Yours sincerely,<br><span class="hl">Mr. Ananda Das</span><br><small>&amp;</small><br><span class="hl">Mrs. Suparna Das</span>',
         dateEyebrow: 'Reception Date',
         dateTitle: 'The Evening of Celebration',
-        evEyebrow: 'Ceremony Schedule',
-        evTitle: 'Two Auspicious Moments',
-        num4: '1',
-        numRec: '2',
-        mainBadge: 'Wedding',
+        evEyebrow: 'Groom Side Function',
+        evTitle: 'Wedding Reception',
+        numRec: '1',
         recBadge: 'Reception',
         venueEyebrow: 'Reception Venue',
         venueTitle: 'Where Are We Celebrating',
@@ -388,26 +384,30 @@
     $('#calJanWrap').hidden = isRec;
     $('#calFebWrap').hidden = MODE === 'wedding' || isWedOnly;
 
+    // Letter photo: hide in Reception mode and center the letter
+    const letterPhoto = $('.patch-photo');
+    const letterGrid = $('.letter-grid');
+    if (letterPhoto && letterGrid) {
+      letterPhoto.hidden = isRec;
+      letterGrid.classList.toggle('no-photo', isRec);
+    }
+
     // Events:
     // - wedding: 4 bride-side cards (3 pre + wedding-main)
     // - wedding-only: 1 card (wedding-main only)
-    // - reception: 2 equal minimal cards (wedding-main + reception)
+    // - reception: 1 card (reception only)
     // - both: 5 cards (3 pre + wedding-main + reception)
     $$('[data-group="bride-pre"]').forEach(el => { el.hidden = isRec || isWedOnly; });
     const wedCard = $('#evWedCard');
     const recCard = $('#evRecCard');
+    if (wedCard) wedCard.hidden = isRec;
     recCard.hidden = MODE === 'wedding' || isWedOnly;
 
     const pw = $('#patchwork');
-    pw.classList.toggle('single', isWedOnly);
-    pw.classList.toggle('two-col', isRec);
+    pw.classList.toggle('single', isWedOnly || isRec);
     pw.classList.toggle('five', isBoth);
 
     if (isRec) {
-      wedCard.classList.remove('main');
-      const wedPhoto = $('#evWedPhoto');
-      wedPhoto.classList.remove('p-photo');
-      wedPhoto.classList.add('p-card-img');
       $('#evRecBadge').hidden = false;
     }
 

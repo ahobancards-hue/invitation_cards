@@ -72,6 +72,30 @@
         "D:/wedding_resvp/client-site-sanjana-arijit/src"
       ],
       "port": 5532
+    },
+    {
+      "name": "sourashree-ritwik",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "5533",
+        "--directory",
+        "D:/wedding_resvp/client-site-sourashree-ritwik/src"
+      ],
+      "port": 5533
+    },
+    {
+      "name": "sharmistha-priyam-reception",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "5534",
+        "--directory",
+        "D:/wedding_resvp/client-site-sharmistha-priyam-reception/site"
+      ],
+      "port": 5534
     }
   ]
 }

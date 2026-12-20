@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wedding Reception · Priyam &amp; Sharmistha</title>
+<meta name="description" content="Wedding reception of Priyam &amp; Sharmistha — Monday, 1st February 2027, Calcutta Rowing Club (CRC), Rabindra Sarobar, Kolkata">
+<meta property="og:title" content="Wedding Reception · Priyam &amp; Sharmistha">
+<meta property="og:description" content="You are warmly invited · Monday, 1st February 2027 · Calcutta Rowing Club, Kolkata">
+<meta property="og:image" content="https://priyam-sharmistha-reception-invitation.vercel.app/assets/img/family.webp">
+<meta name="theme-color" content="#070d24">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500&family=Cormorant+Garamond:wght@500;600&family=Great+Vibes&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="locked">
+
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="sky-glow" aria-hidden="true"></div>
+
+<div id="loader" aria-hidden="true">
+  <div class="ld-moon"></div>
+  <p class="ld-text">Preparing your invitation…</p>
+</div>
+
+<!-- ============ LANDING: the wedding gate ============ -->
+<section id="intro" aria-label="Invitation — light the lantern to open">
+  <div class="lights-strip" aria-hidden="true"></div>
+  <img class="floral fl" src="assets/img/floral-corner.webp" alt="" aria-hidden="true">
+  <img class="floral fr" src="assets/img/floral-corner.webp" alt="" aria-hidden="true">
+  <img class="chand c1" src="assets/img/chandelier.webp" alt="" aria-hidden="true">
+  <img class="chand c2" src="assets/img/chandelier.webp" alt="" aria-hidden="true">
+  <img class="in-moon" src="assets/img/moon.webp" alt="" aria-hidden="true">
+  <div class="floor" aria-hidden="true"><img src="assets/img/alp-mandala.webp" alt=""></div>
+  <!-- Bengali wedding entrance: banana plant + mangal ghat on each side -->
+  <div class="gate left" aria-hidden="true"><img class="g-banana" src="assets/img/banana.webp" alt=""><img class="g-ghat" src="assets/img/mangal-ghat.webp" alt=""></div>
+  <div class="gate right" aria-hidden="true"><img class="g-banana" src="assets/img/banana.webp" alt=""><img class="g-ghat" src="assets/img/mangal-ghat.webp" alt=""></div>
+  <div class="in-center">
+    <p class="dear-line" id="introDear" hidden>Dear <span id="introInvitee"></span>,</p>
+    <p class="in-kicker">You are warmly invited to our</p>
+    <svg class="chandan" viewBox="0 0 300 60" aria-hidden="true"><g class="dots"></g></svg>
+    <h1 class="kal in-title glow">Reception</h1>
+    <div class="in-pair">
+      <img src="assets/img/topor.webp" alt="" aria-hidden="true">
+      <p class="rajon in-names">Priyam <span>&amp;</span> Sharmistha</p>
+      <img src="assets/img/mukut.webp" alt="" aria-hidden="true">
+    </div>
+    <button class="lantern-btn" id="lantern" aria-label="Light the lantern">
+      <span class="lb-halo"></span>
+      <img class="lb-unlit" src="assets/img/lantern-unlit.webp" alt="">
+      <img class="lb-lit" src="assets/img/lantern-lit.webp" alt="">
+    </button>
+    <p class="in-hint"><i></i>Tap the lantern to light it</p>
+  </div>
+</section>
+
+<main id="site" aria-hidden="true">
+
+  <!-- ============ HERO: family under the moon, between the pillars ============ -->
+  <section class="hero" id="hero">
+    <div class="lights-strip" aria-hidden="true"></div>
+    <img class="floral fl" src="assets/img/floral-corner.webp" alt="" aria-hidden="true">
+    <img class="floral fr" src="assets/img/floral-corner.webp" alt="" aria-hidden="true">
+    <img class="hero-alp" src="assets/img/alp-mandala.webp" alt="" aria-hidden="true">
+    <img class="pillar left" src="assets/img/pillar-left.webp" alt="" aria-hidden="true">
+    <img class="pillar right" src="assets/img/pillar-right.webp" alt="" aria-hidden="true">
+    <div class="hero-text">
+      <svg class="chandan" viewBox="0 0 300 60" aria-hidden="true"><g class="dots"></g></svg>
+      <p class="hero-kicker">We joyfully invite you to our</p>
+      <h2 class="kal hero-title glow">Wedding Reception</h2>
+      <p class="rajon hero-names">Priyam <span>&amp;</span> Sharmistha</p>
+      <p class="hero-date"><span>Monday, 1st February 2027</span> <b>✦</b> <span>Calcutta Rowing Club</span></p>
+    </div>
+    <div class="hero-art">
+      <div class="moon-halo"></div>
+      <img class="hero-moon" src="assets/img/moon.webp" alt="" aria-hidden="true">
+      <img class="family" src="assets/img/family.webp?v=2" alt="The newlyweds with their families">
+    </div>
+  </section>
+
+  <!-- ============ groom and bride: crowned cards tied by the gathchora ============ -->
+  <section class="sec couple" id="couple">
+    <header class="head">
+      <img class="head-orn" src="assets/img/alp-lotus.webp" alt="" aria-hidden="true">
+      <h2 class="kal glow">Groom &amp; Bride</h2>
+    </header>
+    <div class="pair">
+      <article class="crown-card groom">
+        <img class="cc-crown" src="assets/img/topor.webp" alt="Groom's topor">
+        <p class="rajon cc-label">The Groom</p>
+        <h3 class="rajon cc-name">Priyam Chakraborty</h3>
+        <ul class="cc-parents">
+          <li><span>Father</span>Pijush Chakraborty</li>
+          <li><span>Mother</span>Sumita Chakraborty</li>
+        </ul>
+      </article>
+      <div class="knot" aria-hidden="true">
+        <img src="assets/img/gathchora.webp" alt="">
+        <span class="kal">&amp;</span>
+      </div>
+      <article class="crown-card bride">
+        <img class="cc-crown" src="assets/img/mukut.webp" alt="Bride's mukut">
+        <p class="rajon cc-label">The Bride</p>
+        <h3 class="rajon cc-name">Sharmistha Mondal</h3>
+        <ul class="cc-parents">
+          <li><span>Father</span>Shankar Mondal</li>
+          <li><span>Mother</span>Suma Mondal</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ letter: the moonlit window ============ -->
+  <section class="sec letter" id="letter">
+    <header class="head">
+      <img class="head-orn" src="assets/img/alp-divider.webp" alt="" aria-hidden="true">
+      <h2 class="kal glow">Celebrating a New Beginning</h2>
+    </header>
+    <div class="window-wrap">
+      <img class="win-bride" src="assets/img/bride-paan.webp" alt="" aria-hidden="true">
+      <div class="window" id="window">
+        <div class="win-inside">
+          <img class="wi-corner tl" src="assets/img/alp-corner.webp" alt="" aria-hidden="true">
+          <img class="wi-corner br" src="assets/img/alp-corner.webp" alt="" aria-hidden="true">
+          <p class="wl">With the blessings of our elders, <b>Priyam</b> and <b>Sharmistha</b> begin their life together with their wedding on</p>
+          <p class="wl wl-day"><b>Friday, 29th January 2027</b>Charnock's Banquet, Bidhannagar, Kolkata</p>
+          <p class="wl">To celebrate this new beginning, we warmly invite you and your family to their <b>Wedding Reception</b> on</p>
+          <p class="wl wl-day main"><b>Monday, 1st February 2027</b>Calcutta Rowing Club, Rabindra Sarobar, Kolkata</p>
+          <p class="wl">Please join us and bless the newlyweds with your love and good wishes.</p>
+          <div class="wl wi-sign"><span>With love and regards,</span><b class="kal">The Chakraborty Family</b></div>
+        </div>
+        <button class="shutter left" aria-label="Open the window"><i></i></button>
+        <button class="shutter right" aria-label="Open the window"><i></i></button>
+        <div class="win-sill"></div>
+        <img class="win-paan" src="assets/img/paan-pair.webp" alt="" aria-hidden="true">
+      </div>
+      <p class="win-hint" id="winHint">Tap to open</p>
+      <div class="fireflies" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- ============ date: the kulo ritual + date medallion ============ -->
+  <section class="sec date" id="date">
+    <header class="head">
+      <img class="head-orn" src="assets/img/alp-lotus.webp" alt="" aria-hidden="true">
+      <h2 class="kal glow">Save the Date</h2>
+    </header>
+    <div class="date-row">
+      <img class="ritual" src="assets/img/date-couple.webp?v=2" alt="Priyam and Sharmistha">
+      <div class="date-box">
+        <div class="medallion" aria-label="1st February 2027">
+          <img class="md-alp" src="assets/img/alp-mandala2.webp" alt="" aria-hidden="true">
+          <p class="d-month">February</p>
+          <p class="kal d-day">1</p>
+          <p class="d-year">2027</p>
+        </div>
+        <div class="when">
+          <div><span>Day</span><b>Monday</b></div>
+          <i aria-hidden="true">✦</i>
+          <div><span>Venue</span><b>Calcutta Rowing Club</b></div><!-- reception time goes here once the client gives it -->
+        </div>
+        <div class="clock" id="clock" aria-live="polite">
+          <div><b data-k="d">00</b><span>Days</span></div>
+          <div><b data-k="h">00</b><span>Hours</span></div>
+          <div><b data-k="m">00</b><span>Minutes</span></div>
+          <div><b data-k="s">00</b><span>Seconds</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ moments: gilt frames ============ -->
+  <section class="sec moments" id="moments">
+    <header class="head">
+      <img class="head-orn" src="assets/img/alp-divider.webp" alt="" aria-hidden="true">
+      <h2 class="kal glow">Our Moments</h2>
+      <p class="sub">Swipe sideways, tap to view larger</p>
+    </header>
+    <div class="gallery" id="gallery"></div>
+  </section>
+
+  <!-- ============ venue: simple map + details ============ -->
+  <section class="sec venue" id="venue">
+    <header class="head">
+      <img class="head-orn" src="assets/img/alp-lotus.webp" alt="" aria-hidden="true">
+      <h2 class="kal glow">The Venue</h2>
+    </header>
+    <div class="venue-grid">
+      <div class="plaque">
+        <img class="pl-prop" src="assets/img/topor-set.webp" alt="" aria-hidden="true">
+        <p class="pl-label">Reception &amp; Dinner</p>
+        <h3 class="pl-name">Calcutta Rowing Club (CRC)</h3>
+        <p class="pl-addr">15, Dhakuria, Rabindra Sarobar,<br>Kolkata, West Bengal 700029</p>
+        <p class="pl-when">Monday, 1st February 2027</p>
+        <a class="go" href="https://www.google.com/maps/search/?api=1&query=Calcutta%20Rowing%20Club%2C%2015%20Rabindra%20Sarobar%2C%20Kolkata%20700029" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" fill="currentColor"/></svg>
+          <span>Get Directions</span>
+        </a>
+      </div>
+      <!-- map in a gilt frame with a ribbon label and a glowing pin -->
+      <div class="map-frame">
+        <span class="mf-ribbon">Find Us Here</span>
+        <img class="mf-corner tl" src="assets/img/alp-corner.webp" alt="" aria-hidden="true">
+        <img class="mf-corner tr" src="assets/img/alp-corner.webp" alt="" aria-hidden="true">
+        <img class="mf-corner bl" src="assets/img/alp-corner.webp" alt="" aria-hidden="true">
+        <img class="mf-corner br" src="assets/img/alp-corner.webp" alt="" aria-hidden="true">
+        <div class="mf-map">
+          <a class="mf-map-link" href="https://www.google.com/maps/search/?api=1&query=Calcutta%20Rowing%20Club%2C%2015%20Rabindra%20Sarobar%2C%20Kolkata%20700029" target="_blank" rel="noopener">
+            <img src="assets/img/map-crc.webp" width="1000" height="750" alt="Map to Calcutta Rowing Club (CRC), tap to open in Google Maps" loading="lazy">
+            <small>&copy; OpenStreetMap contributors</small>
+          </a>
+          <span class="mf-pin" aria-hidden="true"><i></i></span>
+        </div>
+        <img class="mf-ghat l" src="assets/img/mangal-ghat.webp" alt="" aria-hidden="true">
+        <img class="mf-ghat r" src="assets/img/mangal-ghat.webp" alt="" aria-hidden="true">
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ closing ============ -->
+  <section class="closing" id="closing">
+    <div class="cl-lanterns" aria-hidden="true"></div>
+    <img class="cl-moon" src="assets/img/moon.webp" alt="" aria-hidden="true">
+    <div class="cl-text">
+      <img class="cl-orn" src="assets/img/alp-divider.webp" alt="" aria-hidden="true">
+      <p class="kal cl-line glow">Your presence will make our celebration truly memorable.</p>
+      <p class="rajon cl-names">Priyam <span>&amp;</span> Sharmistha</p>
+    </div>
+    <img class="cl-couple" src="assets/img/couple-lantern.webp?v=2" alt="Priyam and Sharmistha releasing a lantern">
+    <div class="city" aria-hidden="true">
+      <img class="city-far" src="assets/img/sky-far.webp" alt="">
+      <img class="city-mid" src="assets/img/sky-mid.webp" alt="">
+      <img class="city-near" src="assets/img/sky-near.webp" alt="">
+    </div>
+    <p class="cl-tap">Tap anywhere to send up a lantern</p>
+    <p class="cl-credit">Made with <span aria-label="love">❤️</span> by <a href="https://ahoban.vercel.app" target="_blank" rel="noopener">Ahoban</a></p>
+  </section>
+</main>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo" hidden>
+  <button class="lb-close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  <button class="lb-nav prev" aria-label="Previous photo"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button class="lb-nav next" aria-label="Next photo"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+</div>
+
+<button class="music" id="music" aria-label="Music on / off" aria-pressed="false" hidden>
+  <svg viewBox="0 0 40 40" aria-hidden="true"><path class="mu-moon" d="M26 8a13 13 0 1 0 6 21A11 11 0 0 1 26 8z"/></svg>
+  <span class="mu-bars"><i></i><i></i><i></i></span>
+</button>
+<audio id="audio" src="assets/audio/music.mp3" loop preload="auto"></audio>
+
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
