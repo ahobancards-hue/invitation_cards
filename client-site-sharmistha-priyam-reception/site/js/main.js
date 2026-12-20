@@ -21,7 +21,7 @@
   const flySrc = Array.from({ length: 12 }, (_, i) => `${IMG}fly${i}.webp`);
   const cache = {};
   const load = s => new Promise(r => { const i = new Image(); i.onload = i.onerror = () => r(i); i.src = s; cache[s] = i; });
-  const critical = ['moon', 'lantern-unlit', 'lantern-lit', 'lights', 'chandelier', 'floral-corner', 'banana', 'mangal-ghat', 'topor', 'mukut', 'family', 'pillar-left', 'pillar-right', 'moment0', 'moment1', 'moment2', 'moment3'].map(n => `${IMG}${n}.webp`);
+  const critical = ['moon', 'lantern-unlit', 'lantern-lit', 'lights', 'chandelier', 'floral-corner', 'banana', 'mangal-ghat', 'topor', 'mukut', 'family', 'pillar-left', 'pillar-right'].map(n => `${IMG}${n}.webp`).concat([0, 1, 2, 3].map(i => `${IMG}moment${i}.webp?v=2`));
   Promise.all([...critical, ...lanSrc, ...shiuliSrc].map(load).concat([
     ...['500 60px Cinzel', '40px "Great Vibes"', '500 20px "Cormorant Garamond"'].map(f => document.fonts.load(f).catch(() => {}))
   ])).then(() => document.fonts.ready).then(start);
@@ -237,11 +237,11 @@
   }
 
   /* gilt-frame gallery — 4 photos; auto-slides right-to-left when overflowing */
-  const caps = ['Moonlit Shores', 'Coffee & Smiles', 'Playful Moments', 'Pujo Vibes'];
+  const caps = ['Sacred Bond', 'Coffee & Smiles', 'Hand in Hand', 'Pujo Vibes'];
   function buildGallery() {
     const g = $('#gallery');
     g.innerHTML = caps.map((c, i) => `<figure class="frame" data-i="${i}" tabindex="0" role="button" aria-label="Photo: ${c}">
-      <span class="gilt"><span class="inner"><img src="${IMG}moment${i}.webp" alt="${c}" decoding="async"></span></span><figcaption>${c}</figcaption></figure>`).join('');
+      <span class="gilt"><span class="inner"><img src="${IMG}moment${i}.webp?v=2" alt="${c}" decoding="async"></span></span><figcaption>${c}</figcaption></figure>`).join('');
     $$('.frame', g).forEach(f => {
       f.addEventListener('click', () => openLB(+f.dataset.i));
       f.addEventListener('keydown', e => { if (e.key === 'Enter') openLB(+f.dataset.i); });
@@ -375,7 +375,7 @@
   let cur = 0;
   function show(i) {
     cur = (i + caps.length) % caps.length;
-    lbImg.src = `${IMG}moment${cur}.webp`; lbImg.alt = caps[cur]; lbCap.textContent = caps[cur];
+    lbImg.src = `${IMG}moment${cur}.webp?v=2`; lbImg.alt = caps[cur]; lbCap.textContent = caps[cur];
     gsap.fromTo('.lightbox figure', { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.45, ease: 'back.out(1.5)' });
   }
   function openLB(i) { lb.hidden = false; show(i); gsap.from(lb, { opacity: 0, duration: 0.3 }); $('.lb-close', lb).focus(); }

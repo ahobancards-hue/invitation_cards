@@ -188,7 +188,7 @@
   const envIdle = gsap.timeline({ repeat: -1, yoyo: true })
     .to(envBtn, { y: -8 * K, rotation: -0.6 * K, duration: 2.2, ease: 'sine.inOut' });
   gsap.to('.env-seal', { scale: 1.06, duration: 0.9, repeat: -1, yoyo: true, ease: 'sine.inOut' });
-  gsap.from(['.env-top', '.env-dear', envBtn, '.env-to', '.env-hint'], { opacity: 0, y: 24 * K, stagger: 0.12, duration: 0.9 * T, ease: 'power3.out' });
+  gsap.from(['.env-top', '.env-dear', envBtn, '.env-to', '.env-to-en', '.env-hint'], { opacity: 0, y: 24 * K, stagger: 0.12, duration: 0.9 * T, ease: 'power3.out' });
   gsap.from('.env-prop.l', { xPercent: -140, duration: 1.1 * T, ease: 'power3.out', delay: 0.3 });
   gsap.from('.env-prop.r', { xPercent: 140, duration: 1.1 * T, ease: 'power3.out', delay: 0.3 });
 
@@ -208,7 +208,7 @@
         gsap.from(musicBtn, { scale: 0, rotation: -90, duration: 0.7, ease: 'back.out(2)' });
       }
     });
-    tl.to(['.env-top', '.env-dear', '.env-to', '.env-hint', '.env-prop'], { opacity: 0, y: 12, duration: 0.4 * T })
+    tl.to(['.env-top', '.env-dear', '.env-to', '.env-to-en', '.env-hint', '.env-prop'], { opacity: 0, y: 12, duration: 0.4 * T })
       .to(envBtn, { y: 0, rotation: 0, duration: 0.3 }, '<')
       .to('.env-seal', { scale: 1.2, duration: 0.18 })
       .to('.env-seal', { scale: 0, rotation: -140, opacity: 0, duration: 0.45 * T, ease: 'back.in(2)' })
@@ -245,7 +245,7 @@
     .from('.mantra', { opacity: 0, y: -14 * K }, 0.35)
     .to('.title-wrap', { '--reveal': 1, duration: 1.4 * T, ease: 'sine.inOut' }, 0.45)
     .from(['.hero-prop.kalash', '.hero-prop.kula'], { opacity: 0, y: 70 * K, duration: 1.3 * T }, 0.9)
-    .from(['.hero-names', ...(invitee ? ['.hero-dear'] : []), '.hero-sub', '.hero-date', '.scroll-cue'], { opacity: 0, y: 24 * K, stagger: 0.2 }, 1.5);
+    .from(['.hero-names', '.hero-names-en', ...(invitee ? ['.hero-dear'] : []), '.hero-sub', '.hero-date', '.scroll-cue'], { opacity: 0, y: 24 * K, stagger: 0.18 }, 1.5);
 
   // hero parallax as you leave it
   gsap.to('.hero-inner', { yPercent: -16 * K, opacity: 0.25, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
